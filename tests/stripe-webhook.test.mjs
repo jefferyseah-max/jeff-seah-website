@@ -20,12 +20,18 @@ function withEnv(env, fn) {
   return fn().finally(() => { process.env = saved; });
 }
 
-test('signed Simplified payment skips the existing full-edition CRM flow', async () => {
+test('signed Simplified payment reaches only the transactional intake bridge', async () => {
   const realFetch = globalThis.fetch;
-  globalThis.fetch = async () => assert.fail('This checkout must cause no CRM call');
+  const calls = [];
+  globalThis.fetch = async (url, request) => {
+    assert.match(url, /^https:\/\/script\.google\.com\//);
+    calls.push(JSON.parse(request.body));
+    return Response.json({saved:true,emailStatus:'Accepted'});
+  };
   try {
-    await withEnv({STRIPE_API_KEY: 'rk_test', STRIPE_WEBHOOK_SECRET: secret, STRIPE_FIRE_GOAT_PAYMENT_LINK_ID: 'plink_synthetic'}, async () => {
+    await withEnv({STRIPE_API_KEY: 'rk_test', STRIPE_WEBHOOK_SECRET: secret, STRIPE_FIRE_GOAT_PAYMENT_LINK_ID: 'plink_synthetic', POWER_CALENDAR_TRIAL_INTAKE_SECRET:'relay-test'}, async () => {
       const checkout = {
+        id: 'cs_live_synthetic12345',
         mode: 'payment', status: 'complete', payment_status: 'paid', currency: 'sgd', amount_total: 3800,
         payment_link: 'plink_synthetic', success_url: 'https://www.jeffseah.rocks/2027-next',
         customer_details: {email: 'synthetic@example.invalid'},
@@ -34,6 +40,7 @@ test('signed Simplified payment skips the existing full-edition CRM flow', async
       const response = await POST(request(body, sign(body)));
       assert.equal(response.status, 200);
       assert.equal((await response.json()).action, 'fire-goat-payment-confirmed');
+      assert.deepEqual(calls, [{type:'fire-goat-paid',secret:'relay-test',sessionId:checkout.id,email:'synthetic@example.invalid'}]);
     });
   } finally {
     globalThis.fetch = realFetch;

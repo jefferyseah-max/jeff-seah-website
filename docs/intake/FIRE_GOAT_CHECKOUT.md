@@ -34,4 +34,12 @@ Set `GENG_ZI_EMAIL_CHANNEL=transactional`, `GENG_ZI_EMAIL_ENABLED=enabled` and `
 
 The operator-only Encharge test used `geng-zi-intake-received` (T1). The alternate Encharge lane also defines `geng-zi-portal-ready` (T2) and `geng-zi-continuation-confirmed` (T6). Transactional mode sends those three emails directly. It does not add Encharge tags. Use the saved Stripe continuation status to suppress reminders until a separate opted-in Encharge reminder flow is configured.
 
-Use `syncGengZiPilotHandoffs` from the Apps Script editor to retry eligible pending rows. C4, C5 and T5 require the private per-person link and a current confirmation check immediately before each send. The paid Fire Goat email series uses its own drafts and has a separate activation decision.
+Use `syncGengZiPilotHandoffs` from the Apps Script editor to retry eligible pending rows. C4, C5 and T5 require the private per-person link and a current confirmation check immediately before each send.
+
+### Fire Goat transactional emails
+
+After a signed, live Stripe event confirms the exact SGD38 paid Fire Goat Checkout session, Apps Script saves the buyer and checkout ID to `fire-goat-fulfilment`. It sends a one-time intake email with the verified checkout's return link. If verified intake is already saved when the webhook arrives, the ledger shows `Already submitted`. Stripe retries transient handoff failures. The shared Apps Script sender uses `coaching@jeffseah.rocks` for replies.
+
+When the Simplified reader is approved and published in the buyer's Reports collection, open [Fire Goat delivery](https://reports.jeffseah.rocks/members/fire-goat-delivery/). Enter the checkout ID, the buyer's portal email and the exact report URL. Open the buyer's preview and confirm approval and access. The portal rechecks membership, live access and the report checksum before sending. Apps Script also checks the paid record and saved intake. This handoff does not grant portal access. If the buyer needs an account, enroll the buyer and publish their approved report before using the delivery screen. Keep the intake link private.
+
+One checkout can produce one intake email and one ready email. `Accepted` records that the sender accepted the message. `Needs retry` can be retried by replaying the Stripe checkout event or re-confirming the same report. `Sending` requires checking mail activity before resetting the status. Fire Goat never enters the legacy Outlook delivery flow. For a verified checkout from before this handoff, use Stripe to replay the signed payment event and confirm the ledger record before delivery.
