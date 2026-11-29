@@ -94,31 +94,31 @@ Your free Geng Zi access ends at 10:05 pm Singapore time on 5 January 2027.
 
 Jeff
 
-### 3. Seven days before expiry · 29 December
+### 3. C4 replacement · Seven days before expiry · 29 December
 
-**Subject:** Want me to prepare your next Power Calendar?
+**Subject:** Shall I prepare your next Power Calendar?
 
 Hi [first name],
 
-Your free Geng Zi calendar ends on 5 January. If you’d like the next month’s calendar, you can confirm now. This gives me time to prepare your personal dates before the new month starts.
+If you’ve been using your personal dates to plan your week, you can keep that guidance going for SGD17 per month. Confirm now so I have time to prepare your next calendar before the new solar month starts.
 
 [Continue for SGD17 per month]
 
-You’ll enter your payment details at Stripe. The first SGD17 charge is scheduled for 5 January at 10:05 pm Singapore time. Your free access continues until then.
+SGD0 is due when you confirm. Your first SGD17 payment is scheduled for 5 January 2027 at 10:05 pm Singapore time, when your free Geng Zi access ends.
 
 Jeff
 
-### 4. Two days before expiry · 3 January
+### 4. C5 replacement · Two days before expiry · 3 January
 
-**Subject:** Two days left on your Geng Zi calendar
+**Subject:** Two days left to keep your personal calendar going
 
 Hi [first name],
 
-Your free calendar is available until 10:05 pm Singapore time on 5 January. If you want me to prepare your next calendar, you can confirm your subscription now.
+Your Geng Zi trial ends on 5 January at 10:05 pm Singapore time. If you’d like me to prepare next month’s personal dates and Qimen guidance, confirm today so I can get started.
 
 [Continue for SGD17 per month]
 
-The first charge is scheduled for the start of the next solar month on 5 January at 10:05 pm Singapore time.
+You’ll pay SGD0 today. The first SGD17 payment is scheduled for 5 January at 10:05 pm Singapore time. If you stop after the trial, your personalised calendar access ends automatically.
 
 Jeff
 
@@ -152,5 +152,6 @@ Jeff
 - For this cohort, use the existing generic Geng Zi calendar and add each participant’s personal scores and Qimen days. Prepare ahead of the solar-month start where possible. Store birth details in the private intake system. Encharge needs only the contact details and trial or order states relevant to the emails.
 - Use a continuation page that creates a Stripe Checkout Session for the separate recurring SGD17 price. Set the first billing anchor to 5 January 2027 at 10:05 pm Singapore time, with proration disabled. Before showing these live emails, verify Stripe displays no charge today and the correct first full charge date. Expire the advance checkout at the anchor and handle any later checkout separately.
 - A verified completed Stripe Checkout for the correct trial marks the participant confirmed for preparation and suppresses further reminders. The first paid invoice switches on the paid entitlement. Test authentication failures, retries, older purchases under the same email address, late payments and expiry before activation.
+- Use the C4 and C5 replacements above only for participants with a confirmed Geng Zi trial and a personal continuation link. These are the 29 December and 3 January reminders for either entry path. A report buyer with no Geng Zi trial is ineligible for continuation reminders. Use one continuation series per participant. The older half-price emails belong to the existing offer.
 - Stripe will normally renew a monthly subscription on the billing anniversary. The first charge aligns with this solar-month boundary. Keeping future billing aligned to changing solar boundaries would require a separate design.
 - Proposed dates apply only to the initial Geng Zi cohort. Add the actual secure intake, report, portal and continuation links before enabling either sequence.
