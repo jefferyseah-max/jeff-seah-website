@@ -45,6 +45,9 @@ form.addEventListener('submit', async (event) => {
     }
     form.reset();
     form.hidden = true;
+    const confirmUrl = new URL('/members/trial-auth', 'https://reports.jeffseah.rocks');
+    confirmUrl.searchParams.set('geng_zi', receipt.requestId);
+    document.getElementById('trialConfirm').href = confirmUrl.href;
     success.hidden = false;
     success.focus();
   } catch {
