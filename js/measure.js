@@ -94,7 +94,7 @@
     var product = isSimplified ? SIMPLIFIED_OUTLOOK : OUTLOOK;
     var eventData = isSimplified ? { price: checkoutPrice, product: product.id } : { price: checkoutPrice };
     window.va('event', { name: 'Checkout', data: withTags(eventData) });
-    if (pixel) window.oaiq('measure', 'checkout_started', { type: 'contents', amount: checkoutPrice * 100, currency: 'USD', contents: [product] });
+    if (pixel) window.oaiq('measure', 'checkout_started', { type: 'contents', amount: checkoutPrice * 100, currency: isSimplified ? 'SGD' : 'USD', contents: [product] });
   }, true);
 
   // -- 4. Purchase, on the Stripe success page --

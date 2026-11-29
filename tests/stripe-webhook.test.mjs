@@ -26,7 +26,7 @@ test('signed Simplified payment skips the existing full-edition CRM flow', async
   try {
     await withEnv({STRIPE_API_KEY: 'rk_test', STRIPE_WEBHOOK_SECRET: secret, STRIPE_FIRE_GOAT_PAYMENT_LINK_ID: 'plink_synthetic'}, async () => {
       const checkout = {
-        mode: 'payment', status: 'complete', payment_status: 'paid', currency: 'usd', amount_total: 3800,
+        mode: 'payment', status: 'complete', payment_status: 'paid', currency: 'sgd', amount_total: 3800,
         payment_link: 'plink_synthetic', success_url: 'https://www.jeffseah.rocks/2027-next',
         customer_details: {email: 'synthetic@example.invalid'},
       };

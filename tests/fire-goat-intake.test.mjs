@@ -11,7 +11,7 @@ test('Simplified intake checks Stripe payment and email before routing, and bloc
   process.env.STRIPE_FIRE_GOAT_READ_KEY = 'test-only';
   process.env.STRIPE_FIRE_GOAT_PAYMENT_LINK_ID = 'plink_synthetic';
   const payment = {id, mode: 'payment', status: 'complete', payment_status: 'paid', payment_link: 'plink_synthetic',
-    amount_total: 3800, currency: 'usd', livemode: true, customer_details: {email: localClockIntake.email}};
+    amount_total: 3800, currency: 'sgd', livemode: true, customer_details: {email: localClockIntake.email}};
   const submissions = [];
   globalThis.fetch = async (url, options) => {
     if (url.startsWith('https://api.stripe.com/')) return Response.json(payment);
@@ -33,7 +33,10 @@ test('Simplified intake checks Stripe payment and email before routing, and bloc
     payment.amount_total = 8800;
     assert.equal((await call('verify')).status, 404);
     payment.amount_total = 3800;
-    assert.deepEqual(await (await call('verify')).json(), {verified: true, amount: 3800, currency: 'USD', live: true});
+    payment.currency = 'usd';
+    assert.equal((await call('verify')).status, 404);
+    payment.currency = 'sgd';
+    assert.deepEqual(await (await call('verify')).json(), {verified: true, amount: 3800, currency: 'SGD', live: true});
     assert.equal((await call('submit', {...localClockIntake, email: 'incorrect@example.invalid'})).status, 400);
     payment.livemode = false;
     assert.equal((await call('submit', localClockIntake)).status, 403);

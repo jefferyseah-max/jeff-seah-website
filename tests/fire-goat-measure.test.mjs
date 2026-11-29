@@ -30,7 +30,7 @@ function startMeasurement(pathname, search) {
   return { calls, click: anchor => checkoutListener({ target: { closest: () => anchor } }) };
 }
 
-test('Fire Goat checkout reports the Simplified product and USD 38', () => {
+test('Fire Goat checkout reports the Simplified product and SGD 38', () => {
   const measurement = startMeasurement('/fire-goat', '?oppref=click&' +
     'utm_source=chatgpt&utm_campaign=fire_goat');
   const anchor = {
@@ -40,7 +40,7 @@ test('Fire Goat checkout reports the Simplified product and USD 38', () => {
   measurement.click(anchor);
   const checkout = measurement.calls.find(args => args[1] === 'checkout_started');
   assert.equal(checkout[2].amount, 3800);
-  assert.equal(checkout[2].currency, 'USD');
+  assert.equal(checkout[2].currency, 'SGD');
   assert.equal(checkout[2].contents[0].id, 'outlook-2027-simplified');
   assert.equal(new URL(anchor.href).searchParams.get('client_reference_id'), 'chatgpt_fire_goat');
 });
