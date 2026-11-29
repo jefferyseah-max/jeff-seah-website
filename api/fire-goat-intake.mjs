@@ -30,13 +30,13 @@ export async function POST(request) {
       linkId: process.env.STRIPE_FIRE_GOAT_PAYMENT_LINK_ID,
     });
   } catch {
-    return reply({error: 'Payment verification is temporarily unavailable. Please retry or email Jeff.'}, 503);
+    return reply({error: 'Payment verification is temporarily unavailable. Please try again or email me.'}, 503);
   }
-  if (!order) return reply({error: 'We could not verify this Simplified edition payment. Open the confirmation link from your completed checkout or email Jeff.'}, 404);
+  if (!order) return reply({error: 'I couldn’t verify your Fire Goat Outlook payment. Open the confirmation link from your completed checkout or email me.'}, 404);
   if (body.action === 'verify') return reply({verified: true, amount: order.amount_total, currency: order.currency.toUpperCase(), live: order.livemode === true});
   if (order.livemode !== true) return reply({error: 'Test checkouts cannot submit report details.'}, 403);
   const orderVerificationSecret = process.env.POWER_CALENDAR_TRIAL_INTAKE_SECRET;
-  if (!orderVerificationSecret) return reply({error: 'Verified intake is temporarily unavailable. Please retry or email Jeff.'}, 503);
+  if (!orderVerificationSecret) return reply({error: 'The report details form is temporarily unavailable. Please try again or email me.'}, 503);
 
   const customerEmail = order.customer_details?.email || order.customer_email || '';
   const emailMatches = typeof body.intake?.email === 'string' && customerEmail && body.intake.email.trim().toLowerCase() === customerEmail.trim().toLowerCase();
