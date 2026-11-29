@@ -127,7 +127,7 @@ test('annual migration appends by header name, preserves existing rows and opera
   assert.deepEqual(s.tabs['annual-2027'].data[1],old);
   assert.equal(s.post(annualIntake).saved,true);
   const saved=Object.fromEntries(s.tabs['annual-2027'].data[0].map((k,i)=>[k,s.tabs['annual-2027'].data[2][i]]));
-  for(const key of ANNUAL_COLUMNS)assert.equal(saved[key],Array.isArray(annualIntake[key])?annualIntake[key].join('\n'):annualIntake[key]);
+  for(const key of ANNUAL_COLUMNS)assert.equal(saved[key],Array.isArray(annualIntake[key])?annualIntake[key].join('\n'):annualIntake[key]??'');
   assert.equal(saved.status,'New');assert.equal(saved.operatorNote,'');
   const crm=JSON.stringify(s.fetched);for(const value of ['Synthetic place','Synthetic transport','No health','Asia/Singapore','How can I'])assert.equal(crm.includes(value),false);
 });

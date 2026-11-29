@@ -1,0 +1,53 @@
+import {submitAnnualIntake} from './annual-intake.mjs';
+import {validateAnnualIntake} from '../js/annual-intake.mjs';
+import {FIRE_GOAT_OFFER, readFireGoatOrder} from '../lib/fire-goat-order.mjs';
+
+const reply = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store'}});
+
+export async function POST(request) {
+  let body;
+  try {
+    const raw = await request.text();
+    if (raw.length > 96000) return reply({error: 'Submission too large.'}, 413);
+    body = JSON.parse(raw);
+    if (!body || !['verify', 'submit'].includes(body.action)) throw Error('Invalid request');
+  } catch {
+    return reply({error: 'Please check your form details.'}, 400);
+  }
+
+  let order;
+  try {
+    order = await readFireGoatOrder(body.sessionId, {
+      apiKey: process.env.STRIPE_FIRE_GOAT_READ_KEY || process.env.STRIPE_API_KEY,
+      linkId: process.env.STRIPE_FIRE_GOAT_PAYMENT_LINK_ID,
+    });
+  } catch {
+    return reply({error: 'Payment verification is temporarily unavailable. Please retry or email Jeff.'}, 503);
+  }
+  if (!order) return reply({error: 'We could not verify this Simplified edition payment. Open the confirmation link from your completed checkout or email Jeff.'}, 404);
+  if (body.action === 'verify') return reply({verified: true, amount: order.amount_total, currency: order.currency.toUpperCase(), live: order.livemode === true});
+  if (order.livemode !== true) return reply({error: 'Test checkouts cannot submit report details.'}, 403);
+
+  const customerEmail = order.customer_details?.email || order.customer_email || '';
+  const emailMatches = typeof body.intake?.email === 'string' && customerEmail && body.intake.email.trim().toLowerCase() === customerEmail.trim().toLowerCase();
+  if (!emailMatches) return reply({error: 'Enter the email address you used at Stripe checkout.'}, 400);
+  const intake = {
+    ...body.intake,
+    product: '2027-annual-outlook',
+    type: undefined,
+    edition: 'simplified',
+    paid: true,
+    stripeSessionId: order.id,
+    orderOffer: FIRE_GOAT_OFFER,
+  };
+  try {
+    validateAnnualIntake(intake);
+  } catch {
+    return reply({error: 'Please check your form details.'}, 400);
+  }
+  try {
+    return reply(await submitAnnualIntake(intake));
+  } catch {
+    return reply({error: 'We could not confirm that your details were saved. Please retry.'}, 502);
+  }
+}

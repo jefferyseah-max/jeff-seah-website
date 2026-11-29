@@ -2,6 +2,7 @@ import {validateAnnualIntake} from './annual-intake.mjs';
 const form=document.getElementById('intakeForm'),readyAt=Date.now();
 const field=id=>document.getElementById(id),value=id=>field(id).value.trim();
 const unknown=field('unknownTime');
+const fireGoat = form.dataset.offer === 'fire-goat-simplified';
 let previousSignature=null,pendingPayload=null;
 field('giftOrder').addEventListener('change',()=>{
   const gift=field('giftOrder').checked;
@@ -23,9 +24,11 @@ form.addEventListener('submit',async event=>{
     if(previousSignature!==null&&previousSignature!==signature){payload.intakeId=crypto.randomUUID();payload.submittedAt=new Date().toISOString();}
     previousSignature=signature;pendingPayload=payload;
     button.disabled=true;button.textContent='Saving...';
-    const response=await fetch('/api/annual-intake',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(30000)});
+    const path = fireGoat ? '/api/fire-goat-intake' : '/api/annual-intake';
+    const request = fireGoat ? {action: 'submit', sessionId: payload.stripeSessionId, intake: payload} : payload;
+    const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:AbortSignal.timeout(40000)});
     const receipt=await response.json();
-    if(!response.ok||receipt.result!=='success'||receipt.saved!==true||receipt.intakeId!==payload.intakeId||receipt.intakeSchemaVersion!==2)throw Error('We could not confirm that your details were saved. Please retry.');
+    if(!response.ok||receipt.result!=='success'||receipt.saved!==true||receipt.intakeId!==payload.intakeId||receipt.intakeSchemaVersion!==2)throw Error((fireGoat && receipt.error) || 'We could not confirm that your details were saved. Please retry.');
     form.hidden=true;field('successState').classList.add('visible');field('successState').scrollIntoView({block:'center',behavior:'smooth'});
   }catch(error){field('formErrorText').textContent=error.name==='TimeoutError'?'We could not confirm that your details were saved. Please retry.':error.message;field('errorState').classList.add('visible');button.disabled=false;button.textContent='Send report details';field('errorState').scrollIntoView({block:'center',behavior:'smooth'});}
 });

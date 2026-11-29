@@ -26,7 +26,7 @@ const PRODUCTS = {
 const COMMON = ['receivedAt', 'submittedAt', 'name', 'email', 'calendarEmail', 'birthDate', 'birthTime',
   'birthTimeUnknown', 'birthCity', 'gender'];
 const TAIL = ['paid', 'stripeSessionId', 'status'];
-const ANNUAL_COLUMNS = ['intakeId','subjectName','residenceCity','residenceRegion','residenceCountry','reportTimeZone','reportTimeZoneConfirmed','reportTimeZoneSource','reportTimeZoneConfirmedAt','employmentStatus','careerFocus','contextObservedAt','circumstances','focalQuestions','exclusions','birthTimeZone','birthTimeConvention'];
+const ANNUAL_COLUMNS = ['intakeId','subjectName','residenceCity','residenceRegion','residenceCountry','reportTimeZone','reportTimeZoneConfirmed','reportTimeZoneSource','reportTimeZoneConfirmedAt','employmentStatus','careerFocus','contextObservedAt','circumstances','focalQuestions','exclusions','birthTimeZone','birthTimeConvention','orderOffer'];
 
 function doGet() {
   return json({ result: 'ok', annualIntakeSchemaVersion: 2, feedbackNotificationVersion: 'annual-feedback-alert-v1', feedbackFormVersions: ['annual-feedback-form-v3'] });
@@ -59,7 +59,9 @@ function doPost(e) {
     if (!saved.duplicate) {
       if (isAnnual && data.intakeSchemaVersion === 2) {
         // The receipt describes storage. A follow-up failure must not invite duplicate client submissions.
-        [function () { notify(product, saved.columns, saved.row); }, function () { enchargeIntake(data, saved.row[saved.columns.indexOf('receivedAt')]); }].forEach(function (followUp) {
+        const followUps = [function () { notify(product, saved.columns, saved.row); }];
+        if (data.orderOffer !== 'fire-goat-simplified') followUps.push(function () { enchargeIntake(data, saved.row[saved.columns.indexOf('receivedAt')]); });
+        followUps.forEach(function (followUp) {
           try { followUp(); } catch (followUpError) {
             console.error('Saved annual intake follow-up failed', data.intakeId, String(followUpError));
             try { MailApp.sendEmail(NOTIFY_EMAIL, 'jeffseah.rocks saved intake follow-up ERROR', 'Intake ID: '+data.intakeId+'\n'+String(followUpError)); }
@@ -279,7 +281,7 @@ function annualIntakeSelfTest() {
       validateAnnual(data);
       const saved = saveIntake(data, PRODUCTS[data.product], 'annual-2027-qa');
       const retry = saveIntake(data, PRODUCTS[data.product], 'annual-2027-qa');
-      if (!retry.duplicate || saved.columns.length !== 33) throw new Error('Transport QA failed');
+      if (!retry.duplicate || !ANNUAL_COLUMNS.every(function (key) { return saved.columns.indexOf(key) >= 0; })) throw new Error('Transport QA failed');
       results.push({ intakeId: data.intakeId, timeZone: item[2], employmentStatus: item[3], questionCount: data.focalQuestions.length, duplicateRetry: true });
     });
     console.log(JSON.stringify({ status: 'pass', tab: 'annual-2027-qa', cases: results, notificationsSent: 0, crmCalls: 0 }));
@@ -294,7 +296,7 @@ function annualLocalClockSelfTest() {
   try {
     const saved=saveIntake(data,PRODUCTS[data.product],'annual-2027-qa');
     const retry=saveIntake(data,PRODUCTS[data.product],'annual-2027-qa');
-    if(!retry.duplicate||saved.columns.length!==33)throw new Error('Local-clock transport QA failed');
+    if(!retry.duplicate||!ANNUAL_COLUMNS.every(function (key) { return saved.columns.indexOf(key) >= 0; }))throw new Error('Local-clock transport QA failed');
     console.log(JSON.stringify({status:'pass',tab:'annual-2027-qa',intakeId:data.intakeId,timingPolicy:data.reportTimeZoneSource,duplicateRetry:true,notificationsSent:0,crmCalls:0}));
   } finally {lock.releaseLock();}
 }

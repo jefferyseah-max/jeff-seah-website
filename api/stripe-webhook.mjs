@@ -14,6 +14,7 @@ import { verifyStripeSignature, handleStripeEvent } from '../lib/billing-anchor.
 import { checkoutSource, sendSignupAlert } from '../lib/signup-alert.mjs';
 import { checkoutEvents, subscriptionEvents, sendToEncharge } from '../lib/encharge.mjs';
 import {relayTrialSignup} from '../lib/trial-order.mjs';
+import {isFireGoatLink, isPaidFireGoatOrder} from '../lib/fire-goat-order.mjs';
 
 export async function POST(request) {
   const apiKey = process.env.STRIPE_API_KEY;
@@ -36,7 +37,14 @@ export async function POST(request) {
       ?await relayTrialSignup(event,{secret:process.env.PORTAL_TRIAL_SIGNUP_SECRET}):null;
     let result;
     if (event.type === 'checkout.session.completed') {
-      const events = checkoutEvents(event.data.object);
+      const checkout = event.data.object;
+      const fireGoatLink = process.env.STRIPE_FIRE_GOAT_PAYMENT_LINK_ID;
+      if (isFireGoatLink(checkout, fireGoatLink)) {
+        // Keep the Simplified offer out of the full-edition Encharge flows.
+        const paid = event.livemode === true && isPaidFireGoatOrder(checkout, fireGoatLink);
+        return Response.json({action: paid ? 'fire-goat-payment-confirmed' : 'ignored'});
+      }
+      const events = checkoutEvents(checkout);
       if (!events.length) {
         result = { action: 'ignored', reason: 'not a known product' };
       } else {
