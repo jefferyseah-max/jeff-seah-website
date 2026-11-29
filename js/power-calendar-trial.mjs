@@ -26,7 +26,6 @@ form.addEventListener('submit', async (event) => {
   const details = Object.fromEntries(new FormData(form));
   details.birthTimeUnknown = fields.birthTimeUnknown.checked;
   details.consent = fields.consent.checked;
-  details.marketingConsent = fields.marketingConsent.checked;
   details.source = source;
   const signature = JSON.stringify(details);
   if (pending?.signature !== signature) pending = { signature, requestId: crypto.randomUUID() };

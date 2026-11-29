@@ -18,4 +18,4 @@ The intake Apps Script change appends `orderOffer` by header, preserves existing
 
 Both Fire Goat acquisition buttons open /power-calendar-trial. Local and Vercel previews do not submit data. Before enabling the production funnel, deploy the updated Apps Script and set the same POWER_CALENDAR_TRIAL_INTAKE_SECRET in the Apps Script properties and Vercel. Verify one operator-approved synthetic submission end to end. Check the private power-calendar-trial-leads intake tab. No lead goes to the annual buyer CRM flow.
 
-Grant the requested 30 days of calendar access manually, beginning when access is ready. Use only leads who opted in to future offers for marketing. Keep birth details in the private intake tab. Any SGD17 monthly subscription requires a separate live Stripe link and an explicit checkout by the customer.
+Grant the requested 30 days of calendar access manually, beginning when access is ready. The form records no consent for general marketing. Keep birth details in the private intake tab. Any SGD17 monthly subscription requires a separate live Stripe link and an explicit checkout by the customer.

@@ -23,7 +23,7 @@ export function trialDetails(input) {
   }
   const source = ['fire_goat_exit', 'fire_goat_footer'].includes(input.source) ? input.source : 'direct';
   return { requestId, name, email, birthDate, birthTime, birthTimeUnknown: input.birthTimeUnknown === true,
-    birthCity, gender: input.gender, source, marketingConsent: input.marketingConsent === true };
+    birthCity, gender: input.gender, source, marketingConsent: false };
 }
 
 export async function POST(request) {
