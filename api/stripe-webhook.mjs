@@ -14,7 +14,9 @@ import { verifyStripeSignature, handleStripeEvent } from '../lib/billing-anchor.
 import { checkoutSource, sendSignupAlert } from '../lib/signup-alert.mjs';
 import { checkoutEvents, subscriptionEvents, sendToEncharge } from '../lib/encharge.mjs';
 import {relayTrialSignup} from '../lib/trial-order.mjs';
+import {isFireGoatLink, isPaidFireGoatOrder} from '../lib/fire-goat-order.mjs';
 import { GENG_ZI_CONTINUATION_OFFER } from '../lib/geng-zi-continuation.mjs';
+import { relayGengZiConfirmation } from '../lib/geng-zi-handoff.mjs';
 
 export async function POST(request) {
   const apiKey = process.env.STRIPE_API_KEY;
@@ -31,8 +33,11 @@ export async function POST(request) {
 
   try {
     const event = JSON.parse(raw);
-    // Reconcile this one cohort in Stripe. Its continuation is separate from the legacy trial and CRM flows.
+    // This cohort remains separate from legacy billing, trial provisioning and CRM flows.
     if (event.data?.object?.metadata?.offer === GENG_ZI_CONTINUATION_OFFER) {
+      if (process.env.GENG_ZI_HANDOFF_ENABLED === 'enabled' && await relayGengZiConfirmation(event, {
+        apiKey, priceId: process.env.GENG_ZI_MONTHLY_PRICE_ID, secret: process.env.POWER_CALENDAR_TRIAL_INTAKE_SECRET,
+      })) return Response.json({ action: 'geng-zi-confirmed' });
       return Response.json({ action: 'ignored', reason: 'Geng Zi continuation' });
     }
     // Registration is idempotent and happens before existing CRM side effects.
@@ -41,7 +46,14 @@ export async function POST(request) {
       ?await relayTrialSignup(event,{secret:process.env.PORTAL_TRIAL_SIGNUP_SECRET}):null;
     let result;
     if (event.type === 'checkout.session.completed') {
-      const events = checkoutEvents(event.data.object);
+      const checkout = event.data.object;
+      const fireGoatLink = process.env.STRIPE_FIRE_GOAT_PAYMENT_LINK_ID;
+      if (isFireGoatLink(checkout, fireGoatLink)) {
+        // Keep the Simplified offer out of the full-edition Encharge flows.
+        const paid = event.livemode === true && isPaidFireGoatOrder(checkout, fireGoatLink);
+        return Response.json({action: paid ? 'fire-goat-payment-confirmed' : 'ignored'});
+      }
+      const events = checkoutEvents(checkout);
       if (!events.length) {
         result = { action: 'ignored', reason: 'not a known product' };
       } else {

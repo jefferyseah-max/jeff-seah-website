@@ -113,6 +113,7 @@ Deadline: {due:%Y-%m-%d %H:%M} SGT (7 days from intake; promised to the client).
 - Name: {row.get('name')}
 - Email: {row.get('email')}
 - Edition to open first: {row.get('edition')}
+- Order offer: {row.get('orderOffer') or 'Check the Stripe receipt'}
 - Payment: {paid_note(row)}
 - Birth details, work type and decisions: Sheet "jeffseah.rocks Intake", tab `annual-2027`, row with
   receivedAt `{row.get('receivedAt')}`. Do not copy birth details into this note or any log.

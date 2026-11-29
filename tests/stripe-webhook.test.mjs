@@ -20,6 +20,26 @@ function withEnv(env, fn) {
   return fn().finally(() => { process.env = saved; });
 }
 
+test('signed Simplified payment skips the existing full-edition CRM flow', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => assert.fail('This checkout must cause no CRM call');
+  try {
+    await withEnv({STRIPE_API_KEY: 'rk_test', STRIPE_WEBHOOK_SECRET: secret, STRIPE_FIRE_GOAT_PAYMENT_LINK_ID: 'plink_synthetic'}, async () => {
+      const checkout = {
+        mode: 'payment', status: 'complete', payment_status: 'paid', currency: 'sgd', amount_total: 3800,
+        payment_link: 'plink_synthetic', success_url: 'https://www.jeffseah.rocks/2027-next',
+        customer_details: {email: 'synthetic@example.invalid'},
+      };
+      const body = JSON.stringify({id: 'evt_synthetic', type: 'checkout.session.completed', livemode: true, data: {object: checkout}});
+      const response = await POST(request(body, sign(body)));
+      assert.equal(response.status, 200);
+      assert.equal((await response.json()).action, 'fire-goat-payment-confirmed');
+    });
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
 test('route refuses to run without both secrets', async () => {
   await withEnv({ STRIPE_API_KEY: '', STRIPE_WEBHOOK_SECRET: '' }, async () => {
     assert.equal((await POST(request('{}', ''))).status, 503);

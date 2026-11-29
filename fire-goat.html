@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="en" class="preload">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 Fire Goat Outlook | Simplified Edition | Jeff Seah</title>
+  <meta name="description" content="Your personalized 2027 Fire Goat outlook in plain English, based on your birth chart. Simplified edition, SGD 38." />
+  <link rel="canonical" href="https://www.jeffseah.rocks/fire-goat" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/img/seal-64.png" />
+  <link rel="apple-touch-icon" href="/img/seal-128.png" />
+
+  <meta property="og:type" content="product" />
+  <meta property="og:site_name" content="Jeff Seah" />
+  <meta property="og:title" content="2027 Fire Goat Outlook, Simplified Edition | Jeff Seah" />
+  <meta property="og:description" content="A private, month-by-month 2027 Outlook based on your full birth chart. Simplified edition, SGD 38." />
+  <meta property="og:url" content="https://www.jeffseah.rocks/fire-goat" />
+  <meta property="og:image" content="https://www.jeffseah.rocks/img/2027/og-2027.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027 Fire Goat Outlook, Simplified Edition | Jeff Seah" />
+  <meta name="twitter:description" content="A private, month-by-month 2027 Outlook based on your full birth chart. Simplified edition, SGD 38." />
+  <meta name="twitter:image" content="https://www.jeffseah.rocks/img/2027/og-2027.jpg" />
+
+  <script>
+    // Animated elements start hidden only when motion is allowed. Failsafe: show everything after 2.5 s if GSAP never runs.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.remove('preload');
+    else setTimeout(() => document.documentElement.classList.remove('preload'), 2500);
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;700;800&family=Space+Mono&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/outlook-2027.css" />
+
+
+  <style>
+    :root {
+      --obsidian: #0B0C10;
+      --coal: #13151B;
+      --gold: #D4AF37;
+      --ember: #E06D53;
+      --ivory: #EDE6D6;
+      --ash: #A8ADB6;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--obsidian); color: var(--ivory); }
+    [x-cloak] { display: none !important; }
+    .preload [data-anim] { opacity: 0; }
+    section[id], div[id] { scroll-margin-top: 5.5rem; }
+
+    /* Ambient layer: gold dawn top left, Ding Fire ember low right, film grain over both. */
+    .ambient {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(60rem 40rem at 8% -10%, rgba(212, 175, 55, 0.10), transparent 60%),
+        radial-gradient(50rem 36rem at 92% 70%, rgba(224, 109, 83, 0.12), transparent 62%),
+        radial-gradient(30rem 30rem at 70% 20%, rgba(224, 109, 83, 0.05), transparent 70%),
+        var(--obsidian);
+    }
+    .ambient::after {
+      content: ''; position: absolute; inset: 0; opacity: 0.06; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .hairline { border-color: rgba(237, 230, 214, 0.08); }
+    .gold-rule { height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent); }
+
+    /* Tones for the readout: harmony gold, friction ember, open field ash. */
+    .tone-gold { --tone: var(--gold); }
+    .tone-ember { --tone: var(--ember); }
+    .tone-ash { --tone: var(--ash); }
+    .tone-text { color: var(--tone); }
+    .chip {
+      border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+      background: color-mix(in srgb, var(--tone) 10%, transparent);
+      color: var(--tone);
+    }
+    .tone-bar { background: var(--tone); box-shadow: 0 0 18px color-mix(in srgb, var(--tone) 60%, transparent); }
+
+    /* Primary CTA: molten gold with an ember undertone on hover. */
+    /* --mx / --my: a few px of magnetic pull toward the cursor (fine pointers only, set in JS). */
+    .btn-ember {
+      position: relative; overflow: hidden; isolation: isolate;
+      background: linear-gradient(135deg, #E9C766 0%, var(--gold) 45%, #C98E3A 100%);
+      color: var(--obsidian);
+      box-shadow: 0 10px 40px -12px rgba(212, 175, 55, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+      transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+    }
+    /* Light sweep: on hover, and once when a price button scrolls into view (.is-charged). */
+    .btn-ember::after {
+      content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 248, 225, 0.7) 50%, transparent 65%) 150% 0 / 250% 100% no-repeat;
+    }
+    .btn-ember.is-charged::after { animation: btnSheen 1.1s cubic-bezier(0.4, 0, 0.2, 1) 1; }
+    @keyframes btnSheen { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+    @media (hover: hover) {
+      .btn-ember:hover {
+        transform: translate3d(var(--mx, 0px), calc(var(--my, 0px) - 3px), 0);
+        box-shadow: 0 24px 64px -14px rgba(224, 109, 83, 0.7), 0 10px 28px -12px rgba(233, 199, 102, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+      .btn-ember:hover::after { animation: btnSheen 0.9s cubic-bezier(0.4, 0, 0.2, 1) 1; }
+    }
+    /* Press: the tactile cue phones actually get. */
+    .btn-ember:active {
+      transform: translate3d(var(--mx, 0px), calc(var(--my, 0px) + 1px), 0) scale(0.98);
+      box-shadow: 0 6px 22px -10px rgba(224, 109, 83, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition-duration: 0.12s;
+    }
+    .btn-ember:focus-visible, .focus-ring:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    /* Scarcity badge: live ember dot. */
+    .pulse-dot { position: relative; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--ember); }
+    .pulse-dot::after {
+      content: ''; position: absolute; inset: -4px; border-radius: 9999px; border: 1px solid var(--ember);
+      animation: ping 2s var(--ease) infinite;
+    }
+    @keyframes ping { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }
+
+    /* Nav seal. Layers stack in one square; only the ring (and its glint) turns. */
+    .seal { position: relative; display: inline-block; flex-shrink: 0; }
+    .seal > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .seal-ring, .seal-glint { transition: transform 1.1s cubic-bezier(0.45, 0, 0.2, 1); }
+    .seal-glint, .seal-sheen {
+      -webkit-mask: url(/img/seal-ring.png) center / 100% 100% no-repeat;
+      mask: url(/img/seal-ring.png) center / 100% 100% no-repeat;
+    }
+    /* A single warm glint on the ring, visible only while hovered, so the turn reads. */
+    .seal-glint {
+      background: conic-gradient(from 300deg, transparent 0deg, rgba(255, 240, 205, 0.95) 28deg, transparent 60deg);
+      opacity: 0; transition: transform 1.1s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.5s ease;
+    }
+    /* Load sheen: masked to the whole seal, swept once, then gone. */
+    .seal-sheen {
+      -webkit-mask-image: url(/img/seal-mark.png); mask-image: url(/img/seal-mark.png);
+      background: linear-gradient(115deg, transparent 38%, rgba(255, 243, 212, 0.95) 50%, transparent 62%) 130% 0 / 300% 100% no-repeat;
+    }
+    .seal-sheen.is-sweeping { animation: seal-sheen 1.2s cubic-bezier(0.4, 0, 0.2, 1) 1 both; }
+    @keyframes seal-sheen { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+    @media (hover: hover) and (pointer: fine) {
+      .seal-link:hover .seal-ring, .seal-link:hover .seal-glint { transform: rotate(180deg); }
+      .seal-link:hover .seal-glint { opacity: 1; }
+    }
+
+    /* Watermark Luopan, deep in the background. */
+    .watermark { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .watermark svg { aspect-ratio: 1; height: auto; opacity: 0.035; }
+
+    /* Contact wheel. */
+    .panel {
+      background: linear-gradient(180deg, rgba(19, 21, 27, 0.92), rgba(11, 12, 16, 0.92));
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(237, 230, 214, 0.04);
+    }
+    .wheel-spin { transform-origin: 50% 50%; animation: spin 180s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .node {
+      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .node:hover { transform: translate(-50%, -50%) scale(1.06); }
+    .node.is-selected { transform: translate(-50%, -50%) scale(1.12); }
+    .node.is-year::before {
+      content: ''; position: absolute; inset: -5px; border-radius: 9999px; border: 1px solid rgba(224, 109, 83, 0.55);
+      animation: ping 3s var(--ease) infinite;
+    }
+    .chords { filter: drop-shadow(0 0 3px rgba(212, 175, 55, 0.45)); }
+    /* Clock hand: a gold wedge swept once around the branch ring as the twelve nodes cascade in. */
+    .sweep-hand {
+      position: absolute; inset: 0; border-radius: 9999px; pointer-events: none; opacity: 0;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 290deg, rgba(212, 175, 55, 0.28) 352deg, rgba(255, 243, 196, 0.85) 359deg, transparent 360deg);
+      -webkit-mask: radial-gradient(circle, transparent 31%, #000 32%, #000 49%, transparent 49.5%);
+      mask: radial-gradient(circle, transparent 31%, #000 32%, #000 49%, transparent 49.5%);
+    }
+    /* Resonance pulse: rings radiating from the chosen branch. */
+    .resonance {
+      position: absolute; width: 15%; aspect-ratio: 1; border-radius: 9999px; border: 1.5px solid; pointer-events: none;
+    }
+
+    /* Locked 12-month map shimmer. Deliberately uncoloured: it is a placeholder, not a reading. */
+    .locked-cell {
+      background: linear-gradient(110deg, rgba(237, 230, 214, 0.05) 30%, rgba(212, 175, 55, 0.18) 50%, rgba(237, 230, 214, 0.05) 70%);
+      background-size: 250% 100%;
+      animation: shimmer 2.8s linear infinite;
+    }
+    @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .wheel-spin, .pulse-dot::after, .node.is-year::before, .locked-cell, .seal-sheen.is-sweeping { animation: none; }
+      .seal-ring, .seal-glint { transition: none; }
+      .seal-link:hover .seal-ring, .seal-link:hover .seal-glint { transform: none; }
+      .node, .btn-ember { transition: none; }
+      .btn-ember::after, .btn-ember:hover::after, .btn-ember.is-charged::after { animation: none; }
+    }
+    /* Hero eyebrow: 丁未 warms from muted gold to ember (Fire Goat year). */
+    .ember-glow { color: rgba(212, 175, 55, 0.55); animation: emberShift 1.5s ease-in-out 0.9s forwards; }
+    @keyframes emberShift { to { color: var(--ember); text-shadow: 0 0 12px rgba(224, 109, 83, 0.5), 0 0 2px rgba(224, 109, 83, 0.7); } }
+
+    /* Footer: a slow light sweep across the seal, then the line, repeating every 9 s once the footer has been seen. */
+    .sweep-seal { position: relative; display: inline-block; flex: none; line-height: 0; }
+    .sweep-seal::after { content: ""; position: absolute; inset: 0; opacity: 0;
+      background: linear-gradient(100deg, transparent 40%, rgba(255, 243, 196, 0.95) 50%, transparent 60%) 130% 0 / 300% 100% no-repeat;
+      -webkit-mask: url(/img/seal-mark.png) center / contain no-repeat; mask: url(/img/seal-mark.png) center / contain no-repeat; }
+    .sweep-text { position: relative; }
+    .sweep-text::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; color: transparent; pointer-events: none;
+      -webkit-background-clip: text; background-clip: text;
+      background: linear-gradient(100deg, transparent 40%, rgba(255, 243, 196, 0.95) 50%, transparent 60%) 130% 0 / 300% 100% no-repeat;
+      -webkit-background-clip: text; background-clip: text; }
+    .is-swept .sweep-seal::after { opacity: 1; animation: sweepSeal 9s ease-in-out infinite; }
+    .is-swept .sweep-text::after { opacity: 1; animation: sweepText 9s ease-in-out 0.9s infinite both; }
+    @keyframes footSweep { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+    /* Looping sweeps: the pass takes the first part of the cycle, then the light rests off to the left. */
+    @keyframes sweepSeal { 0% { background-position: 130% 0; } 18% { background-position: -30% 0; } 100% { background-position: -30% 0; } }
+    @keyframes sweepText { 0% { background-position: 130% 0; } 38% { background-position: -30% 0; } 100% { background-position: -30% 0; } }
+    @media (prefers-reduced-motion: reduce) { .ember-glow { animation: none; color: var(--ember); } .is-swept .sweep-seal::after, .is-swept .sweep-text::after { animation: none; opacity: 0; } }
+    /* Hero eyebrow: a slow light sweep after 丁未 has warmed, left to right across both phrases, every 10 s. */
+    .eb-sweep { position: relative; }
+    .eb-sweep::after { content: attr(data-text); position: absolute; inset: 0; color: transparent; pointer-events: none;
+      background: linear-gradient(100deg, transparent 40%, rgba(255, 243, 196, 0.95) 50%, transparent 60%) 130% 0 / 300% 100% no-repeat;
+      -webkit-background-clip: text; background-clip: text; animation: ebLoop 10s ease-in-out 2.8s infinite both; }
+    @keyframes ebLoop { 0% { background-position: 130% 0; } 26% { background-position: -30% 0; } 100% { background-position: -30% 0; } }
+    .eb-sweep-2::after { animation-delay: 4.6s; }
+    /* Power Calendar bridge: quiet days; the lit ones drift to nearby days with a slow crossfade (JS). */
+    .pc-day { background: rgba(237, 230, 214, 0.08); transition: background-color 1.4s ease-in-out, box-shadow 1.4s ease-in-out; }
+    .pc-day.is-gold { background: rgba(212, 175, 55, 0.78); box-shadow: 0 0 6px rgba(212, 175, 55, 0.35); }
+    .pc-day.is-ember { background: rgba(224, 109, 83, 0.45); }
+    @media (prefers-reduced-motion: reduce) { .pc-day { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .eb-sweep::after { animation: none; } }
+
+    /* Power Calendar trial band after the FAQ: secondary to the Outlook, so outlined gold, not ember. */
+    .pc-band { margin-top: 56px; display: grid; gap: 20px; align-items: center; border: 1px solid rgba(212, 175, 55, 0.22); border-radius: 24px; padding: 24px; background: rgba(255, 255, 255, 0.02); text-align: left; }
+    @media (min-width: 640px) { .pc-band { grid-template-columns: 1fr auto; gap: 28px; padding: 28px 32px; } }
+    .pc-band-title { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; line-height: 1.15; color: var(--ivory); }
+    .pc-band-body { margin-top: 8px; font-size: 17px; line-height: 1.6; color: rgba(237, 230, 214, 0.85); }
+    .pc-band-fine { margin-top: 6px; font-size: 15px; color: var(--ash); }
+    .pc-band-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .pc-band-btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; white-space: nowrap; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.6); padding: 0 22px; font-size: 16px; font-weight: 800; color: var(--gold); transition: background-color 0.2s, border-color 0.2s; }
+    .pc-band-btn:hover { background: rgba(212, 175, 55, 0.1); border-color: var(--gold); }
+    .pc-band-link { font-size: 15px; color: var(--ash); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(168, 173, 182, 0.4); }
+    .pc-band-link:hover { color: var(--ivory); }
+    .pc-band-btn:focus-visible, .pc-band-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    @media (max-width: 639px) { .pc-band-btn { width: 100%; } }
+    /* Exit offer: Power Calendar trial for visitors leaving without the Outlook (script at the end of body). */
+    .xo { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; }
+    .xo[hidden] { display: none; }
+    .xo-backdrop { position: absolute; inset: 0; background: rgba(5, 6, 9, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.35s ease; }
+    .xo-card {
+      position: relative; width: 100%; max-width: 34rem; max-height: calc(100vh - 32px); overflow-y: auto;
+      border-radius: 28px; border: 1px solid rgba(212, 175, 55, 0.28); padding: 36px 32px 28px;
+      background: radial-gradient(28rem 18rem at 100% 0%, rgba(224, 109, 83, 0.12), transparent 65%),
+                  radial-gradient(24rem 16rem at 0% 0%, rgba(212, 175, 55, 0.10), transparent 60%), var(--coal);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      opacity: 0; transform: translateY(18px) scale(0.98); transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .xo.is-open .xo-backdrop { opacity: 1; }
+    .xo.is-open .xo-card { opacity: 1; transform: none; }
+    .xo-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; color: var(--ash); transition: color 0.2s, background-color 0.2s; }
+    .xo-close:hover { color: var(--ivory); background: rgba(237, 230, 214, 0.08); }
+    .xo-close:focus-visible, .xo-link:focus-visible, .xo-skip:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .xo-eyebrow { font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+    .xo-title { margin-top: 12px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 2.35rem; line-height: 1.02; color: var(--ivory); }
+    .xo-title em { display: block; color: var(--gold); }
+    .xo-body { margin-top: 14px; font-size: 17px; line-height: 1.6; color: rgba(237, 230, 214, 0.85); }
+    .xo-shot { margin: 22px 0 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.22); background: #10262a; }
+    .xo-shot { position: relative; }
+    .xo-shot video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #0b1416; cursor: pointer; }
+    .xo-sound { position: absolute; top: 10px; right: 10px; display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.5); background: rgba(11, 12, 16, 0.78); color: var(--ivory); font-size: 13px; font-weight: 700; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: border-color 0.2s, color 0.2s; }
+    .xo-sound:hover, .xo-sound[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+    .xo-sound:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .xo-cta { margin-top: 24px; display: flex; width: 100%; align-items: center; justify-content: center; gap: 12px; border-radius: 999px; padding: 18px 24px; font-size: 16px; font-weight: 800; letter-spacing: 0.02em; }
+    .xo-fine { margin-top: 10px; text-align: center; font-size: 15px; color: var(--ash); }
+    .xo-links { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; font-size: 15px; }
+    .xo-link { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(212, 175, 55, 0.4); }
+    .xo-skip { color: var(--ash); }
+    .xo-skip:hover { color: var(--ivory); }
+    @media (max-height: 860px) and (min-width: 421px) {
+      .xo-card { padding: 24px 30px 10px; }
+      .xo-title { font-size: 2rem; }
+      .xo-body { margin-top: 8px; }
+      .xo-shot { margin-top: 12px; }
+      .xo-cta { margin-top: 14px; padding: 15px 24px; }
+      .xo-fine { margin-top: 8px; }
+      .xo-links { margin-top: 6px; }
+    }
+    @media (max-width: 420px) { .xo-card { padding: 32px 20px 18px; } .xo-title { font-size: 2rem; } }
+    @media (max-width: 350px) { .xo-card { padding: 30px 14px 20px; } }
+    @media (prefers-reduced-motion: reduce) { .xo-backdrop, .xo-card { transition: none; } }
+  </style>
+
+  <!-- Self-hosted, so no third-party host sits on the paint path. Deferred scripts run in order once the page
+       is parsed: GSAP, then Alpine. The inline scripts in the body have registered their alpine:init listeners by then. -->
+  <script defer src="/js/vendor/gsap-3.12.5.min.js"></script>
+  <script defer src="/js/vendor/alpine-3.14.9.min.js"></script>
+  <script defer src="/js/engagement.js"></script>
+  <script defer src="/js/measure.js"></script>
+  <script type="module" src="/js/fire-goat-checkout.mjs"></script>
+</head>
+
+<body class="font-sans font-light antialiased selection:bg-gold/30">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-[15px] focus:font-bold focus:text-obsidian">Skip to content</a>
+  <div class="ambient" aria-hidden="true"></div>
+  <!-- Watermark Luopan: ticks, 12 branches, Later Heaven trigrams (north at top), Taiji. Used at 3.5% opacity. -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false"><symbol id="bagua" viewBox="-500 -500 1000 1000"><circle r="492" fill="none" stroke="#D4AF37" stroke-width="1.2"/><circle r="470" fill="none" stroke="#D4AF37" stroke-width="0.6"/><line x1="0.0" y1="-452.0" x2="0.0" y2="-492.0" stroke="#D4AF37" stroke-width="1.4"/><line x1="41.0" y1="-468.2" x2="42.9" y2="-490.1" stroke="#D4AF37" stroke-width="0.7"/><line x1="81.6" y1="-462.9" x2="85.4" y2="-484.5" stroke="#D4AF37" stroke-width="0.7"/><line x1="117.0" y1="-436.6" x2="127.3" y2="-475.2" stroke="#D4AF37" stroke-width="1.4"/><line x1="160.7" y1="-441.7" x2="168.3" y2="-462.3" stroke="#D4AF37" stroke-width="0.7"/><line x1="198.6" y1="-426.0" x2="207.9" y2="-445.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="226.0" y1="-391.4" x2="246.0" y2="-426.1" stroke="#D4AF37" stroke-width="1.4"/><line x1="269.6" y1="-385.0" x2="282.2" y2="-403.0" stroke="#D4AF37" stroke-width="0.7"/><line x1="302.1" y1="-360.0" x2="316.3" y2="-376.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="319.6" y1="-319.6" x2="347.9" y2="-347.9" stroke="#D4AF37" stroke-width="1.4"/><line x1="360.0" y1="-302.1" x2="376.9" y2="-316.3" stroke="#D4AF37" stroke-width="0.7"/><line x1="385.0" y1="-269.6" x2="403.0" y2="-282.2" stroke="#D4AF37" stroke-width="0.7"/><line x1="391.4" y1="-226.0" x2="426.1" y2="-246.0" stroke="#D4AF37" stroke-width="1.4"/><line x1="426.0" y1="-198.6" x2="445.9" y2="-207.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="441.7" y1="-160.7" x2="462.3" y2="-168.3" stroke="#D4AF37" stroke-width="0.7"/><line x1="436.6" y1="-117.0" x2="475.2" y2="-127.3" stroke="#D4AF37" stroke-width="1.4"/><line x1="462.9" y1="-81.6" x2="484.5" y2="-85.4" stroke="#D4AF37" stroke-width="0.7"/><line x1="468.2" y1="-41.0" x2="490.1" y2="-42.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="452.0" y1="-0.0" x2="492.0" y2="-0.0" stroke="#D4AF37" stroke-width="1.4"/><line x1="468.2" y1="41.0" x2="490.1" y2="42.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="462.9" y1="81.6" x2="484.5" y2="85.4" stroke="#D4AF37" stroke-width="0.7"/><line x1="436.6" y1="117.0" x2="475.2" y2="127.3" stroke="#D4AF37" stroke-width="1.4"/><line x1="441.7" y1="160.7" x2="462.3" y2="168.3" stroke="#D4AF37" stroke-width="0.7"/><line x1="426.0" y1="198.6" x2="445.9" y2="207.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="391.4" y1="226.0" x2="426.1" y2="246.0" stroke="#D4AF37" stroke-width="1.4"/><line x1="385.0" y1="269.6" x2="403.0" y2="282.2" stroke="#D4AF37" stroke-width="0.7"/><line x1="360.0" y1="302.1" x2="376.9" y2="316.3" stroke="#D4AF37" stroke-width="0.7"/><line x1="319.6" y1="319.6" x2="347.9" y2="347.9" stroke="#D4AF37" stroke-width="1.4"/><line x1="302.1" y1="360.0" x2="316.3" y2="376.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="269.6" y1="385.0" x2="282.2" y2="403.0" stroke="#D4AF37" stroke-width="0.7"/><line x1="226.0" y1="391.4" x2="246.0" y2="426.1" stroke="#D4AF37" stroke-width="1.4"/><line x1="198.6" y1="426.0" x2="207.9" y2="445.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="160.7" y1="441.7" x2="168.3" y2="462.3" stroke="#D4AF37" stroke-width="0.7"/><line x1="117.0" y1="436.6" x2="127.3" y2="475.2" stroke="#D4AF37" stroke-width="1.4"/><line x1="81.6" y1="462.9" x2="85.4" y2="484.5" stroke="#D4AF37" stroke-width="0.7"/><line x1="41.0" y1="468.2" x2="42.9" y2="490.1" stroke="#D4AF37" stroke-width="0.7"/><line x1="0.0" y1="452.0" x2="0.0" y2="492.0" stroke="#D4AF37" stroke-width="1.4"/><line x1="-41.0" y1="468.2" x2="-42.9" y2="490.1" stroke="#D4AF37" stroke-width="0.7"/><line x1="-81.6" y1="462.9" x2="-85.4" y2="484.5" stroke="#D4AF37" stroke-width="0.7"/><line x1="-117.0" y1="436.6" x2="-127.3" y2="475.2" stroke="#D4AF37" stroke-width="1.4"/><line x1="-160.7" y1="441.7" x2="-168.3" y2="462.3" stroke="#D4AF37" stroke-width="0.7"/><line x1="-198.6" y1="426.0" x2="-207.9" y2="445.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="-226.0" y1="391.4" x2="-246.0" y2="426.1" stroke="#D4AF37" stroke-width="1.4"/><line x1="-269.6" y1="385.0" x2="-282.2" y2="403.0" stroke="#D4AF37" stroke-width="0.7"/><line x1="-302.1" y1="360.0" x2="-316.3" y2="376.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="-319.6" y1="319.6" x2="-347.9" y2="347.9" stroke="#D4AF37" stroke-width="1.4"/><line x1="-360.0" y1="302.1" x2="-376.9" y2="316.3" stroke="#D4AF37" stroke-width="0.7"/><line x1="-385.0" y1="269.6" x2="-403.0" y2="282.2" stroke="#D4AF37" stroke-width="0.7"/><line x1="-391.4" y1="226.0" x2="-426.1" y2="246.0" stroke="#D4AF37" stroke-width="1.4"/><line x1="-426.0" y1="198.6" x2="-445.9" y2="207.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="-441.7" y1="160.7" x2="-462.3" y2="168.3" stroke="#D4AF37" stroke-width="0.7"/><line x1="-436.6" y1="117.0" x2="-475.2" y2="127.3" stroke="#D4AF37" stroke-width="1.4"/><line x1="-462.9" y1="81.6" x2="-484.5" y2="85.4" stroke="#D4AF37" stroke-width="0.7"/><line x1="-468.2" y1="41.0" x2="-490.1" y2="42.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="-452.0" y1="0.0" x2="-492.0" y2="0.0" stroke="#D4AF37" stroke-width="1.4"/><line x1="-468.2" y1="-41.0" x2="-490.1" y2="-42.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="-462.9" y1="-81.6" x2="-484.5" y2="-85.4" stroke="#D4AF37" stroke-width="0.7"/><line x1="-436.6" y1="-117.0" x2="-475.2" y2="-127.3" stroke="#D4AF37" stroke-width="1.4"/><line x1="-441.7" y1="-160.7" x2="-462.3" y2="-168.3" stroke="#D4AF37" stroke-width="0.7"/><line x1="-426.0" y1="-198.6" x2="-445.9" y2="-207.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="-391.4" y1="-226.0" x2="-426.1" y2="-246.0" stroke="#D4AF37" stroke-width="1.4"/><line x1="-385.0" y1="-269.6" x2="-403.0" y2="-282.2" stroke="#D4AF37" stroke-width="0.7"/><line x1="-360.0" y1="-302.1" x2="-376.9" y2="-316.3" stroke="#D4AF37" stroke-width="0.7"/><line x1="-319.6" y1="-319.6" x2="-347.9" y2="-347.9" stroke="#D4AF37" stroke-width="1.4"/><line x1="-302.1" y1="-360.0" x2="-316.3" y2="-376.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="-269.6" y1="-385.0" x2="-282.2" y2="-403.0" stroke="#D4AF37" stroke-width="0.7"/><line x1="-226.0" y1="-391.4" x2="-246.0" y2="-426.1" stroke="#D4AF37" stroke-width="1.4"/><line x1="-198.6" y1="-426.0" x2="-207.9" y2="-445.9" stroke="#D4AF37" stroke-width="0.7"/><line x1="-160.7" y1="-441.7" x2="-168.3" y2="-462.3" stroke="#D4AF37" stroke-width="0.7"/><line x1="-117.0" y1="-436.6" x2="-127.3" y2="-475.2" stroke="#D4AF37" stroke-width="1.4"/><line x1="-81.6" y1="-462.9" x2="-85.4" y2="-484.5" stroke="#D4AF37" stroke-width="0.7"/><line x1="-41.0" y1="-468.2" x2="-42.9" y2="-490.1" stroke="#D4AF37" stroke-width="0.7"/><circle r="452" fill="none" stroke="#D4AF37" stroke-width="0.6"/><text transform="rotate(0)" y="-402" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC, serif" font-size="36" fill="#D4AF37">子</text><line x1="96.3" y1="-359.3" x2="117.0" y2="-436.6" stroke="#D4AF37" stroke-width="0.6"/><text transform="rotate(30)" y="-402" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC, serif" font-size="36" fill="#D4AF37">丑</text><line x1="263.0" y1="-263.0" x2="319.6" y2="-319.6" stroke="#D4AF37" stroke-width="0.6"/><text transform="rotate(60)" y="-402" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC, serif" font-size="36" fill="#D4AF37">寅</text><line x1="359.3" y1="-96.3" x2="436.6" y2="-117.0" stroke="#D4AF37" stroke-width="0.6"/><text transform="rotate(90)" y="-402" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC, serif" font-size="36" fill="#D4AF37">卯</text><line x1="359.3" y1="96.3" x2="436.6" y2="117.0" stroke="#D4AF37" stroke-width="0.6"/><text transform="rotate(120)" y="-402" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC, serif" font-size="36" fill="#D4AF37">辰</text><line x1="263.0" y1="263.0" x2="319.6" y2="319.6" stroke="#D4AF37" stroke-width="0.6"/><text transform="rotate(150)" y="-402" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC, serif" font-size="36" fill="#D4AF37">巳</text><line x1="96.3" y1="359.3" x2="117.0" y2="436.6" stroke="#D4AF37" stroke-width="0.6"/><text transform="rotate(180)" y="-402" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC, serif" font-size="36" fill="#D4AF37">午</text><line x1="-96.3" y1="359.3" x2="-117.0" y2="436.6" stroke="#D4AF37" stroke-width="0.6"/><text transform="rotate(210)" y="-402" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC, serif" font-size="36" fill="#D4AF37">未</text><line x1="-263.0" y1="263.0" x2="-319.6" y2="319.6" stroke="#D4AF37" stroke-width="0.6"/><text transform="rotate(240)" y="-402" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC, serif" font-size="36" fill="#D4AF37">申</text><line x1="-359.3" y1="96.3" x2="-436.6" y2="117.0" stroke="#D4AF37" stroke-width="0.6"/><text transform="rotate(270)" y="-402" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC, serif" font-size="36" fill="#D4AF37">酉</text><line x1="-359.3" y1="-96.3" x2="-436.6" y2="-117.0" stroke="#D4AF37" stroke-width="0.6"/><text transform="rotate(300)" y="-402" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC, serif" font-size="36" fill="#D4AF37">戌</text><line x1="-263.0" y1="-263.0" x2="-319.6" y2="-319.6" stroke="#D4AF37" stroke-width="0.6"/><text transform="rotate(330)" y="-402" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif TC, serif" font-size="36" fill="#D4AF37">亥</text><line x1="-96.3" y1="-359.3" x2="-117.0" y2="-436.6" stroke="#D4AF37" stroke-width="0.6"/><circle r="372" fill="none" stroke="#D4AF37" stroke-width="0.8"/><g transform="rotate(0)" fill="#D4AF37"><rect x="-40" y="-299" width="34" height="10"/><rect x="6" y="-299" width="34" height="10"/><rect x="-40" y="-319" width="80" height="10"/><rect x="-40" y="-339" width="34" height="10"/><rect x="6" y="-339" width="34" height="10"/></g><g transform="rotate(45)" fill="#D4AF37"><rect x="-40" y="-299" width="34" height="10"/><rect x="6" y="-299" width="34" height="10"/><rect x="-40" y="-319" width="34" height="10"/><rect x="6" y="-319" width="34" height="10"/><rect x="-40" y="-339" width="80" height="10"/></g><g transform="rotate(90)" fill="#D4AF37"><rect x="-40" y="-299" width="80" height="10"/><rect x="-40" y="-319" width="34" height="10"/><rect x="6" y="-319" width="34" height="10"/><rect x="-40" y="-339" width="34" height="10"/><rect x="6" y="-339" width="34" height="10"/></g><g transform="rotate(135)" fill="#D4AF37"><rect x="-40" y="-299" width="34" height="10"/><rect x="6" y="-299" width="34" height="10"/><rect x="-40" y="-319" width="80" height="10"/><rect x="-40" y="-339" width="80" height="10"/></g><g transform="rotate(180)" fill="#D4AF37"><rect x="-40" y="-299" width="80" height="10"/><rect x="-40" y="-319" width="34" height="10"/><rect x="6" y="-319" width="34" height="10"/><rect x="-40" y="-339" width="80" height="10"/></g><g transform="rotate(225)" fill="#D4AF37"><rect x="-40" y="-299" width="34" height="10"/><rect x="6" y="-299" width="34" height="10"/><rect x="-40" y="-319" width="34" height="10"/><rect x="6" y="-319" width="34" height="10"/><rect x="-40" y="-339" width="34" height="10"/><rect x="6" y="-339" width="34" height="10"/></g><g transform="rotate(270)" fill="#D4AF37"><rect x="-40" y="-299" width="80" height="10"/><rect x="-40" y="-319" width="80" height="10"/><rect x="-40" y="-339" width="34" height="10"/><rect x="6" y="-339" width="34" height="10"/></g><g transform="rotate(315)" fill="#D4AF37"><rect x="-40" y="-299" width="80" height="10"/><rect x="-40" y="-319" width="80" height="10"/><rect x="-40" y="-339" width="80" height="10"/></g><circle r="262" fill="none" stroke="#D4AF37" stroke-width="0.6"/><circle r="250" fill="none" stroke="#D4AF37" stroke-width="1.4"/><circle r="120" fill="none" stroke="#D4AF37" stroke-width="1.4"/><path d="M0 -120 A120 120 0 0 1 0 120 A60.0 60.0 0 0 1 0 0 A60.0 60.0 0 0 0 0 -120Z" fill="#D4AF37"/><circle cy="-60.0" r="16" fill="#D4AF37"/><circle cy="60.0" r="16" fill="#0B0C10" stroke="#D4AF37" stroke-width="1.4"/></symbol></svg>
+
+  <!-- Nav -->
+  <header class="fixed inset-x-0 top-0 z-40 border-b hairline bg-obsidian/70 backdrop-blur-md" data-anim="nav">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10" aria-label="Primary">
+      <a href="/" class="seal-link focus-ring flex items-center gap-3" aria-label="Jeff Seah, home">
+        <span class="seal h-8 w-8" aria-hidden="true">
+          <img class="seal-ring" src="/img/seal-ring.png" alt="" width="32" height="32" />
+          <span class="seal-glint"></span>
+          <img class="seal-mono" src="/img/seal-monogram.png" alt="" width="32" height="32" />
+          <span class="seal-sheen" data-sheen></span>
+        </span>
+        <span class="font-display text-lg font-semibold tracking-wide text-ivory">Jeff Seah</span>
+      </a>
+      <a href="#order-price" class="focus-ring rounded-full border border-gold/40 px-4 py-2 text-[15px] font-bold uppercase tracking-[0.14em] text-gold transition hover:border-gold hover:bg-gold/10">
+        Get my Outlook
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="relative mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6 lg:px-10 lg:pb-28 lg:pt-36" data-hero>
+      <div class="watermark" aria-hidden="true">
+        <svg class="absolute left-[38%] top-[-5rem] w-[44rem] sm:w-[52rem] lg:left-[-33rem] lg:top-[-9rem] lg:w-[64rem]"><use href="#bagua" /></svg>
+      </div>
+      <div class="grid gap-14 lg:grid-cols-[1.02fr_1fr] lg:gap-16 xl:gap-24">
+
+        <!-- Left: the promise -->
+        <div class="lg:sticky lg:top-32 lg:self-start">
+          <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[13px] uppercase tracking-[0.22em] text-gold/80" data-anim="hero">
+            <span class="eb-sweep" data-text="2027 Annual Outlook">2027 Annual Outlook</span>
+            <span class="text-ash">/</span>
+            <span class="ember-glow font-han text-[15px] tracking-normal">丁未</span>
+            <span class="text-ash">/</span>
+            <span class="eb-sweep eb-sweep-2" data-text="The Fire Goat Year">The Fire Goat Year</span>
+          </p>
+
+          <h1 class="font-display text-[3.4rem] font-light leading-[0.92] tracking-[-0.02em] text-ivory sm:text-7xl xl:text-[5.6rem]">
+            <span class="block" data-anim="hero">Don't guess 2027.</span>
+            <span class="block italic text-gold" data-anim="hero">Time it.</span>
+          </h1>
+
+          <p class="mt-7 max-w-xl text-lg leading-relaxed text-ivory/85 sm:text-xl" data-anim="hero">
+            A private written web report on your 2027, the Ding Wei Fire Goat year, calculated from your birth date, time and place. Month by month, it shows when to act, when to prepare and when to pause.
+          </p>
+
+
+          <p class="mt-9 font-bold text-gold" data-anim="hero">Simplified edition · SGD 38</p>
+
+          <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center" data-anim="hero">
+            <a href="#order-price" class="btn-ember inline-flex shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full px-6 py-4 text-base font-extrabold tracking-wide sm:px-8" x-data>
+              <span>Get my 2027 Outlook</span>
+              <span class="opacity-40">·</span>
+              <span>SGD 38</span>
+            </a>
+            <a href="#teaser" class="focus-ring inline-flex items-center justify-center gap-2 px-2 py-2 text-[15px] font-bold text-ivory/85 transition hover:text-gold">
+              Or try the free 2027 check
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2v10m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <!-- One reader line by the first button. Exact sentence from data/annual-2027-testimonials.json (Don); remove it here if that entry is ever withdrawn. -->
+          <figure data-anim="hero" style="margin:28px 0 0;max-width:34rem;padding-left:16px;border-left:1px solid rgba(212,175,55,.55)">
+            <blockquote class="font-display text-ivory" style="margin:0;font-size:1.45rem;line-height:1.3;font-style:italic">“The month-by-month breakdown was exactly what I needed.”</blockquote>
+            <figcaption class="text-[15px] text-ash" style="margin-top:8px">Don, reader · <a href="#annual-reader-experiences" class="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">Read more reader experiences</a></figcaption>
+          </figure>
+          <dl class="mt-12 grid max-w-xl grid-cols-[1fr_1.4fr_1fr] gap-4 border-t hairline pt-6" data-anim="hero">
+            <div>
+              <dt class="font-mono text-[13px] uppercase tracking-[0.2em] text-ash">Mapped</dt>
+              <dd class="mt-1 font-display text-lg font-semibold leading-tight text-ivory sm:text-[1.6rem]">12 months</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[13px] uppercase tracking-[0.2em] text-ash">Named</dt>
+              <dd class="mt-1 font-display text-lg font-semibold leading-tight text-ivory sm:text-[1.6rem]">5 moves, 5 traps</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[13px] uppercase tracking-[0.2em] text-ash">Delivered</dt>
+              <dd class="mt-1 font-display text-lg font-semibold leading-tight text-ivory sm:text-[1.6rem]">Within 7 days</dd>
+            </div>
+          </dl>
+          <p class="mt-4 max-w-xl text-base text-ash" data-anim="hero">
+            Moves are the five things worth doing in your 2027. Traps are the five to steer clear of.
+          </p>
+          <p class="mt-5 max-w-xl text-base text-ash" data-anim="hero">
+            The Fire Goat year opens on 4 February 2027. Order by 15 January to have your map in hand before it does.
+          </p>
+        </div>
+
+        <!-- Right: the 28 s sample teaser, so every visitor sees the product before any tool. Video and poster load only when near the screen. -->
+        <figure id="sample" class="sample-figure" data-anim="hero">
+          <p class="font-mono text-[13px] uppercase tracking-[0.24em] text-gold" style="margin:0 0 14px;text-align:center">Sample report · 28 seconds</p>
+          <div class="sample-frame">
+            <video data-sample-video muted loop playsinline preload="none"
+                   data-src="/media/2027/juniper-2027-sample-teaser-v2.mp4" data-poster="/media/2027/juniper-2027-sample-teaser-v2-poster.jpg"
+                   aria-label="28-second animated sample of a 2027 Annual Outlook for a fictional client"></video>
+          </div>
+            <button type="button" class="sample-sound focus-ring" data-sample-sound aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z" fill="currentColor"/><path data-off d="M10.5 6l3.5 4m0-4l-3.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path data-on d="M10.5 5.5a3.5 3.5 0 010 5M12.3 3.8a6 6 0 010 8.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" hidden/></svg>
+              <span data-label>Play sound</span>
+            </button>
+          <figcaption class="mt-3 text-center text-[15px] text-ash">Sample report for a fictional client. The video previews the full Outlook. This offer includes the Simplified edition.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="gold-rule mx-auto max-w-5xl"></div>
+
+    <!-- The free 2027 Contact & Clash check, in its own section below the hero. -->
+    <section class="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-10">
+      <div style="max-width:38rem;margin:0 auto">
+        <div id="teaser" x-data="contactClash" class="panel relative rounded-[28px] p-5 sm:p-8" data-anim="panel">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="font-mono text-[13px] uppercase tracking-[0.24em] text-gold">Free · 30 seconds</p>
+              <h2 class="mt-2 font-display text-3xl font-semibold leading-tight text-ivory sm:text-[2.1rem]">The 2027 Contact &amp; Clash check</h2>
+            </div>
+            <button type="button" class="focus-ring mt-1 shrink-0 rounded-full border hairline px-3 py-1.5 text-[13px] font-bold uppercase tracking-widest text-ash transition hover:text-ivory"
+                    x-cloak x-show="animal !== null || season !== null" @click="reset()">Reset</button>
+          </div>
+
+          <!-- Step 1: animal -->
+          <p class="mt-7 flex items-center gap-3 text-base font-bold text-ivory/90">
+            <span class="grid h-6 w-6 place-items-center rounded-full border border-gold/50 font-mono text-[13px] text-gold">1</span>
+            Tap your birth animal
+          </p>
+
+          <div x-ref="wheel" class="relative mx-auto mt-5 aspect-square w-full max-w-[400px]" role="group" aria-label="Birth animal" data-wheel>
+            <!-- Decorative Luopan rings: 72 fine ticks, 12 major, slow drift. The dial group clicks into place on a pick. -->
+            <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" aria-hidden="true">
+              <g x-ref="dial">
+                <g class="wheel-spin" fill="none">
+                  <circle cx="50" cy="50" r="49" stroke="rgba(212,175,55,0.35)" stroke-width="1.4" pathLength="360" stroke-dasharray="0.35 4.65" />
+                  <circle cx="50" cy="50" r="49" stroke="rgba(212,175,55,0.7)" stroke-width="2.6" pathLength="360" stroke-dasharray="0.6 29.4" />
+                </g>
+              </g>
+              <circle cx="50" cy="50" r="47.2" fill="none" stroke="rgba(212,175,55,0.18)" stroke-width="0.25" />
+              <circle cx="50" cy="50" r="31.5" fill="none" stroke="rgba(237,230,214,0.07)" stroke-width="0.25" />
+            </svg>
+            <div class="sweep-hand" aria-hidden="true" data-hand></div>
+
+            <!-- Chords from your animal to the Goat, drawn on selection. -->
+            <svg class="chords pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" aria-hidden="true">
+              <g x-ref="chords"></g>
+            </svg>
+
+            <!-- Centre disc -->
+            <div x-ref="disc" class="absolute left-1/2 top-1/2 grid aspect-square w-[44%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-gold/15 bg-obsidian/85 text-center shadow-[0_0_60px_-10px_rgba(224,109,83,0.35)] backdrop-blur"
+                 :class="year ? 'tone-' + year.tone : ''">
+              <div x-ref="centre" class="px-2">
+                <template x-if="!year">
+                  <div>
+                    <p class="font-han text-3xl text-ember sm:text-4xl">丁未</p>
+                    <p class="mt-1 font-mono text-[13px] uppercase tracking-[0.2em] text-ash sm:text-[13px]">2027 · Fire Goat</p>
+                  </div>
+                </template>
+                <template x-if="year">
+                  <div>
+                    <p class="font-han text-xl tone-text sm:text-2xl" x-text="year.cn"></p>
+                    <p class="mt-1 font-display text-lg font-semibold leading-tight text-ivory sm:text-xl" x-text="year.tag"></p>
+                  </div>
+                </template>
+              </div>
+            </div>
+
+            <!-- Twelve branches, Rat at the top, clockwise. -->
+            <template x-for="(a, i) in animals" :key="a.en">
+              <button type="button"
+                      class="node focus-ring absolute flex h-[15%] w-[15%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border leading-none"
+                      :class="nodeClass(i)"
+                      :style="`left:${pos(i).x}%;top:${pos(i).y}%`"
+                      :aria-pressed="(animal === i).toString()"
+                      :aria-label="a.en + (i === 7 ? ', the 2027 year animal' : '')"
+                      data-engagement="contact-clash" @click="pick(i)"
+                      data-node>
+                <span class="font-han text-base sm:text-lg" x-text="a.cn"></span>
+                <span class="mt-0.5 text-[12px] font-bold sm:text-[13px]" x-text="a.en"></span>
+              </button>
+            </template>
+          </div>
+
+          <!-- Birth year helper -->
+          <div class="mx-auto mt-5 flex max-w-[400px] flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[15px] text-ash">
+            <label for="birthYear">Not sure? Enter your birth year</label>
+            <input id="birthYear" type="number" inputmode="numeric" min="1920" max="2026" placeholder="1988"
+                   class="focus-ring w-24 rounded-full border border-gold/25 bg-obsidian px-4 py-1.5 text-center font-mono text-[15px] text-ivory placeholder:text-ash focus:border-gold"
+                   data-engagement="contact-clash" x-model="birthYear" @input="fromYear()" />
+          </div>
+          <p class="mx-auto mt-2 max-w-[400px] text-center text-base text-ash">Born 1 January to 3 February? Use the year before. The BaZi year turns at Li Chun, about 4 February.</p>
+
+          <!-- Step 2: season -->
+          <p class="mt-8 flex items-center gap-3 text-base font-bold text-ivory/90">
+            <span class="grid h-6 w-6 place-items-center rounded-full border border-gold/50 font-mono text-[13px] text-gold">2</span>
+            Pick your birth season
+          </p>
+          <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2" role="group" aria-label="Birth season">
+            <template x-for="s in seasons" :key="s.key">
+              <button type="button"
+                      class="focus-ring rounded-2xl border px-3 py-3 text-left transition duration-300"
+                      :class="season === s.key ? 'border-gold bg-gold/10' : 'hairline bg-white/[0.02] hover:border-gold/40'"
+                      :aria-pressed="(season === s.key).toString()"
+                      data-engagement="contact-clash" @click="pickSeason(s.key)">
+                <span class="flex items-baseline justify-between gap-2">
+                  <span class="text-[15px] font-bold" :class="season === s.key ? 'text-gold' : 'text-ivory'" x-text="s.label"></span>
+                  <span class="font-han text-[15px] text-ash" x-text="s.cn"></span>
+                </span>
+                <span class="mt-1 block font-mono text-[13px] uppercase tracking-wider text-ash" x-text="s.el"></span>
+                <span class="mt-0.5 block text-[13px] text-ash" x-text="s.dates"></span>
+              </button>
+            </template>
+          </div>
+
+          <!-- Readout -->
+          <div class="mt-8 space-y-4" aria-live="polite">
+            <p class="rounded-2xl border border-dashed hairline px-5 py-4 text-center text-base text-ash" x-show="animal === null && season === null">
+              Your reading appears here. Tap your animal on the wheel to begin.
+            </p>
+
+            <!-- Year contact -->
+            <article x-ref="yearCard" x-cloak x-show="year" class="relative overflow-hidden rounded-2xl border hairline bg-white/[0.025] p-5 sm:p-6" :class="year ? 'tone-' + year.tone : ''">
+              <span class="tone-bar absolute left-0 top-5 h-10 w-[3px] rounded-r"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-ash">Year contact · Social &amp; outer world</p>
+                <span class="chip rounded-full px-3 py-1 text-[13px] font-bold">
+                  <span x-text="year?.tag"></span> <span class="font-han font-normal" x-text="year?.cn"></span>
+                </span>
+              </div>
+              <h3 class="mt-3 font-display text-2xl font-semibold leading-snug text-ivory sm:text-[1.7rem]" x-text="year?.head"></h3>
+              <p class="mt-2 text-[17px] leading-[1.65] text-ivory/85" x-text="year?.body"></p>
+              <p class="mt-3 text-[17px] leading-[1.65] text-ivory/90"><span class="font-bold tone-text">The move: </span><span x-text="year?.move"></span></p>
+            </article>
+
+            <p class="rounded-2xl border border-dashed hairline px-5 py-4 text-center text-base text-ash" x-cloak x-show="animal !== null && season === null">
+              Now pick your birth season to read the month contact.
+            </p>
+            <p class="rounded-2xl border border-dashed hairline px-5 py-4 text-center text-base text-ash" x-cloak x-show="animal === null && season !== null">
+              Now tap your birth animal to read the year contact.
+            </p>
+
+            <!-- Month contact -->
+            <article x-ref="monthCard" x-cloak x-show="month" class="relative overflow-hidden rounded-2xl border hairline bg-white/[0.025] p-5 sm:p-6" :class="month ? 'tone-' + month.tone : ''">
+              <span class="tone-bar absolute left-0 top-5 h-10 w-[3px] rounded-r"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-ash">Month contact · Career &amp; resources</p>
+                <span class="chip rounded-full px-3 py-1 text-[13px] font-bold">
+                  <span x-text="month?.label"></span> <span x-text="month?.el"></span> <span class="font-han font-normal" x-text="month?.cn"></span>
+                </span>
+              </div>
+              <h3 class="mt-3 font-display text-2xl font-semibold leading-snug text-ivory sm:text-[1.7rem]" x-text="month?.head"></h3>
+              <p class="mt-2 text-[17px] leading-[1.65] text-ivory/85" x-text="month?.body"></p>
+              <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
+                <div class="rounded-xl border hairline bg-obsidian/60 px-4 py-3">
+                  <p class="font-mono text-[13px] uppercase tracking-[0.2em] text-gold">Career lever</p>
+                  <p class="mt-1 text-base text-ivory/90" x-text="month?.lever"></p>
+                </div>
+                <div class="rounded-xl border hairline bg-obsidian/60 px-4 py-3">
+                  <p class="font-mono text-[13px] uppercase tracking-[0.2em] text-ember">Resource watch</p>
+                  <p class="mt-1 text-base text-ivory/90" x-text="month?.watch"></p>
+                </div>
+              </div>
+              <p class="mt-4 border-t hairline pt-3 text-base leading-relaxed text-ash"><span class="font-bold text-ivory/80">Your exact month sharpens it. </span><span x-text="month?.exact"></span></p>
+            </article>
+
+            <!-- The missing core -->
+            <article x-ref="coreCard" x-cloak x-show="complete" class="relative overflow-hidden rounded-2xl border border-gold/35 bg-gradient-to-br from-gold/[0.09] via-coal to-ember/[0.07] p-5 sm:p-6">
+              <div class="flex items-center gap-3">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/50 bg-obsidian/70 text-gold" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.3"/></svg>
+                </span>
+                <div>
+                  <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-gold">The missing core · Day Pillar</p>
+                  <p class="text-base text-ash">Two of your eight characters read. Six to go.</p>
+                </div>
+              </div>
+              <p class="mt-4 font-display text-[1.45rem] leading-snug text-ivory sm:text-2xl">
+                <em>Your Day Pillar holds your personal core and relationship timing. See your exact 12-month map in the 2027 Outlook.</em>
+              </p>
+
+              <!-- Locked map: shimmer only, no invented scores. -->
+              <div class="mt-5 grid grid-cols-6 gap-1.5 sm:grid-cols-12" aria-hidden="true">
+                <template x-for="m in months" :key="m">
+                  <div class="text-center" data-month>
+                    <div class="locked-cell h-10 rounded-md" data-lantern></div>
+                    <p class="mt-1 font-mono text-[13px] uppercase tracking-wider text-ash" x-text="m"></p>
+                  </div>
+                </template>
+              </div>
+              <p class="mt-2 text-[13px] text-ash">Feb 2027 to Jan 2028, month by month, calculated from your full chart.</p>
+
+              <a href="#order" class="btn-ember mt-5 flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-4 text-base font-extrabold tracking-wide sm:gap-3 sm:px-6">
+                <span class="sm:hidden">Unlock my map</span><span class="hidden sm:inline">Unlock my 12-month map</span>
+                <span class="opacity-40">·</span>
+                <span>SGD 38</span>
+              </a>
+            </article>
+
+            <p class="text-center text-[15px] leading-relaxed text-ash" x-cloak x-show="animal !== null || season !== null">
+              Animal and season are two of the eight characters in a birth chart. The other six, including your Day Pillar, decide how these contacts actually land for you. Season dates follow the solar terms and shift by a day from year to year.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <style>
+      .sample-grid { display: grid; gap: 3rem; align-items: center; }
+      .sample-figure { margin: 0 auto; width: 100%; max-width: 24rem; justify-self: center; align-self: start; scroll-margin-top: 6rem; }
+      .sample-frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 24px; border: 1px solid rgba(212,175,55,.35); background: #13151B; box-shadow: 0 40px 120px -50px rgba(212,175,55,.45); }
+      .sample-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .sample-sound { display: flex; width: fit-content; margin: 14px auto 0; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(212,175,55,.5); background: rgba(11,12,16,.78); color: #EDE6D6; font-size: 14px; font-weight: 700; backdrop-filter: blur(6px); transition: border-color .2s, color .2s; }
+      .sample-sound:hover, .sample-sound[aria-pressed="true"] { border-color: #D4AF37; color: #D4AF37; }
+      @media (min-width: 1024px) { .sample-grid { grid-template-columns: 1fr 24rem; gap: 5rem; } }
+    </style>
+
+    <div class="gold-rule mx-auto max-w-5xl"></div>
+
+    <!-- Show how the buyer can use the Outlook before the order card. -->
+    <section id="using-your-outlook" aria-labelledby="using-your-outlook-title" class="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-10">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="font-mono text-[13px] uppercase tracking-[0.24em] text-gold">Inside your Outlook</p>
+        <h2 id="using-your-outlook-title" class="mt-3 font-display text-[2.7rem] font-light leading-[1.02] text-ivory sm:text-6xl">
+          A plan for the year you actually have.
+        </h2>
+        <p class="mt-5 text-lg text-ivory/85">Bring the decisions already on your mind, whether you are considering a role change, preparing a launch, or deciding what to give more time.</p>
+      </div>
+      <div class="mt-8 grid gap-4 sm:grid-cols-3" data-reveal="stagger">
+        <article class="rounded-2xl border hairline bg-coal p-6">
+          <h3 class="font-display text-2xl font-semibold text-gold">Decide what to focus on</h3>
+          <p class="mt-2 text-base text-ivory/85">Bring one focus question or decision for 2027. Your Outlook puts it in the context of your birth chart and the year ahead.</p>
+        </article>
+        <article class="rounded-2xl border hairline bg-coal p-6">
+          <h3 class="font-display text-2xl font-semibold text-gold">Know when to revisit it</h3>
+          <p class="mt-2 text-base text-ivory/85">Use the twelve-month roadmap to see where your report suggests taking action, preparing or allowing extra room.</p>
+        </article>
+        <article class="rounded-2xl border hairline bg-coal p-6">
+          <h3 class="font-display text-2xl font-semibold text-gold">Read it in plain English</h3>
+          <p class="mt-2 text-base text-ivory/85">Understand the year ahead in plain English, with a roadmap you can come back to each month.</p>
+        </article>
+      </div>
+      <div class="mt-8 text-center">
+        <a href="#order-price" class="btn-ember inline-flex rounded-full px-6 py-4 text-base font-extrabold">See what's included and order</a>
+      </div>
+    </section>
+
+    <div class="gold-rule mx-auto max-w-5xl"></div>
+
+    <section data-annual-testimonials hidden aria-labelledby="annual-reader-experiences" class="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-10">
+      <p class="font-mono text-[13px] uppercase tracking-[0.24em] text-gold">Reader experiences</p>
+      <h2 id="annual-reader-experiences" class="mt-3 font-display text-[2.7rem] font-light leading-[1.02] text-ivory">Is this report right for you?</h2>
+      <p class="mt-5 text-lg text-ivory/85">Readers share what they found useful and how they approached their outlook. Names may be initials or pseudonyms, as chosen by each reader.</p>
+      <div data-testimonial-cards class="annual-testimonial-grid"></div>
+    </section>
+    <style>
+      [data-annual-testimonials][hidden]{display:none!important}.annual-testimonial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin-top:32px}.annual-testimonial-card{margin:0;padding:26px;border:1px solid rgba(212,175,55,.25);border-radius:14px;background:#13151B}.annual-testimonial-stars{color:#D4AF37;font-size:20px;letter-spacing:3px;margin:0 0 16px}.annual-testimonial-rating-label,.annual-testimonial-rating-scale{display:block;color:#A8ADB6;font-size:13px;letter-spacing:normal;line-height:1.6}.annual-testimonial-rating-label{margin-bottom:6px}.annual-testimonial-rating-scale{margin-top:6px}.annual-testimonial-card blockquote{margin:0;font:400 17px/1.8 'Plus Jakarta Sans',sans-serif;color:#EDE6D6;white-space:pre-line;overflow-wrap:anywhere}.annual-testimonial-card figcaption{margin-top:20px;color:#A8ADB6;font-size:14px;overflow-wrap:anywhere}
+      /* Reader dial: one quote at a time, words ink in, a gold hand moves to the next reader's mark. */
+      .rd{max-width:780px;margin:40px auto 0;text-align:center}
+      .rd-marks{list-style:none;margin:0 0 34px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+      .rd-mark{min-height:44px;padding:9px 16px;border:1px solid rgba(212,175,55,.3);border-radius:14px;background:#13151B;color:#EDE6D6;font:400 16px/1.35 'Plus Jakarta Sans',sans-serif;text-align:left;cursor:pointer;transition:border-color .3s ease,background-color .3s ease}
+      .rd-mark b{display:block;font-weight:700;color:#D4AF37}.rd-mark span{display:block;margin-top:2px;font-size:13px;color:#A8ADB6}
+      .rd-mark:hover,.rd-mark.is-on{border-color:#D4AF37;background:rgba(212,175,55,.08)}.rd-mark:focus-visible{outline:2px solid #D4AF37;outline-offset:3px}
+      .rd-dial{display:block;width:min(100%,300px);margin:0 auto;overflow:visible}
+      .rd-arc{fill:none;stroke:rgba(212,175,55,.28);stroke-width:1}
+      .rd-tick{fill:#0B0C10;stroke:#D4AF37;stroke-width:1.2;cursor:pointer;transition:fill .6s ease,filter .6s ease}
+      .rd-tick.is-on{fill:#D4AF37;filter:drop-shadow(0 0 5px rgba(212,175,55,.7))}
+      .rd-hand{stroke:#D4AF37;stroke-width:1.5;stroke-linecap:round;transform-box:view-box;transform-origin:140px 98px;transition:transform 1.2s cubic-bezier(.6,0,.2,1)}
+      .rd-hub{fill:#D4AF37}
+      .rd-stage{display:grid;margin-top:22px;touch-action:pan-y}
+      .rd-slide{grid-area:1/1;margin:0;visibility:hidden;opacity:0;transition:opacity .5s ease,visibility 0s linear .5s}
+      .rd-slide.is-active{visibility:visible;opacity:1;transition:opacity .5s ease}
+      .rd-slide blockquote{margin:0;font:400 23px/1.55 'Cormorant Garamond',serif;color:#EDE6D6;overflow-wrap:anywhere}
+      @media (min-width:640px){.rd-slide blockquote{font-size:30px}}
+      .rd-w{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(4px);transition:opacity .6s ease,transform .6s ease,filter .6s ease;transition-delay:calc(var(--i) * 45ms)}
+      .rd-slide.is-active .rd-w{opacity:1;transform:none;filter:none}
+      .rd-slide:not(.is-active) .rd-w,.rd-slide:not(.is-active) figcaption{transition-delay:0s}
+      .rd-gold{color:#D4AF37}
+      .rd-slide figcaption{margin-top:24px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#A8ADB6;opacity:0;transition:opacity .8s ease;transition-delay:calc(var(--i) * 45ms + .3s)}
+      .rd-slide figcaption::before{content:"";display:block;width:28px;height:1px;margin:0 auto 14px;background:#D4AF37}
+      .rd-slide.is-active figcaption{opacity:1}
+      .rd-bar{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:30px}
+      .rd-btn{width:44px;height:44px;border:1px solid rgba(212,175,55,.35);border-radius:9999px;background:transparent;color:#D4AF37;font-size:15px;cursor:pointer;transition:background-color .3s ease,border-color .3s ease}
+      .rd-btn:hover{background:rgba(212,175,55,.1);border-color:#D4AF37}
+      .rd-btn:focus-visible{outline:2px solid #D4AF37;outline-offset:3px}
+      .rd-count{min-width:52px;font-family:ui-monospace,monospace;font-size:13px;color:#A8ADB6}
+    </style>
+    <script type="module" src="/js/annual-testimonials.mjs"></script>
+    <!-- Who writes your Outlook (audit B2). Verifiable facts only: no titles, years of practice or client counts
+         until Jeff supplies them. -->
+    <section aria-labelledby="who-writes" class="relative mx-auto max-w-3xl px-4 sm:px-6" data-reveal>
+      <div class="flex flex-col gap-6 rounded-[28px] border hairline bg-white/[0.02] p-6 sm:flex-row sm:gap-8 sm:p-9">
+        <!-- PHOTO SLOT: when Jeff supplies a photo, replace this seal with
+             <img src="/img/jeff-seah.jpg" alt="Jeff Seah" width="96" height="96" class="h-24 w-24 shrink-0 rounded-full object-cover" /> -->
+        <img src="/img/seal-mark.png" alt="" width="72" height="72" class="h-[72px] w-[72px] shrink-0 opacity-90" />
+        <div>
+          <p class="font-mono text-[13px] uppercase tracking-[0.24em] text-gold">Who writes your Outlook</p>
+          <h2 id="who-writes" class="mt-3 font-display text-3xl font-light leading-tight text-ivory sm:text-4xl">I'm Jeff Seah. <em class="text-gold">I read every chart myself.</em></h2>
+          <p class="mt-4 text-[17px] leading-[1.65] text-ivory/85">I work from Singapore. Your Outlook is read from your full birth chart using BaZi, the Four Pillars method, not from your animal sign alone. I review every Outlook before it is released. Through the year I also write monthly reports and Power Calendars for private clients.</p>
+          <!-- CREDENTIALS SLOT: one or two factual lines (for example years of practice, reports written) go here
+               as <p class="mt-3 text-[17px] leading-[1.65] text-ivory/85">...</p> once Jeff confirms them. -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STEP 3: offer, Power Calendar bridge, FAQ ============ -->
+
+    <!-- Offer -->
+    <section id="order" class="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-10" x-data>
+      <div class="mx-auto max-w-2xl text-center" data-reveal="stagger">
+        <p class="font-mono text-[13px] uppercase tracking-[0.24em] text-gold">Order</p>
+        <h2 class="mt-3 font-display text-[2.7rem] font-light leading-[1.02] text-ivory sm:text-6xl">
+          Your 2027, <em class="text-gold">mapped before it opens.</em>
+        </h2>
+        <p class="mt-5 text-lg text-ivory/85">One report, calculated from your full birth chart, written for you alone. You read it once in twenty minutes and use the tables all year.</p>
+      </div>
+
+      <div class="relative mt-12 rounded-[32px] bg-gradient-to-br from-gold/60 via-gold/10 to-ember/50 p-px shadow-[0_50px_140px_-50px_rgba(212,175,55,0.45)]" data-reveal>
+        <div class="grid overflow-hidden rounded-[31px] bg-coal lg:grid-cols-[1.25fr_1fr]">
+
+          <!-- Value stack -->
+          <div class="p-7 sm:p-10">
+            <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-ash">One-time purchase · Simplified edition</p>
+            <h3 class="mt-2 font-display text-3xl font-semibold leading-tight text-ivory sm:text-4xl">2027 Annual Outlook <span class="block text-xl font-light italic text-gold sm:text-2xl">Ding Wei, the Fire Goat year</span></h3>
+
+            <ul class="mt-8 space-y-5" data-reveal="stagger" data-reveal-delay="0.2">
+              <template x-for="item in [
+                ['Your focus question, answered', 'Bring one focus question or decision for 2027. Your Outlook addresses it.'],
+                ['A private report in plain English', 'Understand how the Fire Goat year interacts with your own chart. No prior BaZi knowledge needed.'],
+                ['Twelve-month tactical roadmap', 'Every month paced Push, Build, Steady or Soft, each with Do, Avoid and Watch.'],
+                ['Three dated check-ins', 'Three questions in your report, each with a date to come back to, so it keeps working after you read it.'],
+              ]" :key="item[0]">
+                <li class="flex gap-4">
+                  <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-gold/50 bg-gold/10 text-gold" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <div>
+                    <p class="font-bold text-ivory" x-text="item[0]"></p>
+                    <p class="mt-0.5 text-[17px] leading-[1.65] text-ivory/85" x-text="item[1]"></p>
+                  </div>
+                </li>
+              </template>
+            </ul>
+
+          </div>
+
+          <!-- Price and action -->
+          <div id="order-price" class="relative flex flex-col justify-center border-t hairline bg-gradient-to-b from-obsidian/40 to-obsidian/90 p-7 sm:p-10 lg:border-l lg:border-t-0">
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(22rem_18rem_at_70%_20%,rgba(224,109,83,0.14),transparent_70%)]" aria-hidden="true"></div>
+            <div class="relative">
+              <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-gold">Simplified edition</p>
+              <p class="mt-4 font-display text-8xl font-light leading-none text-ivory">
+                <span class="align-top font-sans text-lg font-bold text-ash">SGD</span>38
+              </p>
+              <p class="mt-2 text-base text-ash">One payment. No subscription.</p>
+              <p class="mt-1 text-base text-ash">Refundable, less the payment processing fee, until you send your birth details. After that, the work has begun. <a href="/terms#refunds" class="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">Refund terms</a></p>
+
+              <button type="button" disabled data-outlook-tier="simplified"
+                      class="btn-ember mt-8 flex w-full items-center justify-center rounded-full px-4 py-5 text-base font-extrabold tracking-wide">
+                Checkout opens soon
+              </button>
+              <p class="mt-3 text-center text-base text-ivory/85">Your private Simplified report arrives within 7 days of receiving your birth details.</p>
+
+              <ul class="mt-7 space-y-2.5 border-t hairline pt-6 text-base text-ash">
+                <li class="flex gap-2.5"><span class="text-gold" aria-hidden="true">·</span>Order by 15 January to have it before Li Chun, 4 February 2027.</li>
+                <li class="flex gap-2.5"><span class="text-gold" aria-hidden="true">·</span>Birth details are asked for right after payment. Two minutes.</li>
+                <li class="flex gap-2.5"><span class="text-gold" aria-hidden="true">·</span>Buying for someone else? Enter their details on the next page, with their consent.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Power Calendar bridge: positioned as what comes after, never as a second price table. -->
+      <div data-reveal="calendar" class="mt-8 grid items-center gap-6 rounded-[28px] border hairline bg-white/[0.02] p-6 sm:grid-cols-[auto_1fr] sm:gap-8 sm:p-8">
+        <div class="grid w-[9.5rem] grid-cols-7 gap-1.5 justify-self-center" aria-hidden="true">
+          <template x-for="d in 35" :key="d">
+            <span class="aspect-square rounded-[3px]" data-day
+                  :class="[4, 9, 17, 23, 30].includes(d) ? 'pc-day is-gold' : [12, 26].includes(d) ? 'pc-day is-ember' : 'pc-day'"></span>
+          </template>
+        </div>
+        <div>
+          <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-gold">The Power Calendar</p>
+          <p class="mt-2 font-display text-2xl leading-snug text-ivory sm:text-3xl">Months in your Outlook. <em class="text-gold">Exact days and hours in your Power Calendar.</em></p>
+          <p class="mt-2 text-[17px] leading-[1.65] text-ivory/85">Try your personal Power Calendar for Geng Zi, 7 December to 5 January. It is available separately from your Outlook, with no card needed.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-rule mx-auto max-w-5xl"></div>
+
+    <!-- FAQ: one open at a time. -->
+    <section id="faq" class="mx-auto max-w-3xl px-4 py-24 sm:px-6" x-data="{ open: 0 }">
+      <div class="text-center" data-reveal="stagger">
+        <p class="font-mono text-[13px] uppercase tracking-[0.24em] text-gold">Questions</p>
+        <h2 class="mt-3 font-display text-4xl font-light text-ivory sm:text-5xl">Before you order</h2>
+      </div>
+
+      <div class="mt-10 divide-y divide-white/[0.08] border-y hairline" data-reveal="stagger">
+        <template x-for="(f, i) in [
+          ['What if I don’t know my exact birth time?', 'If your birth time is unknown or uncertain, Jeff will explain where that limits the reading.'],
+          ['How is this different from my zodiac horoscope?', 'A zodiac forecast starts with your birth-year animal. Your Outlook uses your birth chart and current ten-year luck cycle to examine how 2027 unfolds for you, month by month.'],
+          ['How is my outlook prepared?', 'I calculate your birth chart using my own engine, then review how the 2027 year and months interact with your chart and current luck cycle. I decide what matters and write the reading for you. I may use AI to refine the wording and presentation; the interpretation is mine.'],
+          ['What happens to my birth details?', 'They are used only to prepare your readings. They are never shared with advertisers, and you can ask me to delete them at any time.', ['/privacy', 'Read the privacy policy']],
+          ['When will I receive my report?', 'Within 7 days of receiving your birth details, as a private Simplified web report. The Fire Goat year opens on 4 February 2027, so order by 15 January to have it in hand before then.'],
+          ['Can I gift this to someone else?', 'Yes, with their consent. After payment, enter their birth details on the intake page and choose whether the report goes to your email or theirs.'],
+        ]" :key="i">
+          <div>
+            <h3>
+              <button type="button" class="focus-ring flex w-full items-center justify-between gap-6 py-6 text-left"
+                      :id="'faq-q-' + i" :aria-controls="'faq-a-' + i" :aria-expanded="(open === i).toString()"
+                      @click="open = open === i ? null : i">
+                <span class="font-display text-xl font-semibold text-ivory sm:text-2xl" x-text="f[0]"></span>
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border transition duration-300"
+                      :class="open === i ? 'rotate-45 border-gold bg-gold/10 text-gold' : 'border-white/15 text-ash'" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+              </button>
+            </h3>
+            <div class="grid transition-[grid-template-rows] duration-500 ease-out" :class="open === i ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+                 :id="'faq-a-' + i" role="region" :aria-labelledby="'faq-q-' + i">
+              <div class="overflow-hidden">
+                <p class="pb-6 pr-10 text-[17px] leading-[1.65] text-ivory/85"><span x-text="f[1]"></span><template x-if="f[2]"><span> <a :href="f[2][0]" x-text="f[2][1]" class="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold"></a>.</span></template></p>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <div class="mt-14 text-center" x-data data-reveal="stagger">
+        <p class="font-display text-2xl italic text-ivory/90 sm:text-3xl">See 2027 through your chart before the year begins.</p>
+        <a href="#order-price"
+           class="btn-ember mt-7 inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full px-6 py-4 text-base font-extrabold tracking-wide sm:px-8">
+          <span>Get my 2027 Outlook</span> <span class="opacity-40">·</span> <span>SGD 38</span>
+        </a>
+      </div>
+
+      <!-- The quiet second door: the 97 trial for readers not ready for the year, in case the exit offer never
+           showed or was dismissed. Outlined, never ember, so the Outlook stays the main ask. Tagged 2027_footer. -->
+      <aside class="pc-band" aria-labelledby="pc-band-title" data-reveal>
+        <div>
+          <p class="pc-band-title" id="pc-band-title">Not ready for the whole year?</p>
+          <p class="pc-band-body">Start with your personal Power Calendar, built on the Chinese Tong Shu almanac and read against your birth chart. Free for Geng Zi, 7 December to 5 January.</p>
+          <p class="pc-band-fine">No card needed. Your trial ends automatically. Continue only if you choose, at SGD 17 per month.</p>
+        </div>
+        <div class="pc-band-actions">
+          <a class="pc-band-btn" href="/power-calendar-trial.html?source=fire_goat_footer">Request my free Geng Zi calendar</a>
+          <a class="pc-band-link" href="/power-calendar-trial.html#how-it-works">See how it works</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t hairline pb-28 pt-12 lg:pb-12">
+    <div class="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 text-center sm:px-6 md:flex-row md:justify-between md:text-left lg:px-10">
+      <a href="/" class="foot-sweep focus-ring flex items-center gap-3" aria-label="Jeff Seah, home">
+        <span class="sweep-seal"><img src="/img/seal-mark.png" alt="" width="36" height="36" class="h-9 w-9 opacity-90" /></span>
+        <span class="sweep-text font-mono text-[13px] uppercase tracking-[0.2em] text-ash" data-text="Strategic Timing Intelligence">Strategic Timing Intelligence</span>
+      </a>
+      <nav aria-label="Footer">
+        <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-base text-ash">
+          <li><a class="transition hover:text-gold" href="/">Home</a></li>
+          <li><a class="transition hover:text-gold" href="/#pricing">Power Calendar</a></li>
+          <li><a class="transition hover:text-gold" href="/book">Book a session</a></li>
+          <li><a class="transition hover:text-gold" href="/privacy">Privacy</a></li>
+          <li><a class="transition hover:text-gold" href="/terms">Terms</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="mx-auto mt-8 max-w-2xl px-4 text-center text-base leading-relaxed text-ash">For timing and planning. Not medical, legal or financial advice.</p>
+    <p class="mt-3 text-center text-base text-ash">&copy; 2026 Jeff Seah. All rights reserved.</p>
+  </footer>
+
+  <!-- Mobile order bar: appears once the hero CTA has scrolled away, hides while the price block is on screen. -->
+  <div class="fixed inset-x-0 bottom-0 z-50 lg:hidden" x-data="orderBar" x-cloak x-show="show"
+       x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="translate-y-full opacity-0" x-transition:enter-end="translate-y-0 opacity-100"
+       x-transition:leave="transition duration-300 ease-in" x-transition:leave-start="translate-y-0 opacity-100" x-transition:leave-end="translate-y-full opacity-0">
+    <div class="border-t border-gold/25 bg-obsidian/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-lg">
+      <div class="mx-auto flex max-w-xl items-center justify-between gap-4">
+        <div class="min-w-0">
+          <p class="truncate text-base font-bold text-ivory">2027 Outlook · SGD 38</p>
+          <p class="truncate text-base text-ash">Simplified edition</p>
+        </div>
+        <a href="#order-price"
+           class="btn-ember shrink-0 rounded-full px-6 py-3 text-[15px] font-extrabold tracking-wide">Order now</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---- Sample teaser: load poster and video once near the screen; autoplay muted unless reduced motion; pause off screen. ----
+    (() => {
+      const v = document.querySelector('[data-sample-video]');
+      const btn = document.querySelector('[data-sample-sound]');
+      if (!v || !btn) return;
+      let loaded = false;
+      const load = () => {
+        if (loaded) return;
+        loaded = true;
+        v.poster = v.dataset.poster;
+        v.src = v.dataset.src;
+        v.preload = 'auto';
+        if (REDUCED) v.controls = true;
+      };
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) load();
+        if (REDUCED) return;
+        if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+      }, { rootMargin: '400px 0px' }).observe(v);
+      btn.addEventListener('click', () => {
+        load();
+        v.muted = !v.muted;
+        if (!v.muted) v.play().catch(() => {});
+        btn.setAttribute('aria-pressed', String(!v.muted));
+        btn.querySelector('[data-label]').textContent = v.muted ? 'Play sound' : 'Mute sound';
+        btn.querySelector('[data-on]').toggleAttribute('hidden', v.muted);
+        btn.querySelector('[data-off]').toggleAttribute('hidden', !v.muted);
+      });
+    })();
+
+    // ---- The twelve branches, Rat first. Index 7 (Goat) is the 2027 year branch. ----
+    const ANIMALS = [
+      { en: 'Rat', cn: '子' }, { en: 'Ox', cn: '丑' }, { en: 'Tiger', cn: '寅' }, { en: 'Rabbit', cn: '卯' },
+      { en: 'Dragon', cn: '辰' }, { en: 'Snake', cn: '巳' }, { en: 'Horse', cn: '午' }, { en: 'Goat', cn: '未' },
+      { en: 'Monkey', cn: '申' }, { en: 'Rooster', cn: '酉' }, { en: 'Dog', cn: '戌' }, { en: 'Pig', cn: '亥' },
+    ];
+    const GOAT = 7;
+
+    // ---- Year contact: each branch against 未. links are the chords drawn on the wheel. ----
+    const YEAR = [
+      { tone: 'ember', tag: 'Six Harm', cn: '子未害', links: [[0, 7]],
+        head: 'Quiet friction, not open conflict.',
+        body: 'The Goat harms the Rat: favours that arrive with strings, allies who drift, small misreadings that compound over months.',
+        move: 'Put agreements in writing and check who benefits before you commit.' },
+      { tone: 'ember', tag: 'Direct Clash', cn: '丑未沖', links: [[1, 7]],
+        head: 'The ground you stand on moves.',
+        body: 'Ox and Goat sit directly opposite each other on the wheel. Role, home or routine is likely to shift in 2027. The shift is not the danger; resisting it is.',
+        move: 'Choose the change early, before it chooses you.' },
+      { tone: 'ash', tag: 'Open Field', cn: '寅 · 未', links: [[2, 7]], dashed: true,
+        head: 'No pact, no clash.',
+        body: 'Your animal makes no major contact with the Goat. Your Wood quietly feeds the year’s Fire: output and visibility rise, and so does the cost of sustaining them.',
+        move: 'Pace yourself. Your Day Pillar decides where the pressure actually lands.' },
+      { tone: 'gold', tag: 'Three Harmony', cn: '亥卯未', links: [[3, 7], [7, 11], [11, 3]],
+        head: 'You are inside the year’s alliance.',
+        body: 'Pig, Rabbit and Goat form the Wood frame. Introductions, collaborators and backing arrive with less effort than usual.',
+        move: 'Say yes to the right rooms, and be specific about what you want from them.' },
+      { tone: 'ash', tag: 'Open Field', cn: '辰 · 未', links: [[4, 7]], dashed: true,
+        head: 'Earth meets earth.',
+        body: 'Dragon and Goat are both storehouse branches, with no direct pact or clash. A steady year on the surface; its real direction is set deeper in your chart.',
+        move: 'Use the calm to build. Watch your Day Pillar for the turn.' },
+      { tone: 'gold', tag: 'Seasonal Alliance', cn: '巳午未', links: [[5, 6], [6, 7]],
+        head: 'You run with the summer Fire.',
+        body: 'Snake, Horse and Goat form the southern Fire quarter. Momentum, visibility and heat all build together.',
+        move: 'Launch while the heat is with you, and schedule recovery before you need it.' },
+      { tone: 'gold', tag: 'Six Harmony', cn: '午未合', links: [[6, 7]],
+        head: 'The year’s closest ally.',
+        body: 'Horse and Goat are the classic pair. Partnerships, contracts and support move toward you this year.',
+        move: 'The risk is committing too fast because it feels easy. Read the terms twice.' },
+      { tone: 'ember', tag: 'Tai Sui Year', cn: '本命年', links: [],
+        head: 'The year meets itself.',
+        body: '2027 is your Ben Ming Nian, the return of your own animal. It is an identity-level review: what you have outgrown becomes hard to ignore.',
+        move: 'Move deliberately. Big changes land better when they are chosen, not reacted to.' },
+      { tone: 'ash', tag: 'Open Field', cn: '申 · 未', links: [[8, 7]], dashed: true,
+        head: 'Support arrives indirectly.',
+        body: 'The Goat’s Earth feeds your Metal while the year’s Ding Fire tests it. Help is there, but you will have to ask for it.',
+        move: 'Name what you need, early and out loud.' },
+      { tone: 'ash', tag: 'Open Field', cn: '酉 · 未', links: [[9, 7]], dashed: true,
+        head: 'Standards rise.',
+        body: 'Ding Fire refines Metal. Expect sharper scrutiny and higher bars rather than open conflict.',
+        move: 'Let your work be inspected. Precision is rewarded this year.' },
+      { tone: 'ember', tag: 'Punishment & Break', cn: '戌未刑破', links: [[10, 7]],
+        head: 'Loyalty gets tested.',
+        body: 'Dog and Goat share the “ungrateful” punishment set: effort given and not returned, rules tightening, commitments that fray.',
+        move: 'Audit who and what you carry. Put limits on unpaid favours.' },
+      { tone: 'gold', tag: 'Three Harmony', cn: '亥卯未', links: [[11, 7], [7, 3], [3, 11]],
+        head: 'You are inside the year’s alliance.',
+        body: 'Pig, Rabbit and Goat form the Wood frame. Your network works harder for you, and good people are easier to reach.',
+        move: 'Widen the circle, then choose carefully who stays in it.' },
+    ];
+
+    // ---- Month contact: the season (month branch) against Ding Wei. ----
+    const SEASONS = [
+      { key: 'spring', label: 'Spring', el: 'Wood', cn: '寅卯辰', dates: '4 Feb to 5 May', tone: 'gold',
+        head: 'Your season feeds the year.',
+        body: 'Wood fuels Ding Fire, so 2027 draws on what you produce. Your work gets seen, and it gets spent.',
+        lever: 'Publish, pitch, ship.',
+        watch: 'Energy leaks when output never pauses.',
+        exact: 'Born in the Rabbit month (about 6 March to 4 April)? You sit inside the Goat’s Three Harmony, the strongest spring contact.' },
+      { key: 'summer', label: 'Summer', el: 'Fire', cn: '巳午未', dates: '6 May to 7 Aug', tone: 'gold',
+        head: 'The year amplifies your season.',
+        body: 'Fire meets Fire. Momentum, competition and visibility all rise at once, for you and for everyone chasing the same prize.',
+        lever: 'Lead from the front.',
+        watch: 'Peers compete for the same resources.',
+        exact: 'Born in the Horse month (about 6 June to 6 July)? Your month combines with the Goat directly. Born in the Goat month? The year repeats your month branch.' },
+      { key: 'autumn', label: 'Autumn', el: 'Metal', cn: '申酉戌', dates: '8 Aug to 6 Nov', tone: 'ember',
+        head: 'The year tests your season.',
+        body: 'Ding Fire refines Metal. Deadlines, authority and standards press in, and that pressure is where this year’s recognition comes from.',
+        lever: 'Take the formal role.',
+        watch: 'Overcommitment disguised as opportunity.',
+        exact: 'Born in the Dog month (about 8 October to 6 November)? Your month sits in the Goat’s punishment set, and career friction runs higher.' },
+      { key: 'winter', label: 'Winter', el: 'Water', cn: '亥子丑', dates: '7 Nov to 3 Feb', tone: 'ember',
+        head: 'Your season meets its opposite.',
+        body: 'Water and Fire trade blows. This is the sharpest contact the year makes with your career pillar: resources move, sometimes through disruption.',
+        lever: 'Negotiate from data, not mood.',
+        watch: 'Sudden shifts in role or income.',
+        exact: 'Pig month (from about 7 November) allies with the Goat, Rat month (December) is harmed by it, and Ox month (January) clashes it head on.' },
+    ];
+
+    const TONE_HEX = { gold: '#D4AF37', ember: '#E06D53', ash: '#A8ADB6' };
+
+    document.addEventListener('alpine:init', () => {
+      Alpine.store('reader', { animal: null });
+
+      Alpine.data('contactClash', () => ({
+        animals: ANIMALS,
+        seasons: SEASONS,
+        months: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan'],
+        animal: null,
+        season: null,
+        birthYear: '',
+
+        get year() { return this.animal === null ? null : YEAR[this.animal]; },
+        get month() { return SEASONS.find(s => s.key === this.season) || null; },
+        get complete() { return this.animal !== null && this.season !== null; },
+
+        init() {
+          this.$watch('animal', (v) => {
+            Alpine.store('reader').animal = v;
+            this.$nextTick(() => { this.drawChords(); this.enter(this.$refs.yearCard); this.enter(this.$refs.centre, 0.5); });
+          });
+          this.$watch('season', () => this.$nextTick(() => this.enter(this.$refs.monthCard)));
+          this.$watch('complete', (now) => { if (now) this.$nextTick(() => this.revealCore()); });
+        },
+
+        // Node centre on a circle of radius 40 (percent of the wheel), Rat at 12 o'clock, clockwise.
+        pos(i) {
+          const t = (i * 30 * Math.PI) / 180;
+          return { x: +(50 + 40 * Math.sin(t)).toFixed(3), y: +(50 - 40 * Math.cos(t)).toFixed(3) };
+        },
+
+        nodeClass(i) {
+          if (this.animal === i) return 'is-selected border-gold bg-gold text-obsidian shadow-[0_0_30px_-4px_rgba(212,175,55,0.8)] z-10';
+          const linked = this.year && this.year.links.some(l => l.includes(i));
+          if (i === GOAT) return 'is-year border-ember/70 bg-ember/10 text-ember';
+          if (linked) return 'border-gold/60 bg-gold/10 text-gold';
+          return 'border-white/10 bg-obsidian/80 text-ivory/80 hover:border-gold/60 hover:text-gold';
+        },
+
+        pick(i) { this.animal = i; this.birthYear = ''; this.pulse(i); },
+        pickSeason(k) { this.season = k; },
+        fromYear() {
+          const y = parseInt(this.birthYear, 10);
+          if (!(y >= 1900 && y <= 2100)) return;
+          const i = (((y - 4) % 12) + 12) % 12;
+          if (i !== this.animal) { this.animal = i; this.pulse(i); }
+        },
+
+        // Resonance: two rings radiate from the chosen branch in its contact tone, the dial clicks into place
+        // and the centre disc flares, so the pick reads as locked in.
+        pulse(i) {
+          if (REDUCED || !window.gsap) return;
+          const p = this.pos(i), colour = TONE_HEX[YEAR[i].tone];
+          for (let r = 0; r < 2; r++) {
+            const ring = document.createElement('span');
+            ring.className = 'resonance';
+            ring.setAttribute('aria-hidden', 'true');
+            ring.style.cssText = `left:${p.x}%;top:${p.y}%;border-color:${colour};box-shadow:0 0 18px ${colour}, inset 0 0 12px ${colour}`;
+            this.$refs.wheel.appendChild(ring);
+            gsap.fromTo(ring, { xPercent: -50, yPercent: -50, scale: 1, opacity: 0.95 },
+              { scale: 3.6 - r * 0.8, opacity: 0, duration: 1.2, delay: r * 0.2, ease: 'power2.out', onComplete: () => ring.remove() });
+          }
+          gsap.fromTo(this.$refs.dial, { rotation: -10 }, { rotation: 0, svgOrigin: '50 50', duration: 1.1, ease: 'elastic.out(1, 0.45)' });
+          gsap.fromTo(this.$refs.disc, { boxShadow: `0 0 90px -2px ${colour}` },
+            { boxShadow: '0 0 60px -10px rgba(224,109,83,0.35)', duration: 1.3, ease: 'power2.out', clearProps: 'boxShadow' });
+        },
+        reset() { this.animal = null; this.season = null; this.birthYear = ''; },
+
+        drawChords() {
+          const g = this.$refs.chords;
+          g.innerHTML = '';
+          const y = this.year;
+          if (!y) return;
+          const ns = 'http://www.w3.org/2000/svg';
+          const colour = TONE_HEX[y.tone];
+          const shapes = [];
+
+          if (!y.links.length) {
+            // Own year: a ring closes around the Goat.
+            const p = this.pos(GOAT);
+            const c = document.createElementNS(ns, 'circle');
+            Object.entries({ cx: p.x, cy: p.y, r: 10, fill: 'none', stroke: colour, 'stroke-width': 0.6, pathLength: 1, 'stroke-dasharray': 1 })
+              .forEach(([k, v]) => c.setAttribute(k, v));
+            g.appendChild(c); shapes.push(c);
+          }
+
+          y.links.forEach(([a, b]) => {
+            const A = this.pos(a), B = this.pos(b);
+            const dx = B.x - A.x, dy = B.y - A.y, t = 8 / Math.hypot(dx, dy);
+            const path = document.createElementNS(ns, 'path');
+            const d = `M${A.x + dx * t} ${A.y + dy * t} L${B.x - dx * t} ${B.y - dy * t}`;
+            Object.entries({ d, fill: 'none', stroke: colour, 'stroke-width': y.dashed ? 0.4 : 0.6, 'stroke-linecap': 'round', pathLength: 1,
+              'stroke-dasharray': y.dashed ? '0.02 0.025' : 1 }).forEach(([k, v]) => path.setAttribute(k, v));
+            g.appendChild(path); shapes.push(path);
+          });
+
+          if (REDUCED || !window.gsap) return;
+          if (y.dashed) gsap.fromTo(shapes, { opacity: 0 }, { opacity: 0.9, duration: 0.8, ease: 'power2.out' });
+          else gsap.fromTo(shapes, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power3.inOut', stagger: 0.12 });
+        },
+
+        enter(el, dur = 0.7) {
+          if (!el || REDUCED || !window.gsap) return;
+          gsap.fromTo(el, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: dur, ease: 'power3.out', clearProps: 'transform' });
+        },
+
+        revealCore() {
+          const card = this.$refs.coreCard;
+          if (!card || REDUCED || !window.gsap) return;
+          // Lanterns: the twelve months light left to right, Feb to Jan, 0.1 s apart, each with a brief gold flare.
+          gsap.timeline()
+            .fromTo(card, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', delay: 0.15 })
+            .fromTo(card.querySelectorAll('[data-month]'), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out' }, '-=0.4')
+            .fromTo(card.querySelectorAll('[data-lantern]'), { boxShadow: '0 0 0 0 rgba(212,175,55,0)' },
+              { boxShadow: '0 0 18px 2px rgba(212,175,55,0.75)', duration: 0.35, ease: 'power2.out',
+                stagger: { each: 0.1, yoyo: true, repeat: 1 }, clearProps: 'boxShadow' }, '<');
+        },
+      }));
+    });
+
+    // ---- Seal sheen: one sweep after the page (fonts, images) has finished loading. ----
+    if (!REDUCED) {
+      const sweep = () => setTimeout(() => document.querySelector('[data-sheen]')?.classList.add('is-sweeping'), 900);
+      if (document.readyState === 'complete') sweep(); else window.addEventListener('load', sweep, { once: true });
+    }
+
+    // ---- Order links: land on the target even though the page above it grows. ----
+    // Recheck the target while media above it settles. Touch, wheel or keys cancel.
+    document.querySelectorAll('a[href="#order"], a[href="#order-price"]').forEach(a => a.addEventListener('click', e => {
+      const target = document.getElementById(a.getAttribute('href').slice(1));
+      if (!target) return;
+      e.preventDefault();
+      let live = true, tries = 0;
+      const stop = () => { live = false; };
+      ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, stop, { once: true, passive: true }));
+      const aim = () => target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+      const check = () => {
+        if (!live || tries++ >= 4) return;
+        const off = target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop || 0);
+        if (Math.abs(off) > 40) aim();
+        setTimeout(check, 800);
+      };
+      aim();
+      setTimeout(check, 900);
+    }));
+
+    // ---- Page-load choreography, once Alpine has rendered the wheel. ----
+    // The hero plays on load. Everything else (the Contact & Clash panel and its wheel included, which sit
+    // below the fold on phones) waits until it is on screen, so every visitor actually sees it arrive.
+    document.addEventListener('alpine:initialized', () => {
+      const root = document.documentElement;
+      if (REDUCED || !window.gsap) { root.classList.remove('preload'); return; }
+      const hero = gsap.utils.toArray('[data-anim="hero"]');
+      const panel = document.querySelector('[data-anim="panel"]');
+      const wheel = document.querySelector('[data-wheel]');
+      const nodes = gsap.utils.toArray('[data-node]');
+      const reveals = gsap.utils.toArray('[data-reveal]');
+      const targetsOf = el => el.dataset.reveal === 'stagger' ? [...el.children].filter(c => c.tagName !== 'TEMPLATE') : [el];
+      gsap.set(['[data-anim]', ...nodes], { autoAlpha: 0 });
+      reveals.forEach(el => gsap.set(targetsOf(el), { autoAlpha: 0 }));
+      gsap.set('[data-reveal="calendar"] [data-day]', { autoAlpha: 0 });
+      root.classList.remove('preload');
+
+      const onScreen = (el, fn, rootMargin = '0px 0px -12% 0px') => {
+        const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin });
+        io.observe(el);
+      };
+
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        // Short on purpose (audit H5): the hero button is on screen and clickable about 0.2 s after scripts run
+        // and settled by 0.7 s. Paid clicks should not wait for a staged entrance.
+        .to('[data-anim="nav"]', { autoAlpha: 1, duration: 0.3 })
+        .fromTo(hero, { y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.035 }, 0)
+        .call(() => {
+          let panelAt = 0;
+          onScreen(panel, () => {
+            panelAt = performance.now();
+            gsap.fromTo(panel, { y: 40, scale: 0.98 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.1, ease: 'power3.out', clearProps: 'transform' });
+          }, '0px');
+          // The clock: once the wheel is well in view, a gold hand sweeps one turn and the branches pop in behind it.
+          onScreen(wheel, () => cascadeWheel(wheel, nodes, Math.max(0, 0.45 - (performance.now() - panelAt) / 1000)), '0px 0px -25% 0px');
+          reveals.forEach(el => onScreen(el, () => {
+            gsap.fromTo(targetsOf(el), { y: 26 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09, delay: +el.dataset.revealDelay || 0, clearProps: 'transform' });
+            if (el.dataset.reveal === 'calendar') lightCalendar(el);
+          }));
+          // Price buttons: one light sweep as each scrolls into view (the hover cue phones never get).
+          document.querySelectorAll('#order-price .btn-ember, #faq .btn-ember').forEach(b => onScreen(b, () => {
+            setTimeout(() => { b.classList.add('is-charged'); setTimeout(() => b.classList.remove('is-charged'), 1300); }, 500);
+          }, '0px 0px -20% 0px'));
+        }, null, 0.35);
+    });
+
+    // Watches an element for as long as the page is open; returns a getter for "is it on screen now".
+    function liveVisibility(el) {
+      let on = false;
+      new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(el);
+      return () => on && !document.hidden;
+    }
+
+    // The clock: the first pass draws the twelve branches in behind the hand (0.11 s apart). After that the hand
+    // keeps sweeping every few seconds and each branch glows softly as it passes, until a visitor picks an animal
+    // (the wheel is then theirs); after Reset the sweep returns. Paused while the wheel is off screen.
+    function cascadeWheel(wheel, nodes, delay) {
+      const hand = wheel.querySelector('[data-hand]');
+      const each = 0.11, turn = each * 12;
+      gsap.timeline({ delay, onComplete: () => idleSweep(wheel, hand, nodes) })
+        .fromTo(hand, { rotation: 0, autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 0)
+        .to(hand, { rotation: 360, duration: turn + 0.15, ease: 'none' }, 0)
+        .to(hand, { autoAlpha: 0, duration: 0.6 }, turn)
+        .fromTo(nodes, { scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.6, stagger: each, ease: 'back.out(1.8)', clearProps: 'transform' }, 0.06);
+    }
+
+    function idleSweep(wheel, hand, nodes) {
+      const visible = liveVisibility(wheel);
+      const turn = 3.2;
+      const tick = () => {
+        if (!visible() || Alpine.store('reader').animal !== null) return gsap.delayedCall(1.5, tick);
+        gsap.timeline({ onComplete: () => gsap.delayedCall(4.5, tick) })
+          .fromTo(hand, { rotation: 0, autoAlpha: 0 }, { autoAlpha: 0.65, duration: 0.5 }, 0)
+          .to(hand, { rotation: 360, duration: turn, ease: 'none' }, 0)
+          .to(hand, { autoAlpha: 0, duration: 0.8 }, turn - 0.6)
+          .fromTo(nodes, { boxShadow: '0 0 0 0 rgba(212,175,55,0)' }, { boxShadow: '0 0 16px 1px rgba(212,175,55,0.5)', duration: 0.35, ease: 'sine.inOut',
+            stagger: { each: turn / 12, yoyo: true, repeat: 1 }, clearProps: 'boxShadow' }, 0.05);
+      };
+      gsap.delayedCall(3, tick);
+    }
+
+    // Power Calendar bridge: the 35 days fill in row by row. Then, while it is on screen, one lit day at a time
+    // drifts to an empty neighbouring day every 2.6 s with a slow crossfade (CSS .pc-day), so the month keeps shifting.
+    function lightCalendar(el) {
+      const days = [...el.querySelectorAll('[data-day]')];
+      gsap.fromTo(days, { scale: 0.3 }, { autoAlpha: 1, scale: 1, duration: 0.35, stagger: 0.018, ease: 'back.out(2)', delay: 0.25, clearProps: 'transform' });
+      const visible = liveVisibility(el);
+      const COLS = 7, lit = d => d.classList.contains('is-gold') || d.classList.contains('is-ember');
+      let last = null;
+      setInterval(() => {
+        if (!visible()) return;
+        const from = days.filter(d => lit(d) && d !== last);
+        const src = from[Math.floor(Math.random() * from.length)];
+        const i = days.indexOf(src), r = Math.floor(i / COLS), c = i % COLS;
+        const near = days.filter((d, j) => !lit(d) && Math.abs(Math.floor(j / COLS) - r) <= 1 && Math.abs((j % COLS) - c) <= 1);
+        if (!near.length) return;
+        const dst = near[Math.floor(Math.random() * near.length)];
+        const tone = src.classList.contains('is-gold') ? 'is-gold' : 'is-ember';
+        src.classList.remove(tone);
+        dst.classList.add(tone);
+        last = dst;
+      }, 2600);
+    }
+
+    // Magnetic CTA: on a mouse or trackpad, gold buttons lean a few px toward the cursor (CSS --mx / --my).
+    if (!REDUCED && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('.btn-ember').forEach(b => {
+        b.addEventListener('pointermove', e => {
+          const r = b.getBoundingClientRect();
+          b.style.setProperty('--mx', (((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(1) + 'px');
+          b.style.setProperty('--my', (((e.clientY - r.top) / r.height - 0.5) * 6).toFixed(1) + 'px');
+        });
+        b.addEventListener('pointerleave', () => { b.style.removeProperty('--mx'); b.style.removeProperty('--my'); });
+      });
+    }
+  </script>
+
+  <script>
+    document.addEventListener('alpine:init', () => {
+      // Mobile order bar: visible after the hero fold, hidden while the price block (with its own button) is on screen.
+      Alpine.data('orderBar', () => ({
+        pastHero: false,
+        atOrder: false,
+        get show() { return this.pastHero && !this.atOrder; },
+        init() {
+          const watch = (el, fn, opts) => el && new IntersectionObserver(([e]) => fn(e), opts).observe(el);
+          watch(document.querySelector('[data-hero] .btn-ember'), e => { this.pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; }, { threshold: 0 });
+          watch(document.getElementById('order-price'), e => { this.atOrder = e.isIntersecting; }, { threshold: 0.2 });
+        },
+      }));
+
+    });
+  </script>
+  <script>
+    // Footer: start the looping light sweep the first time the footer is on screen.
+    (function () {
+      const a = document.querySelector('.foot-sweep');
+      if (!a || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        setTimeout(() => {
+          a.classList.add('is-swept');
+        }, 400);
+      }), { threshold: 0.8 });
+      io.observe(a);
+    })();
+  </script>
+
+  <!-- Exit offer: the Power Calendar trial, shown once per visitor (7 days) to people leaving without ordering.
+       Desktop: the pointer leaves through the top of the window. Phones: a fast scroll back up after reading
+       well down the page. Preview with /fire-goat?exit=1; switch off with /fire-goat?noexit=1. -->
+  <div class="xo" id="exit-offer" role="dialog" aria-modal="true" aria-labelledby="xo-title" aria-describedby="xo-body" hidden>
+    <div class="xo-backdrop" data-xo-close></div>
+    <div class="xo-card">
+      <button type="button" class="xo-close" data-xo-close aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <p class="xo-eyebrow">Before you go</p>
+      <h2 class="xo-title" id="xo-title">Not ready for the whole year? <em>Try your Power Calendar.</em></h2>
+      <p class="xo-body" id="xo-body">Built on the Chinese Tong Shu almanac and read against your birth chart. Free for Geng Zi, 7 December to 5 January.</p>
+      <!-- 57 s walkthrough of the Power Calendar app (captioned; voice is Jeff's). Loads only when the offer opens,
+           plays muted, sound on request. Source and build notes: docs/design/TONGSHU_WALKTHROUGH_VIDEO.md -->
+      <figure class="xo-shot">
+        <video data-xo-video muted playsinline preload="none" width="960" height="720"
+               data-src="/media/tongshu/tongshu-walkthrough.mp4" poster="/media/tongshu/tongshu-walkthrough-poster.webp"
+               aria-label="57-second walkthrough of the personal Power Calendar app: the week view, a day entry, a caution day, a date in the month, the chart clash note and the best hours. Captioned."></video>
+        <button type="button" class="xo-sound" data-xo-sound aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z" fill="currentColor"/><path data-off d="M10.5 6l3.5 4m0-4l-3.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path data-on d="M10.5 5.5a3.5 3.5 0 010 5M12.3 3.8a6 6 0 010 8.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" hidden/></svg>
+          <span data-label>Sound on</span>
+        </button>
+      </figure>
+      <a class="btn-ember xo-cta" href="/power-calendar-trial.html?source=fire_goat_exit" data-xo-cta>
+        Request my free Geng Zi calendar
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L8 3m5 5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="xo-fine">No card needed. Your trial ends automatically. Continue only if you choose, at SGD 17 per month.</p>
+      <p class="xo-links">
+        <!-- "See how it works" returns here, linking to the Power Calendar walkthrough page, once its video exists. -->
+        <button type="button" class="xo-skip" data-xo-close>No thanks, keep reading</button>
+      </p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const box = document.getElementById('exit-offer');
+      if (!box) return;
+      const KEY = 'jsr-exit-fire-goat';
+      const WEEK = 7 * 864e5;
+      const ARM_AFTER = 8000; // ms on the page before the offer can appear
+      const q = new URLSearchParams(location.search);
+      const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
+      const sess = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : sessionStorage.setItem(k, v); } catch (e) { return null; } };
+
+      let armed = false, shown = false, lastFocus = null;
+      const blocked = () => shown || q.has('noexit') || sess(KEY + '-ordering') === '1'
+        || Date.now() - Number(store(KEY) || 0) < WEEK;
+
+      // Anyone who clicks an Outlook order button is on their way to buy: never interrupt them.
+      document.addEventListener('click', e => {
+        const a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
+        if (a && !box.contains(a)) sess(KEY + '-ordering', '1');
+      }, true);
+
+      function open(trigger) {
+        if (blocked()) return;
+        shown = true;
+        store(KEY, String(Date.now()));
+        lastFocus = document.activeElement;
+        box.hidden = false;
+        document.documentElement.style.overflow = 'hidden';
+        void box.offsetWidth; // commit the hidden state so the fade-in transition runs
+        box.classList.add('is-open');
+        if (window.jsrEngagement) window.jsrEngagement('Popup shown', {trigger: typeof trigger === 'string' ? trigger : 'preview'});
+        box.querySelector('[data-xo-cta]').focus({ preventScroll: true });
+        playVideo();
+      }
+      function close(reason) {
+        if (box.hidden || !box.classList.contains('is-open')) return;
+        if (window.jsrEngagement) window.jsrEngagement('Popup dismissed', {reason: typeof reason === 'string' ? reason : 'close'});
+        if (vid) vid.pause();
+        box.classList.remove('is-open');
+        document.documentElement.style.overflow = '';
+        setTimeout(() => { box.hidden = true; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400);
+        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      }
+      // Walkthrough video: fetched only when the offer opens, autoplays muted (captions carry the story),
+      // sound on request. Reduced motion: no autoplay, native controls instead.
+      const vid = box.querySelector('[data-xo-video]');
+      const sound = box.querySelector('[data-xo-sound]');
+      const REDUCED_XO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function loadVideo() {
+        if (!vid || vid.src) return;
+        vid.src = vid.dataset.src;
+        vid.preload = 'auto';
+        if (REDUCED_XO) vid.controls = true;
+      }
+      function playVideo() {
+        if (!vid) return;
+        loadVideo();
+        if (!REDUCED_XO) vid.play().catch(() => {});
+      }
+      function setSound(on) {
+        vid.muted = !on;
+        sound.setAttribute('aria-pressed', String(on));
+        sound.querySelector('[data-label]').textContent = on ? 'Sound off' : 'Sound on';
+        sound.querySelector('[data-on]').toggleAttribute('hidden', !on);
+        sound.querySelector('[data-off]').toggleAttribute('hidden', on);
+      }
+      if (vid && sound) {
+        sound.addEventListener('click', () => {
+          loadVideo();
+          const on = vid.muted;
+          if (on && vid.ended) vid.currentTime = 0;
+          setSound(on);
+          if (on) vid.play().catch(() => {});
+        });
+        vid.addEventListener('click', () => {
+          if (vid.controls) return;
+          if (vid.paused || vid.ended) { if (vid.ended) vid.currentTime = 0; vid.play().catch(() => {}); } else vid.pause();
+        });
+      }
+
+      box.querySelectorAll('[data-xo-close]').forEach(el => el.addEventListener('click', () => close(el.classList.contains('xo-skip') ? 'keep-reading' : 'close')));
+      box.querySelector('[data-xo-cta]').addEventListener('click', () => setTimeout(() => close('checkout'), 300));
+      document.addEventListener('keydown', e => {
+        if (box.hidden) return;
+        if (e.key === 'Escape') return close('escape');
+        if (e.key !== 'Tab') return;
+        const f = [...box.querySelectorAll('a[href], button')];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+
+      if (q.has('exit')) { store(KEY, '0'); sess(KEY + '-ordering', ''); return setTimeout(open, 600); }
+      setTimeout(() => { armed = true; }, ARM_AFTER);
+
+      // Desktop: the pointer leaves the window through the top edge (towards the tabs, back button or address bar).
+      document.addEventListener('mouseout', e => {
+        if (armed && !e.relatedTarget && e.clientY <= 8) open('desktop-exit');
+      });
+
+      // Phones and tablets: a quick flick back up after reading at least two screens down.
+      if (matchMedia('(pointer: coarse)').matches) {
+        let deepest = 0, lastY = scrollY, lastT = performance.now(), quietUntil = 0;
+        // In-page links (to #order and so on) smooth-scroll upwards fast: not an exit, so ignore them.
+        document.addEventListener('click', e => {
+          if (e.target.closest && e.target.closest('a[href^="#"]')) quietUntil = performance.now() + 2000;
+        }, true);
+        addEventListener('scroll', () => {
+          const y = scrollY, t = performance.now();
+          if (t < quietUntil) { deepest = Math.max(deepest, y); lastY = y; lastT = t; return; }
+          deepest = Math.max(deepest, y);
+          const dt = t - lastT;
+          if (dt > 40) {
+            const speed = (lastY - y) / dt; // px per ms, positive when moving up
+            if (armed && deepest > innerHeight * 2 && speed > 2.5 && y < deepest - innerHeight) open('mobile-scroll');
+            lastY = y; lastT = t;
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>

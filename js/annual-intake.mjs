@@ -1,5 +1,5 @@
 // Shared browser/server input contract. Birth receipts never change a saved client profile.
-export const ANNUAL_COLUMNS = ['intakeId','subjectName','residenceCity','residenceRegion','residenceCountry','reportTimeZone','reportTimeZoneConfirmed','reportTimeZoneSource','reportTimeZoneConfirmedAt','employmentStatus','careerFocus','contextObservedAt','circumstances','focalQuestions','exclusions','birthTimeZone','birthTimeConvention'];
+export const ANNUAL_COLUMNS = ['intakeId','subjectName','residenceCity','residenceRegion','residenceCountry','reportTimeZone','reportTimeZoneConfirmed','reportTimeZoneSource','reportTimeZoneConfirmedAt','employmentStatus','careerFocus','contextObservedAt','circumstances','focalQuestions','exclusions','birthTimeZone','birthTimeConvention','orderOffer'];
 export const EMPLOYMENT = ['employed','self-employed','employed-and-self-employed','between-jobs','student','retired','prefer-not-to-say'];
 export const FOCUS = ['career','business','both','general'];
 export function validZone(zone) {

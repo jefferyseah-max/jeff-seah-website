@@ -26,15 +26,22 @@ const PRODUCTS = {
 const COMMON = ['receivedAt', 'submittedAt', 'name', 'email', 'calendarEmail', 'birthDate', 'birthTime',
   'birthTimeUnknown', 'birthCity', 'gender'];
 const TAIL = ['paid', 'stripeSessionId', 'status'];
-const ANNUAL_COLUMNS = ['intakeId','subjectName','residenceCity','residenceRegion','residenceCountry','reportTimeZone','reportTimeZoneConfirmed','reportTimeZoneSource','reportTimeZoneConfirmedAt','employmentStatus','careerFocus','contextObservedAt','circumstances','focalQuestions','exclusions','birthTimeZone','birthTimeConvention'];
+const ANNUAL_COLUMNS = ['intakeId','subjectName','residenceCity','residenceRegion','residenceCountry','reportTimeZone','reportTimeZoneConfirmed','reportTimeZoneSource','reportTimeZoneConfirmedAt','employmentStatus','careerFocus','contextObservedAt','circumstances','focalQuestions','exclusions','birthTimeZone','birthTimeConvention','orderOffer'];
 
 function doGet() {
-  return json({ result: 'ok', annualIntakeSchemaVersion: 2, feedbackNotificationVersion: 'annual-feedback-alert-v1', feedbackFormVersions: ['annual-feedback-form-v3'] });
+  return json({ result: 'ok', annualIntakeSchemaVersion: 2, gengZiWorkflowVersion: 1, feedbackNotificationVersion: 'annual-feedback-alert-v1', feedbackFormVersions: ['annual-feedback-form-v3'] });
 }
 
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
+    if (data.type === 'geng-zi-probe') {
+      const secret = PropertiesService.getScriptProperties().getProperty('POWER_CALENDAR_TRIAL_INTAKE_SECRET');
+      return json({ authorized: Boolean(secret && secret === data.secret) });
+    }
+    if (data.type === 'power-calendar-trial') return savePowerCalendarTrial(data);
+    if (data.type === 'geng-zi-continuation') return recordGengZiContinuation(data);
+    if (data.type === 'geng-zi-portal-ready') return recordGengZiReady(data);
     if (data.type === 'annual-feedback') return annualFeedbackAlert(data);
     if (data.type === 'stripe-subscription') return stripeAlert(data);
     if (data.type === 'report-delivered') return reportDelivered(data);
@@ -46,6 +53,13 @@ function doPost(e) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email || ''))) return json({ result: 'error', error: 'bad email' });
 
     const isAnnual = data.product === '2027-annual-outlook';
+    if (data.orderOffer === 'fire-goat-simplified') {
+      const secret = PropertiesService.getScriptProperties().getProperty('POWER_CALENDAR_TRIAL_INTAKE_SECRET');
+      if (!isAnnual || !secret || data.orderVerificationSecret !== secret || data.paid !== true ||
+          !/^cs_live_[a-z0-9]+$/i.test(data.stripeSessionId || '') || data.edition !== 'simplified' || data.intakeSchemaVersion !== 2) {
+        return json({ result: 'error', error: 'verified Fire Goat order required' });
+      }
+    }
     if (isAnnual && data.intakeSchemaVersion !== undefined) validateAnnual(data);
     let saved;
     const lock = LockService.getScriptLock();
@@ -59,7 +73,9 @@ function doPost(e) {
     if (!saved.duplicate) {
       if (isAnnual && data.intakeSchemaVersion === 2) {
         // The receipt describes storage. A follow-up failure must not invite duplicate client submissions.
-        [function () { notify(product, saved.columns, saved.row); }, function () { enchargeIntake(data, saved.row[saved.columns.indexOf('receivedAt')]); }].forEach(function (followUp) {
+        const followUps = [function () { notify(product, saved.columns, saved.row); }];
+        if (data.orderOffer !== 'fire-goat-simplified') followUps.push(function () { enchargeIntake(data, saved.row[saved.columns.indexOf('receivedAt')]); });
+        followUps.forEach(function (followUp) {
           try { followUp(); } catch (followUpError) {
             console.error('Saved annual intake follow-up failed', data.intakeId, String(followUpError));
             try { MailApp.sendEmail(NOTIFY_EMAIL, 'jeffseah.rocks saved intake follow-up ERROR', 'Intake ID: '+data.intakeId+'\n'+String(followUpError)); }
@@ -78,6 +94,147 @@ function doPost(e) {
       MailApp.sendEmail(NOTIFY_EMAIL, 'jeffseah.rocks intake ERROR', String(err && err.stack || err));
     } catch (alertError) { console.error('Intake error notification failed', String(alertError)); }
     return json({ result: 'error', error: String(err) });
+  }
+}
+
+// Lead requests are separate from paid report buyers and existing card-based trials.
+const GENG_ZI_TAB = 'power-calendar-trial-leads';
+const GENG_ZI_INTAKE = ['receivedAt', 'requestId', 'name', 'email', 'birthDate', 'birthTime', 'birthTimeUnknown', 'birthCity', 'gender', 'source', 'marketingConsent', 'status'];
+const GENG_ZI_HANDOFF = ['portalEmail', 'portalVerifiedAt', 'stripeCustomerId', 'continuationSessionId', 'stripeSubscriptionId', 'nextCalendarStatus', 't1Status', 't2Status', 't6Status'];
+const GENG_ZI_ID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+
+function gengZiSheet() {
+  return sheetFor(GENG_ZI_TAB, GENG_ZI_INTAKE.slice(), GENG_ZI_HANDOFF);
+}
+
+function savePowerCalendarTrial(data) {
+  const secret = PropertiesService.getScriptProperties().getProperty('POWER_CALENDAR_TRIAL_INTAKE_SECRET');
+  if (!secret || data.secret !== secret || !GENG_ZI_ID.test(data.requestId || '')) return json({ saved: false });
+
+  const fields = GENG_ZI_INTAKE.slice(1, -1);
+  const details = fields.map(function (field) { return clean(data[field]); });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sheet = gengZiSheet();
+    const rows = sheet.getDataRange().getValues();
+    const columns = rows[0];
+    const idColumn = columns.indexOf('requestId');
+    const existing = rows.findIndex(function (row, index) { return index > 0 && row[idColumn] === data.requestId; });
+    if (existing > 0) {
+      const matches = details.every(function (value, index) { return String(rows[existing][columns.indexOf(fields[index])]) === String(value); });
+      if (matches) syncGengZiEmail(sheet, columns, rows[existing], existing + 1, 't1');
+      return json({ saved: matches, requestId: data.requestId });
+    }
+    const rowNumber = sheet.getLastRow() + 1;
+    const target = sheet.getRange(rowNumber, 1, 1, columns.length);
+    const initial = { receivedAt: new Date().toISOString(), status: 'New', t1Status: 'Pending' };
+    fields.forEach(function (field, index) { initial[field] = details[index]; });
+    const row = columns.map(function (field) { return initial[field] ?? ''; });
+    target.setNumberFormat('@');
+    target.setValues([row]);
+    const stored = target.getValues()[0];
+    if (row.some(function (value, index) { return String(stored[index]) !== String(value); })) throw Error('Power Calendar trial could not be verified');
+    syncGengZiEmail(sheet, columns, stored, rowNumber, 't1');
+    return json({ saved: true, requestId: data.requestId });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function recordGengZiContinuation(data) {
+  const secret = PropertiesService.getScriptProperties().getProperty('POWER_CALENDAR_TRIAL_INTAKE_SECRET');
+  if (!secret || data.secret !== secret || !GENG_ZI_ID.test(data.requestId || '') ||
+      !/^cus_[a-z0-9]+$/i.test(data.customerId || '') || !/^cs_live_[a-z0-9]+$/i.test(data.sessionId || '') ||
+      !/^sub_[a-z0-9]+$/i.test(data.subscriptionId || '')) return json({ saved: false });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sheet = gengZiSheet();
+    const [columns, ...rows] = sheet.getDataRange().getValues();
+    const index = rows.findIndex(function (row) { return row[columns.indexOf('requestId')] === data.requestId; });
+    if (index < 0) return json({ saved: false, reason: 'unknown-trial' });
+    const row = rows[index];
+    const get = function (key) { return row[columns.indexOf(key)]; };
+    if (get('stripeCustomerId') !== data.customerId || !get('portalVerifiedAt') ||
+        (get('continuationSessionId') && get('continuationSessionId') !== data.sessionId) ||
+        (get('stripeSubscriptionId') && get('stripeSubscriptionId') !== data.subscriptionId)) {
+      return json({ saved: false, reason: 'trial-match-required' });
+    }
+    if (!get('continuationSessionId')) {
+      const next = { continuationSessionId: data.sessionId, stripeSubscriptionId: data.subscriptionId, nextCalendarStatus: 'Queued', t6Status: 'Pending' };
+      const updated = columns.map(function (key, column) { return next[key] ?? row[column]; });
+      sheet.getRange(index + 2, 1, 1, columns.length).setValues([updated]);
+      syncGengZiEmail(sheet, columns, updated, index + 2, 't6');
+    } else {
+      syncGengZiEmail(sheet, columns, row, index + 2, 't6');
+    }
+    return json({ saved: true, requestId: data.requestId });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function recordGengZiReady(data) {
+  const secret = PropertiesService.getScriptProperties().getProperty('POWER_CALENDAR_TRIAL_INTAKE_SECRET');
+  if (!secret || data.secret !== secret || !GENG_ZI_ID.test(data.requestId || '') ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '') || !/^[a-f0-9]{64}$/.test(data.contentHash || '') ||
+      !Number.isFinite(Date.parse(data.verifiedAt))) return json({ saved: false });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sheet = gengZiSheet();
+    const [columns, ...rows] = sheet.getDataRange().getValues();
+    const index = rows.findIndex(function (row) { return row[columns.indexOf('requestId')] === data.requestId; });
+    if (index < 0) return json({ saved: false, reason: 'unknown-trial' });
+    const row = rows[index], emailColumn = columns.indexOf('portalEmail'), verifiedColumn = columns.indexOf('portalVerifiedAt');
+    const expectedEmail = String(row[emailColumn] || row[columns.indexOf('email')]).trim().toLowerCase();
+    if (data.email !== expectedEmail) return json({ saved: false, reason: 'portal-email-mismatch' });
+    sheet.getRange(index + 2, emailColumn + 1).setValue(data.email);
+    sheet.getRange(index + 2, verifiedColumn + 1).setValue(data.verifiedAt);
+    row[emailColumn] = data.email;
+    row[verifiedColumn] = data.verifiedAt;
+    syncGengZiEmail(sheet, columns, row, index + 2, 't2');
+    return json({ saved: true, requestId: data.requestId, emailStatus: sheet.getRange(index + 2, columns.indexOf('t2Status') + 1).getValues()[0][0] || 'Pending' });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Run from the operator's Apps Script editor after verifying published owner access, or to retry pending email handoffs.
+function syncGengZiPilotHandoffs() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sheet = gengZiSheet();
+    const [columns, ...rows] = sheet.getDataRange().getValues();
+    rows.forEach(function (row, index) {
+      ['t1', 't2', 't6'].forEach(function (step) { syncGengZiEmail(sheet, columns, row, index + 2, step); });
+    });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function syncGengZiEmail(sheet, columns, row, rowNumber, step) {
+  const get = function (key) { return String(row[columns.indexOf(key)] || '').trim(); };
+  const statusColumn = columns.indexOf(step + 'Status') + 1;
+  if (get(step + 'Status') === 'Accepted') return;
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('GENG_ZI_EMAIL_ENABLED') !== 'enabled') return;
+  if (step === 't2' && !get('portalVerifiedAt')) return;
+  if (step === 't6' && !get('continuationSessionId')) return;
+  const email = get(step === 't1' ? 'email' : 'portalEmail').toLowerCase();
+  const allowed = (props.getProperty('GENG_ZI_PILOT_EMAILS') || '').toLowerCase().split(/[\s,]+/);
+  if (!email || !allowed.includes(email)) return;
+  const firstName = get('name').split(/\s+/)[0];
+  const tags = { t1: 'geng-zi-intake-received', t2: 'geng-zi-portal-ready', t6: 'geng-zi-continuation-confirmed' };
+  try {
+    sendEncharge([{ name: 'identify', user: { email: email, firstName: firstName, tags: tags[step] } }]);
+    sheet.getRange(rowNumber, statusColumn).setValue('Accepted');
+  } catch {
+    sheet.getRange(rowNumber, statusColumn).setValue('Needs retry');
+    console.error('Geng Zi notification needs retry', get('requestId'), step);
   }
 }
 
@@ -207,6 +364,11 @@ function saveIntake(data, product, tab) {
   const values = sheet.getDataRange().getValues();
   const columns = values[0];
   const idColumn = columns.indexOf('intakeId');
+  if (data.orderOffer === 'fire-goat-simplified') {
+    const sessionColumn = columns.indexOf('stripeSessionId');
+    const sameOrder = values.slice(1).find(function (row) { return row[sessionColumn] === data.stripeSessionId; });
+    if (sameOrder && sameOrder[idColumn] !== data.intakeId) throw new Error('This Fire Goat payment already has saved intake');
+  }
   const compareKeys = base.filter(function (key) { return ['receivedAt','submittedAt','status'].indexOf(key) < 0; }).concat(ANNUAL_COLUMNS);
   if (data.intakeId && idColumn >= 0) {
     for (let i = 1; i < values.length; i++) {
@@ -279,7 +441,7 @@ function annualIntakeSelfTest() {
       validateAnnual(data);
       const saved = saveIntake(data, PRODUCTS[data.product], 'annual-2027-qa');
       const retry = saveIntake(data, PRODUCTS[data.product], 'annual-2027-qa');
-      if (!retry.duplicate || saved.columns.length !== 33) throw new Error('Transport QA failed');
+      if (!retry.duplicate || !ANNUAL_COLUMNS.every(function (key) { return saved.columns.indexOf(key) >= 0; })) throw new Error('Transport QA failed');
       results.push({ intakeId: data.intakeId, timeZone: item[2], employmentStatus: item[3], questionCount: data.focalQuestions.length, duplicateRetry: true });
     });
     console.log(JSON.stringify({ status: 'pass', tab: 'annual-2027-qa', cases: results, notificationsSent: 0, crmCalls: 0 }));
@@ -294,7 +456,7 @@ function annualLocalClockSelfTest() {
   try {
     const saved=saveIntake(data,PRODUCTS[data.product],'annual-2027-qa');
     const retry=saveIntake(data,PRODUCTS[data.product],'annual-2027-qa');
-    if(!retry.duplicate||saved.columns.length!==33)throw new Error('Local-clock transport QA failed');
+    if(!retry.duplicate||!ANNUAL_COLUMNS.every(function (key) { return saved.columns.indexOf(key) >= 0; }))throw new Error('Local-clock transport QA failed');
     console.log(JSON.stringify({status:'pass',tab:'annual-2027-qa',intakeId:data.intakeId,timingPolicy:data.reportTimeZoneSource,duplicateRetry:true,notificationsSent:0,crmCalls:0}));
   } finally {lock.releaseLock();}
 }
