@@ -1,6 +1,7 @@
 {
     "cleanUrls": true,
     "redirects": [
+        { "source": "/2027", "destination": "/fire-goat", "permanent": true },
         { "source": "/refund", "destination": "/terms#refunds", "permanent": false }
     ]
 }
