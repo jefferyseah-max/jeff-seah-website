@@ -66,7 +66,7 @@
     window.oaiq('measure', 'page_viewed', { type: 'contents' });
   }
   var OUTLOOK = { id: 'outlook-2027', name: '2027 Annual Outlook', content_type: 'product', quantity: 1 };
-  var SIMPLIFIED_OUTLOOK = { id: 'outlook-2027-simplified', name: '2027 Fire Goat Outlook, Simplified Edition', content_type: 'product', quantity: 1 };
+  var SIMPLIFIED_OUTLOOK = { id: 'outlook-2027-simplified', name: '2027 Fire Goat Outlook, Personal Roadmap Edition', content_type: 'product', quantity: 1 };
   var isFireGoat = /^\/fire-goat(?:\.html)?\/?$/.test(location.pathname);
 
   // -- 3. Order clicks (any Stripe Payment Link on the page) --
