@@ -32,6 +32,7 @@ SGT = dt.timezone(dt.timedelta(hours=8))
 STATE = '/home/olares/coach/jeffseah-intake-state.json'
 INBOX = '/home/olares/vault/agents/inbox'
 ALERTS_ENV = '/home/olares/.alerts.env'
+FIRE_GOAT_PREPARATION = '/home/olares/wealth-codex/trial-profile-worker/fire-goat-preflight-token'
 REMOTE = 'gdrive:jeffseah.rocks Intake.xlsx'
 RCLONE_CONF = '/home/olares/.config/rclone/rclone.conf'
 DUE_DAYS, WARN_DAYS = 7, 5
@@ -179,6 +180,13 @@ def main():
             if key not in state:
                 if tab == 'annual-2027':
                     due = now + dt.timedelta(days=DUE_DAYS)
+                    if row.get('orderOffer') == 'fire-goat-simplified' and os.path.isfile(FIRE_GOAT_PREPARATION):
+                        # The monitored preparation worker owns Fire Goat alerts and profile setup.
+                        # Keep the existing deadline tracking without a second generation handoff.
+                        state[key] = {'tab': tab, 'first': first_name(row), 'seen': now.isoformat(), 'due': due.isoformat(),
+                                      'warned': False, 'overdue': False, 'delivered': status.startswith('Delivered')}
+                        save()
+                        continue
                     job = write_job(row, key, now, due)
                     telegram(f"New 2027 Outlook intake: {first_name(row)} ({row.get('edition')} edition).\n"
                              f"Report due {due:%a %d %b}. {paid_note(row)}.\nJob filed: agents/inbox/{job}")
