@@ -90,14 +90,6 @@
     .tone-gold { --tone: var(--gold); }
     .tone-ember { --tone: var(--ember); }
     .tone-ash { --tone: var(--ash); }
-    /* When-To tags share the tone system. */
-    .tag-flow { --tone: var(--gold); }
-    .tag-steady { --tone: #BDB6A6; }
-    .tag-friction, .tag-trap { --tone: var(--ember); }
-    .tag-vault { --tone: #F3D98B; }
-    .wt-col { fill: transparent; cursor: pointer; outline: none; transition: fill 0.25s var(--ease); }
-    .wt-col:hover, .wt-col:focus-visible, .wt-col.is-active { fill: rgba(212, 175, 55, 0.06); }
-    .wt-col:hover, .wt-col:focus-visible { fill: rgba(212, 175, 55, 0.12); }
     .tone-text { color: var(--tone); }
     .chip {
       border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
@@ -322,7 +314,6 @@
   <script defer src="/js/vendor/alpine-3.14.9.min.js"></script>
   <script defer src="/js/engagement.js"></script>
   <script defer src="/js/measure.js"></script>
-<script defer src="/js/clarity.js" data-clarity-project="zi9oun1lgi" data-clarity-hosts="jeffseah.rocks,www.jeffseah.rocks" data-clarity-paths="/,/2027,/book,/power-calendar,/portal-guide,/tongshu-guide,/privacy,/terms" data-clarity-privacy="/privacy"></script>
 </head>
 
 <body class="font-sans font-light antialiased selection:bg-gold/30">
@@ -655,138 +646,32 @@
 
     <div class="gold-rule mx-auto max-w-5xl"></div>
 
-    <!-- The 2027 When-To Index: a path generated from the month pillars for the chosen decision. -->
-    <section id="when-to" class="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-10" x-data="whenTo">
-      <div class="watermark" aria-hidden="true">
-        <svg class="absolute right-[-20rem] top-[-4rem] w-[38rem] sm:w-[46rem] lg:right-[-18rem] lg:top-[-10rem] lg:w-[58rem]"><use href="#bagua" /></svg>
-      </div>
-      <div class="max-w-3xl" data-reveal="stagger">
-        <p class="font-mono text-[13px] uppercase tracking-[0.24em] text-gold">The 2027 When-To Index</p>
-        <h2 class="mt-3 font-display text-[2.7rem] font-light leading-[1.02] tracking-[-0.01em] text-ivory sm:text-6xl">
-          Pick the decision. <em class="text-gold">Watch the year play it out.</em>
+    <!-- Show how the buyer can use the Outlook before the order card. -->
+    <section id="using-your-outlook" aria-labelledby="using-your-outlook-title" class="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-10">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="font-mono text-[13px] uppercase tracking-[0.24em] text-gold">Inside your Outlook</p>
+        <h2 id="using-your-outlook-title" class="mt-3 font-display text-[2.7rem] font-light leading-[1.02] text-ivory sm:text-6xl">
+          A plan for the year you actually have.
         </h2>
-        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ivory/85">
-          Choose a decision to see which months look more supportive and which call for caution. This live preview uses the Fire Goat year’s twelve monthly pillars and your birth animal, if selected.
-        </p>
+        <p class="mt-5 text-lg text-ivory/85">Bring the decisions already on your mind, whether you are considering a role change, preparing a launch, or deciding what to give more time.</p>
       </div>
-
-      <!-- Goal chips -->
-      <div class="mt-9 flex flex-wrap gap-2.5" role="group" aria-label="What are you planning?" data-reveal="stagger">
-        <template x-for="g in goals" :key="g.key">
-          <button type="button"
-                  class="focus-ring inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5 text-[15px] font-bold transition duration-300"
-                  :class="goal === g.key ? 'border-gold bg-gold text-obsidian shadow-[0_8px_30px_-10px_rgba(212,175,55,0.7)]' : 'hairline bg-white/[0.02] text-ivory/80 hover:border-gold/50 hover:text-gold'"
-                  :aria-pressed="(goal === g.key).toString()"
-                  data-engagement="when-to-index" @click="goal = g.key">
-            <span class="h-4 w-4" x-html="g.icon" aria-hidden="true"></span>
-            <span x-text="g.label"></span>
-          </button>
-        </template>
+      <div class="mt-8 grid gap-4 sm:grid-cols-3" data-reveal="stagger">
+        <article class="rounded-2xl border hairline bg-coal p-6">
+          <h3 class="font-display text-2xl font-semibold text-gold">Decide what to focus on</h3>
+          <p class="mt-2 text-base text-ivory/85">Bring up to five questions. Your personal Outlook puts each one in the context of your birth chart and the year ahead.</p>
+        </article>
+        <article class="rounded-2xl border hairline bg-coal p-6">
+          <h3 class="font-display text-2xl font-semibold text-gold">Know when to revisit it</h3>
+          <p class="mt-2 text-base text-ivory/85">Use the twelve-month roadmap to see where your report suggests taking action, preparing or allowing extra room.</p>
+        </article>
+        <article class="rounded-2xl border hairline bg-coal p-6">
+          <h3 class="font-display text-2xl font-semibold text-gold">See the reasoning</h3>
+          <p class="mt-2 text-base text-ivory/85">Start with the Simplified edition in plain English. Open the Advanced edition for the BaZi details behind it. Both are included.</p>
+        </article>
       </div>
-      <p class="mt-4 text-base text-ash">
-        <template x-if="animal !== null">
-          <span>Tuned to your <span class="font-bold text-ivory/90" x-text="animalName"></span>. <a href="#teaser" class="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">Change</a></span>
-        </template>
-        <template x-if="animal === null">
-          <span>Showing the year's climate. <a href="#teaser" class="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">Pick your animal above</a> to tune it.</span>
-        </template>
-      </p>
-
-      <div class="mt-8 grid gap-6 lg:grid-cols-[1.7fr_1fr]">
-        <!-- Stage -->
-        <div class="panel relative rounded-[28px] p-4 sm:p-6" data-reveal>
-          <div class="flex flex-wrap items-center justify-between gap-3 px-1">
-            <ul class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[13px] uppercase tracking-[0.16em] text-ash" aria-label="Legend">
-              <li class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-gold"></span>Flow</li>
-              <li class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#BDB6A6]/70"></span>Steady</li>
-              <li class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full border border-ember"></span>Friction</li>
-              <li class="flex items-center gap-1.5"><span class="text-ember">&times;</span>Trap</li>
-              <li class="flex items-center gap-1.5"><span class="h-2 w-2 rotate-45 border border-[#F3D98B]"></span>Vault</li>
-            </ul>
-            <div class="flex items-center gap-3">
-              <p class="font-mono text-[13px] uppercase tracking-[0.16em] text-gold/80" x-text="status" aria-live="polite"></p>
-              <button type="button" class="focus-ring rounded-full border hairline px-3 py-1 text-[13px] font-bold uppercase tracking-widest text-ash transition hover:text-ivory"
-                      x-cloak x-show="phase !== 'idle'" @click="phase === 'done' ? run() : skip()" x-text="phase === 'done' ? 'Replay' : 'Skip'"></button>
-            </div>
-          </div>
-
-          <div x-ref="stage" class="relative mt-3">
-            <svg x-ref="svg" class="block h-auto w-full select-none" role="img" :aria-label="`2027 ${goalLabel} path, month by month`"></svg>
-          </div>
-
-          <!-- Month readout: follows the comet, then any month you tap. Sticks to the viewport bottom on small screens. -->
-          <div class="sticky bottom-[5.5rem] z-10 mt-4 lg:static" x-cloak x-show="current">
-            <div class="rounded-2xl border hairline bg-obsidian/90 p-4 backdrop-blur sm:p-5" :class="current ? 'tag-' + current.tag : ''">
-              <p class="mb-3 font-mono text-[13px] uppercase tracking-[0.16em] text-gold/80" x-cloak x-show="phase === 'done' && !picked"
-               x-transition.opacity.duration.400ms>Tap or click any month to read what it means for your decision</p>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="flex items-baseline gap-3">
-                  <span class="font-display text-2xl font-semibold text-ivory" x-text="current ? current.label + ' ' + current.year : ''"></span>
-                  <span class="font-han text-lg tone-text" x-text="current?.pillar"></span>
-                  <span class="text-[15px] text-ash" x-text="current ? 'from about ' + current.starts : ''"></span>
-                </p>
-                <span class="chip rounded-full px-3 py-1 font-mono text-[13px] font-bold uppercase tracking-[0.18em]" x-text="current?.tag"></span>
-              </div>
-              <p class="mt-2 text-base text-ivory/90" x-text="current?.line"></p>
-              <div class="mt-3 flex items-center gap-3">
-                <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-ember/35">
-                  <div class="h-full rounded-full bg-gold transition-[width] duration-500" :style="`width:${current ? current.flow : 50}%`"></div>
-                </div>
-                <p class="shrink-0 font-mono text-[13px] uppercase tracking-wider text-ash">
-                  Flow <span class="text-gold" x-text="current?.flow"></span> · Friction <span class="text-ember" x-text="current?.friction"></span>
-                </p>
-              </div>
-              <p class="mt-2 text-base text-ash" x-text="current ? (current.reasons.join(' · ') || 'No major contact with the year') : ''"></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Summary -->
-        <aside class="panel rounded-[28px] p-6 sm:p-7 lg:sticky lg:top-24 lg:self-start" data-reveal data-reveal-delay="0.15">
-          <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-gold">Summary ·<span x-text="stamp"></span></p>
-          <h3 class="mt-2 font-display text-3xl font-semibold leading-tight text-ivory">Your 2027 <span class="italic text-gold" x-text="goalLabel"></span> path</h3>
-          <p class="mt-1 text-base text-ash" x-text="animal !== null ? 'Tuned to your ' + animalName : 'The year’s climate, untuned'"></p>
-
-          <dl class="mt-6 grid grid-cols-4 gap-1.5 text-center">
-            <template x-for="t in ['flow', 'friction', 'trap', 'vault']" :key="t">
-              <div class="rounded-xl border hairline bg-obsidian/60 px-0 py-3" :class="'tag-' + t">
-                <dd class="font-display text-3xl font-semibold tone-text" x-text="tally[t]"></dd>
-                <dt class="mt-0.5 font-mono text-[12px] uppercase tracking-normal text-ash" x-text="t"></dt>
-              </div>
-            </template>
-          </dl>
-
-          <div class="mt-6 min-h-[13rem]">
-            <p class="text-base text-ash" x-show="phase !== 'done'">Reading the year month by month&hellip;</p>
-            <dl class="space-y-4" x-cloak x-show="phase === 'done' && dossier" x-ref="dossierList">
-              <div class="border-l-2 border-gold pl-4">
-                <dt class="font-mono text-[13px] uppercase tracking-[0.2em] text-gold" x-text="'Best window to ' + (dossier?.verb || '')"></dt>
-                <dd class="mt-1 font-display text-2xl font-semibold text-ivory" x-text="dossier?.best"></dd>
-              </div>
-              <div class="border-l-2 border-ember pl-4">
-                <dt class="font-mono text-[13px] uppercase tracking-[0.2em] text-ember">Hold back in</dt>
-                <dd class="mt-1 font-display text-2xl font-semibold text-ivory" x-text="dossier?.hold"></dd>
-              </div>
-              <div class="border-l-2 border-[#F3D98B] pl-4">
-                <dt class="font-mono text-[13px] uppercase tracking-[0.2em] text-[#F3D98B]">Vault opens</dt>
-                <dd class="mt-1 text-base text-ivory/90" x-text="dossier?.vaults"></dd>
-              </div>
-              <div class="border-l-2 border-ember/50 pl-4">
-                <dt class="font-mono text-[13px] uppercase tracking-[0.2em] text-ember/80">Traps</dt>
-                <dd class="mt-1 text-base text-ivory/90" x-text="dossier?.traps"></dd>
-              </div>
-            </dl>
-          </div>
-
-          <a href="#order" class="btn-ember mt-6 flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-4 text-base font-extrabold tracking-wide sm:gap-3 sm:px-6">
-            <span>Time it on my chart</span> <span class="opacity-40">·</span> <span>USD <span x-text="$store.offer.price">88</span></span>
-          </a>
-        </aside>
+      <div class="mt-8 text-center">
+        <a href="#order-price" class="btn-ember inline-flex rounded-full px-6 py-4 text-base font-extrabold">See what's included and order</a>
       </div>
-
-      <p class="mt-6 max-w-3xl text-base leading-relaxed text-ash" data-reveal>
-        Indicative, not your reading. This path is generated from the twelve month pillars of 2027 against the year's Goat branch, plus your animal if you picked one above. Your Outlook runs the same months against your Day Pillar and luck cycle, which is where your real timing lives. Month start dates follow the solar terms and can shift by a day.
-      </p>
     </section>
 
     <div class="gold-rule mx-auto max-w-5xl"></div>
@@ -1204,7 +1089,7 @@
 
         init() {
           this.$watch('animal', (v) => {
-            Alpine.store('reader').animal = v; // shared with the When-To Index
+            Alpine.store('reader').animal = v;
             this.$nextTick(() => { this.drawChords(); this.enter(this.$refs.yearCard); this.enter(this.$refs.centre, 0.5); });
           });
           this.$watch('season', () => this.$nextTick(() => this.enter(this.$refs.monthCard)));
@@ -1313,8 +1198,7 @@
     }
 
     // ---- Order links: land on the target even though the page above it grows. ----
-    // The When-To Index opens out as it scrolls into view, so a plain anchor jump stops about a screen short
-    // on phones. Aim at the target, then re-aim until it sits under the nav. Any touch, wheel or key cancels.
+    // Recheck the target while media above it settles. Touch, wheel or keys cancel.
     document.querySelectorAll('a[href="#order"], a[href="#order-price"]').forEach(a => a.addEventListener('click', e => {
       const target = document.getElementById(a.getAttribute('href').slice(1));
       if (!target) return;
@@ -1450,396 +1334,7 @@
     }
   </script>
 
-  <!-- When-To data model. Month pillars are the 2027 Ding Wei sequence (壬寅 to 癸丑).
-       Weights score each contact per goal; positive is flow, negative is friction. -->
-  <script type="application/json" id="whenToData">
-  {
-    "year": { "pillar": "丁未", "stem": "丁", "branch": 7 },
-    "animalFactor": 0.7,
-    "stemContacts": { "壬": "stemCombine", "癸": "stemClash" },
-    "months": [
-      { "label": "Feb", "year": 2027, "starts": "4 Feb", "pillar": "壬寅", "stem": "壬", "branch": 2,  "el": ["Water", "Wood"] },
-      { "label": "Mar", "year": 2027, "starts": "6 Mar", "pillar": "癸卯", "stem": "癸", "branch": 3,  "el": ["Water", "Wood"] },
-      { "label": "Apr", "year": 2027, "starts": "5 Apr", "pillar": "甲辰", "stem": "甲", "branch": 4,  "el": ["Wood", "Earth"] },
-      { "label": "May", "year": 2027, "starts": "6 May", "pillar": "乙巳", "stem": "乙", "branch": 5,  "el": ["Wood", "Fire"] },
-      { "label": "Jun", "year": 2027, "starts": "6 Jun", "pillar": "丙午", "stem": "丙", "branch": 6,  "el": ["Fire", "Fire"] },
-      { "label": "Jul", "year": 2027, "starts": "7 Jul", "pillar": "丁未", "stem": "丁", "branch": 7,  "el": ["Fire", "Earth"] },
-      { "label": "Aug", "year": 2027, "starts": "8 Aug", "pillar": "戊申", "stem": "戊", "branch": 8,  "el": ["Earth", "Metal"] },
-      { "label": "Sep", "year": 2027, "starts": "8 Sep", "pillar": "己酉", "stem": "己", "branch": 9,  "el": ["Earth", "Metal"] },
-      { "label": "Oct", "year": 2027, "starts": "8 Oct", "pillar": "庚戌", "stem": "庚", "branch": 10, "el": ["Metal", "Earth"] },
-      { "label": "Nov", "year": 2027, "starts": "7 Nov", "pillar": "辛亥", "stem": "辛", "branch": 11, "el": ["Metal", "Water"] },
-      { "label": "Dec", "year": 2027, "starts": "7 Dec", "pillar": "壬子", "stem": "壬", "branch": 0,  "el": ["Water", "Water"] },
-      { "label": "Jan", "year": 2028, "starts": "6 Jan", "pillar": "癸丑", "stem": "癸", "branch": 1,  "el": ["Water", "Earth"] }
-    ],
-    "goals": {
-      "launch": {
-        "label": "Launching", "verb": "launch",
-        "weights": { "harmony": 0.35, "sixHarmony": 0.3, "seasonal": 0.35, "echo": 0.1, "clash": -0.55, "harm": -0.35, "punish": -0.4, "stemCombine": 0.1, "stemClash": -0.3,
-                     "el": { "Fire": 0.25, "Wood": 0.2, "Earth": 0, "Metal": -0.1, "Water": -0.15 } },
-        "lines": {
-          "flow": "Go public. Visibility is cheap this month.",
-          "steady": "Build and test quietly. Announce later.",
-          "friction": "Soft-launch only. Expect resistance to anything new.",
-          "trap": "Do not sign the headline deal here. Terms turn on you.",
-          "vault": "Stored value surfaces. Collect it; do not spend it yet."
-        }
-      },
-      "career": {
-        "label": "Career Move", "verb": "move",
-        "weights": { "harmony": 0.2, "sixHarmony": 0.2, "seasonal": 0.15, "echo": 0.2, "clash": 0.25, "harm": -0.35, "punish": -0.45, "stemCombine": 0.1, "stemClash": -0.15,
-                     "el": { "Fire": 0.1, "Wood": 0.05, "Earth": 0.05, "Metal": 0.2, "Water": -0.05 } },
-        "lines": {
-          "flow": "Apply, ask, accept. Doors open with less pushing.",
-          "steady": "Sharpen the case. Network before you need it.",
-          "friction": "Movement is forced rather than chosen. Stay alert.",
-          "trap": "Office politics bite. Keep promises in writing.",
-          "vault": "A hidden option opens. Look sideways, not up."
-        }
-      },
-      "negotiation": {
-        "label": "Negotiation", "verb": "negotiate",
-        "weights": { "harmony": 0.3, "sixHarmony": 0.5, "seasonal": 0.1, "echo": -0.1, "clash": -0.6, "harm": -0.45, "punish": -0.35, "stemCombine": 0.35, "stemClash": -0.3,
-                     "el": { "Fire": -0.05, "Wood": 0, "Earth": 0.1, "Metal": 0.1, "Water": 0.05 } },
-        "lines": {
-          "flow": "Table the offer. Terms land and both sides sign.",
-          "steady": "Gather data. Do not anchor a number yet.",
-          "friction": "Positions harden. Delay the close if you can.",
-          "trap": "Read the fine print and the side promises twice.",
-          "vault": "Leverage you forgot you had comes back into play."
-        }
-      },
-      "rest": {
-        "label": "Rest & Reset", "verb": "rest",
-        "weights": { "harmony": 0.15, "sixHarmony": 0.2, "seasonal": -0.2, "echo": -0.25, "clash": -0.5, "harm": -0.3, "punish": -0.35, "stemCombine": 0.05, "stemClash": -0.2,
-                     "el": { "Fire": -0.3, "Wood": 0, "Earth": 0.15, "Metal": 0.1, "Water": 0.3 } },
-        "lines": {
-          "flow": "Recover deeply. Rest compounds this month.",
-          "steady": "Keep the routines. Protect your sleep.",
-          "friction": "Overload risk. Cut one commitment now.",
-          "trap": "Obligations arrive disguised as favours.",
-          "vault": "Old reserves refill. Stop, and store what returns."
-        }
-      }
-    }
-  }
-  </script>
-
   <script>
-    // ---- When-To engine: data in, path out. Everything on the stage is generated from computePath(). ----
-    const WT = JSON.parse(document.getElementById('whenToData').textContent);
-    const BR = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
-    const VAULTS = [1, 4, 7, 10];                    // 丑 辰 未 戌, the four storehouse branches
-    const PUNISH = [[2, 5, 8], [1, 10, 7], [0, 3]];  // 寅巳申, 丑戌未, 子卯
-    const REL_NAME = { echo: 'Echo', clash: 'Clash', sixHarmony: 'Six Harmony', harm: 'Harm', harmony: 'Three Harmony', seasonal: 'Seasonal alliance', punish: 'Punishment' };
-    const TAG_COLOUR = { flow: '#D4AF37', steady: 'rgba(189,182,166,0.75)', friction: '#E06D53', trap: '#E06D53', vault: '#F3D98B' };
-    const GOAL_ICON = {
-      launch: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M6 3h7v7"/></svg>',
-      career: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2" y="5" width="12" height="8" rx="1.5"/><path d="M6 5V3.5h4V5M2 9h12"/></svg>',
-      negotiation: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="8" r="4"/><circle cx="10" cy="8" r="4"/></svg>',
-      rest: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13 10.5A5.5 5.5 0 015.5 3a5.5 5.5 0 107.5 7.5z"/></svg>',
-    };
-
-    // Branch contacts between any two branches (a and b are 0 to 11, Rat first).
-    function relations(a, b) {
-      if (a === b) return ['echo'];
-      const r = [];
-      if ((a - b + 12) % 12 === 6) r.push('clash');
-      if ((a + b) % 12 === 1) r.push('sixHarmony');
-      if ((a + b) % 12 === 7) r.push('harm');
-      if (a % 4 === b % 4) r.push('harmony');
-      if (Math.floor(((a + 10) % 12) / 3) === Math.floor(((b + 10) % 12) / 3)) r.push('seasonal');
-      if (PUNISH.some(set => set.includes(a) && set.includes(b))) r.push('punish');
-      return r;
-    }
-
-    // Score every month for one goal. Returns the path the stage draws and the dossier reads.
-    function computePath(goalKey, animal) {
-      const g = WT.goals[goalKey];
-      const w = g.weights;
-      return WT.months.map((m, k) => {
-        let raw = (w.el[m.el[0]] + w.el[m.el[1]]) / 2;
-        let vault = false;
-        const reasons = [];
-        const seen = new Set();
-        const layer = (other, factor, suffix) => relations(m.branch, other).forEach(rel => {
-          raw += (w[rel] || 0) * factor;
-          seen.add(rel);
-          reasons.push(`${BR[m.branch]}${BR[other]} ${REL_NAME[rel]} ${suffix}`);
-          if (rel === 'clash' && VAULTS.includes(m.branch)) vault = true;
-        });
-        layer(WT.year.branch, 1, 'with the year');
-        if (animal !== null) layer(animal, WT.animalFactor, `with your ${ANIMALS[animal].en}`);
-        const sc = WT.stemContacts[m.stem];
-        if (sc) {
-          raw += w[sc];
-          reasons.push(sc === 'stemCombine' ? `${m.stem}${WT.year.stem} stems combine` : `${m.stem}${WT.year.stem} stems clash`);
-        }
-        const s = Math.tanh(raw * 1.3);
-        let tag = 'steady';
-        if (vault) tag = 'vault';
-        else if ((seen.has('harm') || seen.has('punish')) && s < 0.1) tag = 'trap';
-        else if (s <= -0.2) tag = 'friction';
-        else if (s >= 0.25) tag = 'flow';
-        const flow = Math.round(50 + 50 * s);
-        return { ...m, k, s, flow, friction: 100 - flow, tag, reasons, line: g.lines[tag] };
-      });
-    }
-
-    function buildDossier(path, goalKey) {
-      const name = m => m.label + (m.year === 2028 ? ' 2028' : '');
-      const list = t => path.filter(m => m.tag === t).map(name).join(', ');
-      // Best window: the strongest pair of adjacent months, neither of them a trap or a vault.
-      const clear = m => m.tag !== 'trap' && m.tag !== 'vault';
-      let best = -1;
-      for (let k = 0; k < path.length - 1; k++) {
-        if (!clear(path[k]) || !clear(path[k + 1])) continue;
-        if (best < 0 || path[k].s + path[k + 1].s > path[best].s + path[best + 1].s) best = k;
-      }
-      const calm = path.filter(m => m.tag !== 'vault');
-      const hold = calm.reduce((lo, m) => (m.s < lo.s ? m : lo), calm[0]);
-      return {
-        verb: WT.goals[goalKey].verb,
-        best: `${name(path[best])} to ${name(path[best + 1])}`,
-        hold: name(hold),
-        vaults: list('vault') || 'No vault opens on this path.',
-        traps: list('trap') || 'No trap months on this path.',
-      };
-    }
-
-    function quarterTitle(months) {
-      const avg = months.reduce((t, m) => t + m.s, 0) / months.length;
-      if (months.some(m => m.tag === 'vault')) return 'Vault';
-      if (avg >= 0.25) return 'Tailwinds';
-      if (avg <= -0.15) return 'Conflict';
-      if (months.some(m => m.tag === 'trap')) return 'Traps';
-      return 'Build';
-    }
-
-    // ---- Stage: draws the finished path. sequence() then hides it and plays it back. ----
-    const NS = 'http://www.w3.org/2000/svg';
-    function el(tag, attrs, parent) {
-      const e = document.createElementNS(NS, tag);
-      Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
-      if (parent) parent.appendChild(e);
-      return e;
-    }
-    function txt(parent, x, y, str, attrs) {
-      const t = el('text', { x, y, ...attrs }, parent);
-      t.textContent = str;
-      return t;
-    }
-
-    function geometry(vertical) {
-      if (!vertical) {
-        const W = 1000, H = 420, L = 20, R = 20, y0 = 205, A = 120, col = (W - L - R) / 12;
-        return {
-          vertical, W, H,
-          pt: (k, s) => ({ x: L + (k + 0.5) * col, y: y0 - s * A }),
-          start: { x: L, y: y0 },
-          band: q => ({ x: L + q * 3 * col, y: 12, w: 3 * col, h: 396 }),
-          colRect: k => ({ x: L + k * col, y: 12, w: col, h: 396 }),
-          label: k => ({ x: L + (k + 0.5) * col, y: 372, anchor: 'middle', dy: 18 }),
-          quarter: q => ({ x: L + q * 3 * col + 12, y: 36, anchor: 'start' }),
-          base: [L, y0, W - R, y0],
-          hints: [[W - R - 8, 64, 'FLOW'], [W - R - 8, 352, 'FRICTION']],
-          branch: (p) => ({ x: p.x + 24, y: Math.min(p.y + 44, 340) }),
-          tagAt: (p) => ({ x: p.x, y: p.y - 21, anchor: 'middle' }),
-          seg: (a, b) => `M${a.x} ${a.y} C${(a.x + b.x) / 2} ${a.y} ${(a.x + b.x) / 2} ${b.y} ${b.x} ${b.y}`,
-        };
-      }
-      const W = 360, H = 760, top = 56, x0 = 222, A = 100, row = (H - top - 16) / 12;
-      return {
-        vertical, W, H,
-        pt: (k, s) => ({ x: x0 + s * A, y: top + (k + 0.5) * row }),
-        start: { x: x0, y: top - 14 },
-        band: q => ({ x: 4, y: top + q * 3 * row, w: W - 8, h: 3 * row }),
-        colRect: k => ({ x: 4, y: top + k * row, w: W - 8, h: row }),
-        label: k => ({ x: 16, y: top + (k + 0.5) * row + 6, anchor: 'start', dy: 16 }),
-        quarter: q => ({ x: 16, y: top + q * 3 * row + 15, anchor: 'start' }),
-        base: [x0, top - 14, x0, H - 16],
-        hints: [[x0 - A, 28, 'FRICTION'], [x0 + A, 28, 'FLOW']],
-        branch: (p) => ({ x: Math.max(p.x - 46, 96), y: p.y + 20 }),
-        tagAt: (p) => (p.x > W - 90 ? { x: p.x - 21, y: p.y + 4, anchor: 'end' } : { x: p.x + 21, y: p.y + 4, anchor: 'start' }),
-        seg: (a, b) => `M${a.x} ${a.y} C${a.x} ${(a.y + b.y) / 2} ${b.x} ${(a.y + b.y) / 2} ${b.x} ${b.y}`,
-      };
-    }
-
-    function renderStage(svg, path, vertical, onPick) {
-      const G = geometry(vertical);
-      svg.innerHTML = '';
-      svg.setAttribute('viewBox', `0 0 ${G.W} ${G.H}`);
-      const defs = el('defs', {}, svg);
-      const glow = el('filter', { id: 'wtGlow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
-      el('feGaussianBlur', { stdDeviation: 3, result: 'b' }, glow);
-      const merge = el('feMerge', {}, glow);
-      el('feMergeNode', { in: 'b' }, merge);
-      el('feMergeNode', { in: 'SourceGraphic' }, merge);
-
-      const refs = { bands: [], labels: [], segs: [], nodes: [], cols: [] };
-      const layer = name => el('g', { 'data-layer': name }, svg);
-      const bandsG = layer('bands'), axisG = layer('axis'), ghostG = layer('ghost'), segG = layer('path'), nodeG = layer('nodes'), colG = layer('cols');
-
-      // Quarter bands with data-driven headlines.
-      for (let q = 0; q < 4; q++) {
-        const b = G.band(q);
-        const g = el('g', {}, bandsG);
-        el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 14, fill: q % 2 ? 'rgba(237,230,214,0.018)' : 'rgba(237,230,214,0.035)' }, g);
-        const qp = G.quarter(q);
-        const title = quarterTitle(path.slice(q * 3, q * 3 + 3));
-        txt(g, qp.x, qp.y, `Q${q + 1} · ${title}`, { 'text-anchor': qp.anchor, fill: title === 'Tailwinds' || title === 'Vault' ? '#D4AF37' : title === 'Build' ? '#A8ADB6' : '#E06D53', 'font-family': 'Space Mono, monospace', 'font-size': 11, 'letter-spacing': '0.12em' });
-        refs.bands.push(g);
-      }
-
-      // Neutral axis and direction hints.
-      const [x1, y1, x2, y2] = G.base;
-      el('line', { x1, y1, x2, y2, stroke: 'rgba(237,230,214,0.12)', 'stroke-dasharray': '2 6' }, axisG);
-      G.hints.forEach(([x, y, s]) => txt(axisG, x, y, s, { 'text-anchor': G.vertical ? 'middle' : 'end', fill: s === 'FLOW' ? 'rgba(212,175,55,0.45)' : 'rgba(224,109,83,0.45)', 'font-family': 'Space Mono, monospace', 'font-size': 10, 'letter-spacing': '0.2em' }));
-
-      // Month labels.
-      path.forEach((m, k) => {
-        const p = G.label(k);
-        const g = el('g', {}, axisG);
-        txt(g, p.x, p.y, m.label.toUpperCase(), { 'text-anchor': p.anchor, fill: '#BDB6A6', 'font-family': 'Plus Jakarta Sans, sans-serif', 'font-size': 12, 'font-weight': 700, 'letter-spacing': '0.08em' });
-        txt(g, p.x, p.y + p.dy, m.pillar, { 'text-anchor': p.anchor, fill: 'rgba(212,175,55,0.7)', 'font-family': 'Noto Serif TC, serif', 'font-size': 13 });
-        refs.labels.push(g);
-      });
-
-      // Path: one segment per month, coloured by that month's tag. A faint ghost of the whole route sits beneath.
-      let prev = G.start;
-      const pts = path.map((m, k) => G.pt(k, m.s));
-      const ghostD = pts.reduce((d, p, k) => d + ' ' + G.seg(k ? pts[k - 1] : G.start, p).replace(/^M[^C]+/, ''), `M${G.start.x} ${G.start.y}`);
-      refs.ghost = el('path', { d: ghostD, fill: 'none', stroke: 'rgba(237,230,214,0.07)', 'stroke-width': 10, 'stroke-linecap': 'round' }, ghostG);
-      path.forEach((m, k) => {
-        const p = pts[k];
-        const seg = el('path', { d: G.seg(prev, p), fill: 'none', stroke: TAG_COLOUR[m.tag], 'stroke-width': m.tag === 'flow' || m.tag === 'vault' ? 3.2 : 2.4, 'stroke-linecap': 'round' }, segG);
-        refs.segs.push(seg);
-        prev = p;
-
-        // Node glyph: outer group positions, inner "core" is centred on the node so it scales in place.
-        const outer = el('g', { transform: `translate(${p.x} ${p.y})` }, nodeG);
-        const node = { outer, tag: m.tag };
-        if (m.tag === 'trap') {
-          const e = G.branch(p);
-          const bx = e.x - p.x, by = e.y - p.y;
-          node.branch = el('path', { d: `M0 0 Q${bx * 0.2} ${by * 0.8} ${bx} ${by}`, fill: 'none', stroke: '#E06D53', 'stroke-width': 1.6, 'stroke-dasharray': '3 4', opacity: 0.85 }, outer);
-          node.x = el('g', { transform: `translate(${bx} ${by})` }, outer);
-          const xi = el('g', {}, node.x);
-          el('path', { d: 'M-5 -5L5 5M5 -5L-5 5', stroke: '#E06D53', 'stroke-width': 2, 'stroke-linecap': 'round' }, xi);
-          node.xInner = xi;
-        }
-        const core = el('g', {}, outer);
-        node.core = core;
-        if (m.tag === 'flow') {
-          node.rays = [];
-          for (let r = 0; r < 8; r++) {
-            const a = (r * Math.PI) / 4;
-            node.rays.push(el('line', { x1: Math.cos(a) * 10, y1: Math.sin(a) * 10, x2: Math.cos(a) * 15, y2: Math.sin(a) * 15, stroke: '#D4AF37', 'stroke-width': 1.4, 'stroke-linecap': 'round', opacity: 0.7 }, core));
-          }
-          el('circle', { r: 6, fill: '#D4AF37', filter: 'url(#wtGlow)' }, core);
-        } else if (m.tag === 'vault') {
-          node.ring = el('circle', { r: 16, fill: 'none', stroke: '#F3D98B', 'stroke-width': 1, opacity: 0.5 }, core);
-          node.gem = el('circle', { r: 4.5, fill: '#FFF3C4', filter: 'url(#wtGlow)' }, core);
-          node.top = el('path', { d: 'M-9 -2L0 -12L9 -2Z', fill: 'none', stroke: '#F3D98B', 'stroke-width': 1.6, 'stroke-linejoin': 'round', transform: 'translate(0 -3)' }, core);
-          node.bottom = el('path', { d: 'M-9 2L0 12L9 2Z', fill: 'none', stroke: '#F3D98B', 'stroke-width': 1.6, 'stroke-linejoin': 'round', transform: 'translate(0 3)' }, core);
-        } else if (m.tag === 'steady') {
-          el('circle', { r: 4.5, fill: '#BDB6A6', opacity: 0.8 }, core);
-        } else {
-          node.ring = el('circle', { r: 12, fill: 'none', stroke: '#E06D53', 'stroke-width': 1, opacity: 0.35 }, core);
-          el('circle', { r: 6, fill: '#0B0C10', stroke: '#E06D53', 'stroke-width': 2 }, core);
-        }
-        if (m.tag !== 'steady') {
-          const t = G.tagAt(p);
-          node.label = txt(nodeG, t.x, t.y, m.tag.toUpperCase(), { 'text-anchor': t.anchor, fill: TAG_COLOUR[m.tag], 'font-family': 'Space Mono, monospace', 'font-size': 9, 'letter-spacing': '0.16em' });
-        }
-        refs.nodes.push(node);
-      });
-
-      // Comet and its halo ride the path during playback.
-      refs.halo = el('circle', { r: 13, fill: 'rgba(212,175,55,0.22)', opacity: 0 }, svg);
-      refs.comet = el('circle', { r: 5, fill: '#FFF3C4', filter: 'url(#wtGlow)', opacity: 0 }, svg);
-
-      // Tap targets, one per month, on top of everything.
-      path.forEach((m, k) => {
-        const c = G.colRect(k);
-        const r = el('rect', { x: c.x, y: c.y, width: c.w, height: c.h, class: 'wt-col', tabindex: 0, role: 'button', 'aria-label': `${m.label} ${m.year}, ${m.pillar}, ${m.tag}` }, colG);
-        r.addEventListener('click', () => onPick(k));
-        r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(k); } });
-        refs.cols.push(r);
-      });
-      return refs;
-    }
-
-    // Parameter-based sequencing: the timeline is assembled from the path, so every goal and animal plays differently.
-    // Friction and traps make the comet drag; flow lets it run; a vault pauses to open.
-    function sequence(refs, path, hooks) {
-      const lengths = refs.segs.map(s => s.getTotalLength());
-      refs.segs.forEach((s, i) => gsap.set(s, { strokeDasharray: lengths[i], strokeDashoffset: lengths[i] }));
-      refs.nodes.forEach(n => {
-        gsap.set(n.core, { scale: 0, transformOrigin: '50% 50%' });
-        if (n.label) gsap.set(n.label, { opacity: 0 });
-        if (n.branch) { const L = n.branch.getTotalLength(); gsap.set(n.branch, { strokeDasharray: `${L} ${L}`, strokeDashoffset: L + 1 }); } // explicit gap, or GSAP merges it with the 3 4 dotting
-        if (n.xInner) gsap.set(n.xInner, { scale: 0, transformOrigin: '50% 50%' });
-      });
-
-      const tl = gsap.timeline({ onComplete: hooks.onDone });
-      tl.from(refs.bands, { opacity: 0, duration: 0.5, stagger: 0.08 })
-        .from(refs.labels, { opacity: 0, y: 6, duration: 0.35, stagger: 0.05 }, '<0.1')
-        .from(refs.ghost, { opacity: 0, duration: 0.6 }, '<')
-        .to([refs.comet, refs.halo], { opacity: 1, duration: 0.3 });
-
-      path.forEach((m, k) => {
-        const seg = refs.segs[k], len = lengths[k], n = refs.nodes[k];
-        const drag = m.tag === 'friction' || m.tag === 'trap';
-        const dur = 0.36 + (drag ? 0.4 : 0) + (m.tag === 'vault' ? 0.25 : 0) - (m.tag === 'flow' ? 0.08 : 0);
-        const ease = drag ? 'power3.in' : m.tag === 'flow' ? 'sine.inOut' : 'power1.inOut';
-        const proxy = { t: 0 };
-        tl.call(() => hooks.onMonth(k, 'enter'));
-        tl.to(seg, { strokeDashoffset: 0, duration: dur, ease });
-        tl.to(proxy, {
-          t: 1, duration: dur, ease,
-          onUpdate: () => {
-            const p = seg.getPointAtLength(proxy.t * len);
-            refs.comet.setAttribute('cx', p.x); refs.comet.setAttribute('cy', p.y);
-            refs.halo.setAttribute('cx', p.x); refs.halo.setAttribute('cy', p.y);
-          },
-        }, '<');
-        tl.call(() => hooks.onMonth(k, 'arrive'));
-        // Lantern: the month name and pillar flare as the comet reaches them, then settle back (zero-length on the timeline).
-        const [name, pillar] = refs.labels[k].children;
-        tl.call(() => {
-          gsap.fromTo(name, { fill: '#FFF3C4' }, { fill: '#BDB6A6', duration: 1.1, ease: 'power2.out' });
-          gsap.fromTo(pillar, { fill: '#FFE9A8' }, { fill: 'rgba(212,175,55,0.7)', duration: 1.4, ease: 'power2.out' });
-          gsap.fromTo(refs.labels[k], { y: -3 }, { y: 0, duration: 0.6, ease: 'back.out(3)' });
-        });
-
-        if (m.tag === 'flow') {
-          tl.to(n.core, { scale: 1, duration: 0.45, ease: 'back.out(2.2)' })
-            .fromTo(n.rays, { opacity: 0 }, { opacity: 0.9, duration: 0.3, stagger: 0.02 }, '<');
-        } else if (m.tag === 'vault') {
-          tl.to(refs.halo, { attr: { r: 26 }, duration: 0.3, yoyo: true, repeat: 1 })
-            .to(n.core, { scale: 1, duration: 0.35, ease: 'back.out(1.6)' }, '<')
-            .fromTo(n.top, { y: 3 }, { y: -4, duration: 0.5, ease: 'power2.out' })
-            .fromTo(n.bottom, { y: -3 }, { y: 4, duration: 0.5, ease: 'power2.out' }, '<')
-            .fromTo(n.gem, { scale: 0.2, transformOrigin: '50% 50%' }, { scale: 1.3, duration: 0.5, ease: 'elastic.out(1, 0.5)' }, '<')
-            .fromTo(n.ring, { scale: 0.4, opacity: 1, transformOrigin: '50% 50%' }, { scale: 1.2, opacity: 0.5, duration: 0.7 }, '<');
-        } else if (m.tag === 'trap') {
-          tl.to(n.core, { scale: 1, duration: 0.25, ease: 'power2.out' })
-            .to(n.branch, { strokeDashoffset: 0, duration: 0.4, ease: 'power2.out', onComplete: () => gsap.set(n.branch, { clearProps: 'strokeDasharray,strokeDashoffset' }) })
-            .to(n.xInner, { scale: 1, duration: 0.3, ease: 'back.out(3)' })
-            .fromTo(n.core, { x: -3 }, { x: 0, duration: 0.35, ease: 'elastic.out(1, 0.3)' }, '<');
-        } else if (m.tag === 'friction') {
-          tl.to(n.core, { scale: 1, duration: 0.3, ease: 'power2.out' })
-            .fromTo(n.ring, { scale: 0.5, opacity: 0.9, transformOrigin: '50% 50%' }, { scale: 1.4, opacity: 0.35, duration: 0.6 }, '<');
-        } else {
-          tl.to(n.core, { scale: 1, duration: 0.2, ease: 'power1.out' });
-        }
-        if (n.label) tl.to(n.label, { opacity: 1, duration: 0.25 }, '<');
-      });
-
-      tl.to([refs.comet, refs.halo], { opacity: 0, duration: 0.4 });
-      return tl;
-    }
-
     document.addEventListener('alpine:init', () => {
       // Mobile order bar: visible after the hero fold, hidden while the price block (with its own button) is on screen.
       Alpine.data('orderBar', () => ({
@@ -1853,94 +1348,6 @@
         },
       }));
 
-      Alpine.data('whenTo', () => {
-        let tl = null;   // kept out of Alpine's reactive proxy
-        let refs = null;
-        return {
-          goals: Object.entries(WT.goals).map(([key, g]) => ({ key, label: g.label, icon: GOAL_ICON[key] })),
-          goal: 'launch',
-          phase: 'idle',   // idle -> generating -> playing -> done
-          path: [],
-          current: null,
-          dossier: null,
-          tally: { flow: 0, friction: 0, trap: 0, vault: 0 },
-          picked: false,   // true once the visitor taps a month; hides the hint
-          stamp: '',
-          vertical: false,
-
-          get goalLabel() { return WT.goals[this.goal].label; },
-          get animal() { return Alpine.store('reader').animal; },
-          get animalName() { return this.animal === null ? '' : `${ANIMALS[this.animal].en} ${ANIMALS[this.animal].cn}`; },
-          get status() {
-            if (this.phase === 'generating') return `Compiling 12 month pillars`;
-            if (this.phase === 'playing') return this.current ? `Reading ${this.current.label}` : 'Reading';
-            if (this.phase === 'done') return 'Tap any month';
-            return '';
-          },
-
-          init() {
-            this.$watch('goal', () => this.run());
-            this.$watch('animal', () => { if (this.phase !== 'idle') this.run(); });
-            const io = new IntersectionObserver(entries => {
-              if (entries.some(e => e.isIntersecting)) { io.disconnect(); this.run(); }
-            }, { threshold: 0.3 });
-            io.observe(this.$refs.stage);
-            let t;
-            window.addEventListener('resize', () => {
-              clearTimeout(t);
-              t = setTimeout(() => { if (this.phase !== 'idle' && this.isVertical() !== this.vertical) this.run(false); }, 200);
-            });
-          },
-
-          isVertical() { return this.$refs.stage.clientWidth < 640; },
-
-          skip() { if (tl) tl.progress(1); },
-
-          pick(k) {
-            if (this.phase !== 'done') return;
-            this.current = this.path[k];
-            refs.cols.forEach((c, i) => c.classList.toggle('is-active', i === k));
-          },
-
-          run(animate = true) {
-            if (tl) { tl.kill(); tl = null; }
-            const path = computePath(this.goal, this.animal);
-            this.path = path;
-            this.dossier = buildDossier(path, this.goal);
-            this.vertical = this.isVertical();
-            this.stamp = new Date().toLocaleString('en-SG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-            this.current = null;
-            refs = renderStage(this.$refs.svg, path, this.vertical, k => { this.picked = true; this.pick(k); });
-
-            const counts = { flow: 0, friction: 0, trap: 0, vault: 0 };
-            path.forEach(m => { if (m.tag in counts) counts[m.tag]++; });
-
-            if (!animate || REDUCED || !window.gsap) {
-              this.tally = counts;
-              this.phase = 'done';
-              this.pick(path.reduce((b, m) => (m.s > b.s ? m : b), path[0]).k);
-              return;
-            }
-            this.tally = { flow: 0, friction: 0, trap: 0, vault: 0 };
-            this.phase = 'generating';
-            tl = sequence(refs, path, {
-              onMonth: (k, stage) => {
-                if (stage === 'enter') { this.phase = 'playing'; return; }
-                const m = path[k];
-                this.current = m;
-                if (m.tag in this.tally) this.tally[m.tag]++;
-              },
-              onDone: () => {
-                this.phase = 'done';
-                this.$nextTick(() => {
-                  const list = this.$refs.dossierList;
-                  if (list) gsap.fromTo(list.children, { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.5, stagger: 0.1, ease: 'power3.out' });
-                });
-              },
-            });
-          },
-        };
-      });
     });
   </script>
   <script>
