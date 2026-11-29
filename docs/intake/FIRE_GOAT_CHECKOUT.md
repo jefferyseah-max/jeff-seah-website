@@ -1,14 +1,16 @@
 # Fire Goat Simplified checkout
 
-Create a separate one-time Stripe product and Payment Link for **2027 Annual Outlook, Simplified Edition** at **SGD 38**, quantity 1. Keep the amount fixed in SGD so the server can validate the exact amount and currency. Use immediate payment methods, without promotion codes, variable quantity or added tax on this link. After payment, redirect to:
+The **2027 Annual Outlook, Simplified Edition** Stripe product has separate one-time Payment Links for **SGD 38** and **SGD 58**, both for quantity 1. Keep each amount fixed in SGD so the server can validate the link and its exact amount together. Use immediate payment methods, without promotion codes, variable quantity or added tax. Both links redirect to:
 
 ```
 https://www.jeffseah.rocks/fire-goat-next?session_id={CHECKOUT_SESSION_ID}
 ```
 
-Set `STRIPE_FIRE_GOAT_PAYMENT_LINK_ID` in Vercel to the new link's `plink_...` ID and `FIRE_GOAT_CHECKOUT_URL` to its public `https://buy.stripe.com/...` URL. The production sales page enables the order button from this configuration. The existing Stripe key must be able to retrieve Checkout Sessions or set `STRIPE_FIRE_GOAT_READ_KEY` as a restricted key with Checkout Sessions read access. Set `POWER_CALENDAR_TRIAL_INTAKE_SECRET` to the protected value also held by the intake Apps Script. The Sheet accepts the Fire Goat paid marker only from the verified server handoff.
+Vercel’s `STRIPE_FIRE_GOAT_PAYMENT_LINK_ID` and `FIRE_GOAT_CHECKOUT_URL` are the promotional link. The regular public link URL and ID are in `lib/fire-goat-order.mjs`. New orders from the sales page go through the server redirect, which selects the promotion up to midnight at the start of 7 December 2026 Singapore time, then selects the regular link. The countdown and display share that deadline. Both link and amount pairs remain valid for verifying completed purchases. Previously shared direct Stripe URLs bypass the website redirect.
 
-The confirmation page checks the Checkout Session with Stripe before opening intake or emitting a SGD 38 purchase event. Checkout attribution still requires the OpenAI pixel context to persist from the landing page. Test sessions can verify the confirmation screen but never forward intake or send the purchase event. The signed webhook keeps this link outside the full-edition Encharge purchase flows.
+The existing Stripe key must be able to retrieve Checkout Sessions or set `STRIPE_FIRE_GOAT_READ_KEY` as a restricted key with Checkout Sessions read access. Set `POWER_CALENDAR_TRIAL_INTAKE_SECRET` to the protected value also held by the intake Apps Script. The Sheet accepts the Fire Goat paid marker only from the verified server handoff.
+
+The confirmation page checks the Checkout Session with Stripe before opening intake or emitting a purchase event with the verified amount. Checkout attribution still requires the OpenAI pixel context to persist from the landing page. Test sessions can verify the confirmation screen but never forward intake or send the purchase event. The signed webhook keeps both links outside the full-edition Encharge purchase flows.
 
 The intake Apps Script change appends `orderOffer` by header, preserves existing rows and skips the full-edition CRM intake flow for the Simplified offer. Without the latest Apps Script deployed, classify orders against the Stripe Payment Link ID using `stripeSessionId` in the existing intake row before publishing the Simplified edition. The previous Apps Script still sends its generic intake CRM event. Confirm whether the payer already has a full-edition buyer tag before relying on that older deployment. Operator notes from the optional Olares watcher report the new marker after the watcher is updated. Only deliver the Simplified edition for this order.
 

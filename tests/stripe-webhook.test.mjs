@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import test from 'node:test';
 
 import { POST } from '../api/stripe-webhook.mjs';
+import {fireGoatLinks} from '../lib/fire-goat-order.mjs';
 
 const secret = 'whsec_route_test';
 const event = { id: 'evt_1', type: 'customer.subscription.created', data: { object: { id: 'sub_9', status: 'active', created: 1790300000, metadata: {}, items: { data: [{ price: { id: 'price_1UJU74RmcvZfydHfXiBh79tC' } }] } } } };
@@ -41,6 +42,17 @@ test('signed Simplified payment reaches only the transactional intake bridge', a
       assert.equal(response.status, 200);
       assert.equal((await response.json()).action, 'fire-goat-payment-confirmed');
       assert.deepEqual(calls, [{type:'fire-goat-paid',secret:'relay-test',sessionId:checkout.id,email:'synthetic@example.invalid'}]);
+      checkout.payment_link = fireGoatLinks().regularLinkId;
+      const send = () => {
+        const body = JSON.stringify({id: 'evt_regular', type: 'checkout.session.completed', livemode: true, data: {object: checkout}});
+        return POST(request(body, sign(body)));
+      };
+      assert.equal((await (await send()).json()).action, 'ignored');
+      assert.equal(calls.length, 1);
+      checkout.id = 'cs_live_syntheticregular12345';
+      checkout.amount_total = 5800;
+      assert.equal((await (await send()).json()).action, 'fire-goat-payment-confirmed');
+      assert.equal(calls[1].sessionId, checkout.id);
     });
   } finally {
     globalThis.fetch = realFetch;
