@@ -24,7 +24,7 @@ function recordPurchase(receipt) {
       type: 'contents',
       amount: receipt.amount,
       currency: receipt.currency,
-      contents: [{id: 'outlook-2027-simplified', name: '2027 Annual Outlook Simplified', content_type: 'product', quantity: 1}],
+      contents: [{id: 'outlook-2027-simplified', name: '2027 Fire Goat Outlook, Personal Roadmap Edition', content_type: 'product', quantity: 1}],
     }, {event_id: sessionId});
   }
   try { localStorage.setItem(key, '1'); } catch { /* Storage may be unavailable. */ }
