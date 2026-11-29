@@ -80,6 +80,16 @@ test('a monthly intake is tagged as monthly', () => {
   assert.equal(s.fetched[1].body.properties.plan, '197');
 });
 
+test('Simplified purchase intake retains its offer and notifies only the intake operator', () => {
+  const s = sandbox();
+  const submission = {...localClockIntake, orderOffer: 'fire-goat-simplified', paid: true, stripeSessionId: 'cs_live_synthetic'};
+  assert.equal(s.post(submission).saved, true);
+  const [header, row] = s.tabs['annual-2027'].data;
+  assert.equal(row[header.indexOf('orderOffer')], 'fire-goat-simplified');
+  assert.equal(s.mails.length, 1);
+  assert.equal(s.fetched.length, 0);
+});
+
 test('a missing key or an Encharge failure keeps the row and emails Jeff the error', () => {
   for (const s of [sandbox({ key: null }), sandbox({ enchargeCode: 401 })]) {
     assert.equal(s.post(intake).result, 'error');
