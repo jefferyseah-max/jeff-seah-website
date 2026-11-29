@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>2027 Fire Goat Outlook | Simplified Edition | Jeff Seah</title>
+  <title>2027 Fire Goat Outlook | Personal Roadmap Edition | Jeff Seah</title>
   <meta name="description" content="Your personalised 2027 Fire Goat Outlook in plain English, with a month-by-month roadmap based on your birth chart." />
   <link rel="canonical" href="https://www.jeffseah.rocks/fire-goat" />
   <link rel="icon" type="image/png" sizes="64x64" href="/img/seal-64.png" />
@@ -11,14 +11,14 @@
 
   <meta property="og:type" content="product" />
   <meta property="og:site_name" content="Jeff Seah" />
-  <meta property="og:title" content="2027 Fire Goat Outlook, Simplified Edition | Jeff Seah" />
+  <meta property="og:title" content="2027 Fire Goat Outlook, Personal Roadmap Edition | Jeff Seah" />
   <meta property="og:description" content="A private, month-by-month 2027 Fire Goat Outlook based on your birth chart." />
   <meta property="og:url" content="https://www.jeffseah.rocks/fire-goat" />
   <meta property="og:image" content="https://www.jeffseah.rocks/img/2027/og-2027.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="2027 Fire Goat Outlook, Simplified Edition | Jeff Seah" />
+  <meta name="twitter:title" content="2027 Fire Goat Outlook, Personal Roadmap Edition | Jeff Seah" />
   <meta name="twitter:description" content="A private, month-by-month 2027 Fire Goat Outlook based on your birth chart." />
   <meta name="twitter:image" content="https://www.jeffseah.rocks/img/2027/og-2027.jpg" />
 
@@ -353,6 +353,21 @@
     }
     .black-friday-deadline strong { color: #f8dda0; white-space: nowrap; }
     .black-friday-hero { max-width: 33rem; }
+    .roadmap-value-list { margin-top: 1.75rem; }
+    .roadmap-value-list > li { display: flex; gap: 1rem; align-items: flex-start; padding: 1.15rem 0; }
+    .roadmap-value-list > li + li { border-top: 1px solid rgba(237, 230, 214, 0.1); }
+    .roadmap-value-icon { display: grid; flex: 0 0 2.75rem; height: 2.75rem; place-items: center; border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 0.85rem; background: var(--obsidian); color: var(--gold); }
+    .roadmap-value-icon svg { width: 1.35rem; height: 1.35rem; }
+    .roadmap-comparison { max-width: 42rem; margin: 1.75rem auto 0; }
+    .roadmap-comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }
+    .roadmap-comparison-card { min-width: 0; padding: clamp(0.85rem, 3.1vw, 1.5rem); border: 1px solid rgba(237, 230, 214, 0.16); border-radius: 1.25rem; background: var(--coal); }
+    .roadmap-comparison-card-paid { border-color: rgba(212, 175, 55, 0.5); background: linear-gradient(155deg, rgba(212, 175, 55, 0.09), transparent 65%), var(--coal); }
+    .roadmap-comparison-card h4 { font-size: 0.95rem; font-weight: 800; }
+    .roadmap-comparison-price { margin-top: 0.25rem; color: var(--gold); font-size: 1.25rem; font-weight: 800; }
+    .roadmap-comparison-card ul { margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px solid rgba(237, 230, 214, 0.13); }
+    .roadmap-comparison-card li { position: relative; margin-top: 0.45rem; padding-left: 1.05rem; font-size: 0.9375rem; line-height: 1.45; color: var(--ivory); }
+    .roadmap-comparison-card li::before { position: absolute; left: 0; color: #6fb39a; content: "✓"; }
+    @media (max-width: 350px) { .roadmap-comparison-grid { grid-template-columns: 1fr; } }
     @media (min-width: 540px) {
       .black-friday-hero {
         grid-template-columns: minmax(8rem, auto) minmax(0, 1fr);
@@ -426,6 +441,23 @@
             <span class="block italic text-gold" data-anim="hero">Time it.</span>
           </h1>
 
+          <div class="mt-5 max-w-xl" data-anim="hero">
+            <p class="font-display text-3xl font-semibold leading-tight text-ivory">Right move. Wrong time?</p>
+            <p class="mt-2 text-lg leading-relaxed text-ivory/85">Thinking about changing jobs or launching something of your own? Your 12-month roadmap uses your birth chart to help you decide when to act, prepare or wait.</p>
+          </div>
+
+          <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center" data-anim="hero">
+            <a href="#order-price" class="btn-ember inline-flex shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full px-6 py-4 text-base font-extrabold tracking-wide sm:px-8" x-data>
+              <span>Get my 2027 roadmap</span>
+              <span class="opacity-40">·</span>
+              <span data-fire-goat-price="S$">S$38</span>
+            </a>
+            <a href="#teaser" class="focus-ring inline-flex items-center justify-center gap-2 px-2 py-2 text-[15px] font-bold text-ivory/85 transition hover:text-gold">
+              Explore my free 2027 preview
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2v10m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
           <div class="black-friday-offer black-friday-hero" data-black-friday-offer hidden>
             <div class="black-friday-summary">
               <p class="black-friday-kicker">Black Friday · Save S$20</p>
@@ -440,47 +472,11 @@
             <p class="black-friday-deadline">Ends <time datetime="2026-12-06T23:59:00+08:00">6 Dec 2026, 11:59 pm SGT</time>. <strong>S$58 from 7 Dec.</strong></p>
           </div>
 
-          <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center" data-anim="hero">
-            <a href="#order-price" class="btn-ember inline-flex shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full px-6 py-4 text-base font-extrabold tracking-wide sm:px-8" x-data>
-              <span>Get my 2027 roadmap</span>
-              <span class="opacity-40">·</span>
-              <span data-fire-goat-price="S$">S$38</span>
-            </a>
-            <a href="#teaser" class="focus-ring inline-flex items-center justify-center gap-2 px-2 py-2 text-[15px] font-bold text-ivory/85 transition hover:text-gold">
-              Or try the free 2027 check
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2v10m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-
-          <p class="mt-7 max-w-xl text-lg leading-relaxed text-ivory/85 sm:text-xl" data-anim="hero">
-            Bring the decision you keep coming back to, whether it’s a career move, a launch, or a major commitment. Your personal Fire Goat Outlook shows which months support a move, where to prepare first, and when it may pay to wait.
-          </p>
-
           <!-- One reader line by the first button. Exact sentence from data/annual-2027-testimonials.json (Don); remove it here if that entry is ever withdrawn. -->
           <figure data-anim="hero" style="margin:28px 0 0;max-width:34rem;padding-left:16px;border-left:1px solid rgba(212,175,55,.55)">
             <blockquote class="font-display text-ivory" style="margin:0;font-size:1.45rem;line-height:1.3;font-style:italic">“The month-by-month breakdown was exactly what I needed.”</blockquote>
             <figcaption class="text-[15px] text-ash" style="margin-top:8px">Don, reader · <a href="#annual-reader-experiences" class="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">Read more reader experiences</a></figcaption>
           </figure>
-          <dl class="mt-12 grid max-w-xl grid-cols-[1fr_1.4fr_1fr] gap-4 border-t hairline pt-6" data-anim="hero">
-            <div>
-              <dt class="font-mono text-[13px] uppercase tracking-[0.2em] text-ash">Mapped</dt>
-              <dd class="mt-1 font-display text-lg font-semibold leading-tight text-ivory sm:text-[1.6rem]">12 months</dd>
-            </div>
-            <div>
-              <dt class="font-mono text-[13px] uppercase tracking-[0.2em] text-ash">Named</dt>
-              <dd class="mt-1 font-display text-lg font-semibold leading-tight text-ivory sm:text-[1.6rem]">5 moves, 5 traps</dd>
-            </div>
-            <div>
-              <dt class="font-mono text-[13px] uppercase tracking-[0.2em] text-ash">Delivered</dt>
-              <dd class="mt-1 font-display text-lg font-semibold leading-tight text-ivory sm:text-[1.6rem]">Within 7 days</dd>
-            </div>
-          </dl>
-          <p class="mt-4 max-w-xl text-base text-ash" data-anim="hero">
-            Moves are the five things worth doing in your 2027. Traps are the five to steer clear of.
-          </p>
-          <p class="mt-5 max-w-xl text-base text-ash" data-anim="hero">
-            The Fire Goat year opens on 4 February 2027. Order by 15 January to have your map in hand before it does.
-          </p>
         </div>
 
         <!-- Right: the 28 s sample teaser, so every visitor sees the product before any tool. Video and poster load only when near the screen. -->
@@ -696,6 +692,31 @@
           </div>
         </div>
       </div>
+      <section class="roadmap-comparison" aria-labelledby="roadmap-comparison-title">
+        <h3 id="roadmap-comparison-title" class="font-display text-2xl font-semibold text-ivory">What the preview and roadmap each cover</h3>
+        <div class="roadmap-comparison-grid">
+          <div class="roadmap-comparison-card">
+            <h4>Free preview</h4>
+            <p class="roadmap-comparison-price">S$0</p>
+            <ul>
+              <li>Birth animal insights</li>
+              <li>Birth season insights</li>
+              <li>General themes for 2027</li>
+            </ul>
+          </div>
+          <div class="roadmap-comparison-card roadmap-comparison-card-paid">
+            <h4>Personal roadmap</h4>
+            <p class="roadmap-comparison-price" data-fire-goat-price="S$">S$38</p>
+            <ul>
+              <li>Full birth chart reading</li>
+              <li>Personal 12-month roadmap</li>
+              <li>5 strategic moves</li>
+              <li>5 potential blind spots</li>
+              <li>One personal focus question</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </section>
     <style>
       .sample-grid { display: grid; gap: 3rem; align-items: center; }
@@ -714,9 +735,9 @@
       <div class="mx-auto max-w-2xl text-center" data-reveal>
         <p class="font-mono text-[13px] uppercase tracking-[0.24em] text-gold">Inside your Outlook</p>
         <h2 id="using-your-outlook-title" class="mt-3 font-display text-[2.7rem] font-light leading-[1.02] text-ivory sm:text-6xl">
-          A plan for the year you actually have.
+          What if you knew when to make your next move?
         </h2>
-        <p class="mt-5 text-lg text-ivory/85">Bring the decisions already on your mind, whether you are considering a role change, preparing a launch, or deciding what to give more time.</p>
+        <p class="mt-5 text-lg text-ivory/85">Take a decision you keep coming back to. Maybe you’re ready for a career change but want more time to prepare, or you’re weighing when to launch something you’ve been building. Your roadmap gives you a way to think through the timing.</p>
       </div>
       <div class="mt-8 grid gap-4 sm:grid-cols-3" data-reveal="stagger">
         <article class="rounded-2xl border hairline bg-coal p-6">
@@ -802,9 +823,9 @@
       <div class="mx-auto max-w-2xl text-center" data-reveal="stagger">
         <p class="font-mono text-[13px] uppercase tracking-[0.24em] text-gold">Order</p>
         <h2 class="mt-3 font-display text-[2.7rem] font-light leading-[1.02] text-ivory sm:text-6xl">
-          Your 2027, <em class="text-gold">mapped before it opens.</em>
+          Make 2027 the year you <em class="text-gold">move with clarity.</em>
         </h2>
-        <p class="mt-5 text-lg text-ivory/85">Make a plan for the decision that matters most to you. Then use your roadmap throughout the year to decide what to act on, what to prepare, and what can wait.</p>
+        <p class="mt-5 text-lg text-ivory/85">Start with the decision that matters most to you. Come back to your roadmap as the year unfolds to decide when to act, what to prepare, and what can wait.</p>
       </div>
 
       <div class="relative mt-12 rounded-[32px] bg-gradient-to-br from-gold/60 via-gold/10 to-ember/50 p-px shadow-[0_50px_140px_-50px_rgba(212,175,55,0.45)]" data-reveal>
@@ -812,28 +833,40 @@
 
           <!-- Value stack -->
           <div class="p-7 sm:p-10">
-            <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-ash">One-time purchase · Simplified edition</p>
-            <h3 class="mt-2 font-display text-3xl font-semibold leading-tight text-ivory sm:text-4xl">2027 Annual Outlook <span class="block text-xl font-light italic text-gold sm:text-2xl">Ding Wei, the Fire Goat year</span></h3>
+            <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-ash">2027 Annual Outlook</p>
+            <h3 class="mt-2 font-display text-3xl font-semibold leading-tight text-ivory sm:text-4xl">Your personal guide to navigating 2027</h3>
 
-            <ul class="mt-8 space-y-5" data-reveal="stagger" data-reveal-delay="0.2">
-              <template x-for="item in [
-                ['Get a direct read on your biggest decision', 'Bring one question about a career move, launch, or commitment. See how 2027 supports it and when the timing looks strongest.'],
-                ['Know when to act and when to wait', 'Use your 12-month roadmap to see what to do, avoid, and watch as the year unfolds.'],
-                ['Make five strategic moves', 'Get five practical steps tied to your reading, with guidance on when to use them.'],
-                ['Avoid five traps', 'Spot the situations most likely to throw your plans off course and know what to do about them.'],
-                ['Know where to look for support', 'Your Nobleman guide suggests what kind of help to ask for. Your Auxiliary Stars guide highlights opportunities and pressures to watch for.'],
-              ]" :key="item[0]">
-                <li class="flex gap-4">
-                  <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-gold/50 bg-gold/10 text-gold" aria-hidden="true">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                  <div>
-                    <p class="font-bold text-ivory" x-text="item[0]"></p>
-                    <p class="mt-0.5 text-[17px] leading-[1.65] text-ivory/85" x-text="item[1]"></p>
-                  </div>
-                </li>
-              </template>
+            <ul class="roadmap-value-list">
+              <li>
+                <span class="roadmap-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h.01m4 0h.01m4 0h.01m-8 3h.01m4 0h.01"/></svg></span>
+                <div>
+                  <p class="font-bold text-ivory">Your 12-month roadmap</p>
+                  <p class="mt-0.5 text-[17px] leading-[1.65] text-ivory/85">See which months may favour action, preparation or patience.</p>
+                </div>
+              </li>
+              <li>
+                <span class="roadmap-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 7-8m-5 0h5v5"/></svg></span>
+                <div>
+                  <p class="font-bold text-ivory">5 strategic moves</p>
+                  <p class="mt-0.5 text-[17px] leading-[1.65] text-ivory/85">Get five practical steps for making progress and guidance on when to take them.</p>
+                </div>
+              </li>
+              <li>
+                <span class="roadmap-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-3.5 7-9.5V6l-7-3-7 3v6.5C5 18.5 12 22 12 22Zm0-13v4m0 4h.01"/></svg></span>
+                <div>
+                  <p class="font-bold text-ivory">5 potential blind spots</p>
+                  <p class="mt-0.5 text-[17px] leading-[1.65] text-ivory/85">Spot situations that could throw your plans off course and see how you can respond.</p>
+                </div>
+              </li>
+              <li>
+                <span class="roadmap-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.7 8.3-2 5.4-5.4 2 2-5.4 5.4-2Z"/></svg></span>
+                <div>
+                  <p class="font-bold text-ivory">Your personal focus question</p>
+                  <p class="mt-0.5 text-[17px] leading-[1.65] text-ivory/85">Bring one decision about a career move, launch or commitment and explore its timing through your birth chart.</p>
+                </div>
+              </li>
             </ul>
+            <p class="mt-4 text-base text-ash">Also included are your Nobleman and Auxiliary Stars guides to help you recognise support, opportunities and pressures.</p>
 
           </div>
 
@@ -841,10 +874,11 @@
           <div id="order-price" class="relative flex flex-col justify-center border-t hairline bg-gradient-to-b from-obsidian/40 to-obsidian/90 p-7 sm:p-10 lg:border-l lg:border-t-0">
             <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(22rem_18rem_at_70%_20%,rgba(224,109,83,0.14),transparent_70%)]" aria-hidden="true"></div>
             <div class="relative">
-              <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-gold">Simplified edition</p>
+              <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-gold">Personal Roadmap Edition</p>
               <p class="mt-4 font-display text-8xl font-light leading-none text-ivory">
                 <span class="align-top font-sans text-lg font-bold text-ash">SGD</span><span data-fire-goat-price>38</span>
               </p>
+              <p class="mt-3 text-base font-bold text-ivory" data-fire-goat-value hidden>Your 12-month roadmap works out to less than <span data-fire-goat-monthly-ceiling></span> a month.</p>
               <p class="mt-2 text-base text-ash">One payment. No subscription.</p>
               <div class="black-friday-offer" data-black-friday-offer hidden>
                 <p class="black-friday-kicker">Black Friday · Save S$20</p>
@@ -861,15 +895,11 @@
                 <span>Get my 2027 roadmap · <span data-fire-goat-price="S$">S$38</span></span>
               </button>
               <p class="mt-2 text-center text-base text-ash" data-checkout-status hidden>Checkout is temporarily unavailable. Please try again shortly.</p>
-              <p class="mt-3 text-center text-base text-ivory/85">Your private Simplified report arrives within 7 days of receiving your birth details.</p>
-              <p class="mt-2 text-base text-ash"><strong class="text-ivory">Don’t know your birth time?</strong> I can still build your roadmap using your date and place of birth. I’ll explain where the missing hour limits the reading.</p>
-              <p class="mt-2 text-base text-ash">Refundable, less the payment processing fee, until you send your birth details. After that, the work has begun. <a href="/terms#refunds" class="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">Refund terms</a></p>
+              <p class="mt-3 text-center text-base text-ivory/85">Delivered privately within 7 days of receiving your birth details.</p>
+              <p class="mt-2 text-base text-ash"><strong class="text-ivory">Don’t know your birth time?</strong> I can still build your roadmap using your date and place of birth.</p>
+              <p class="mt-2 text-base text-ash"><a href="/terms#refunds" class="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">Refund terms</a></p>
 
-              <ul class="mt-7 space-y-2.5 border-t hairline pt-6 text-base text-ash">
-                <li class="flex gap-2.5"><span class="text-gold" aria-hidden="true">·</span>Order by 15 January to have it before Li Chun, 4 February 2027.</li>
-                <li class="flex gap-2.5"><span class="text-gold" aria-hidden="true">·</span>Birth details are asked for right after payment. Two minutes.</li>
-                <li class="flex gap-2.5"><span class="text-gold" aria-hidden="true">·</span>Buying for someone else? Enter their details on the next page, with their consent.</li>
-              </ul>
+              <p class="mt-7 border-t hairline pt-6 text-base text-ash">Birth details are asked for right after payment. Two minutes.</p>
             </div>
           </div>
         </div>
@@ -906,7 +936,7 @@
           ['How is this different from my zodiac horoscope?', 'A zodiac forecast starts with your birth-year animal. Your Outlook uses your birth chart and current ten-year luck cycle to examine how 2027 unfolds for you, month by month.'],
           ['How is my outlook prepared?', 'I calculate your birth chart using my own engine, then review how the 2027 year and months interact with your chart and current luck cycle. I decide what matters and write the reading for you. I may use AI to refine the wording and presentation; the interpretation is mine.'],
           ['What happens to my birth details?', 'They are used only to prepare your readings. They are never shared with advertisers, and you can ask me to delete them at any time.', ['/privacy', 'Read the privacy policy']],
-          ['When will I receive my report?', 'Within 7 days of receiving your birth details, as a private Simplified web report. The Fire Goat year opens on 4 February 2027, so order by 15 January to have it in hand before then.'],
+          ['When will I receive my report?', 'Within 7 days of receiving your birth details, as a private web report. The Fire Goat year opens on 4 February 2027, so order by 15 January to have it in hand before then.'],
           ['Can I gift this to someone else?', 'Yes, with their consent. After payment, enter their birth details on the intake page and choose whether the report goes to your email or theirs.'],
         ]" :key="i">
           <div>
@@ -983,7 +1013,7 @@
       <div class="mx-auto flex max-w-xl items-center justify-between gap-4">
         <div class="min-w-0">
           <p class="truncate text-base font-bold text-ivory">2027 Outlook · <span data-fire-goat-price="S$">S$38</span></p>
-          <p class="truncate text-base text-ash">Simplified edition</p>
+          <p class="truncate text-base text-ash">Personal Roadmap Edition</p>
         </div>
         <a href="#order-price"
            class="btn-ember shrink-0 rounded-full px-6 py-3 text-[15px] font-extrabold tracking-wide">Order now</a>

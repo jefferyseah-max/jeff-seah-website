@@ -1,8 +1,14 @@
 import {fireGoatAmount, FIRE_GOAT_CUTOFF, FIRE_GOAT_PROMO_CENTS, FIRE_GOAT_REGULAR_CENTS} from './fire-goat-pricing.mjs';
 
 const prices = document.querySelectorAll('[data-fire-goat-price]');
+const valueAnchor = document.querySelector('[data-fire-goat-value]');
 function updatePrice(amount) {
   for (const price of prices) price.textContent = (price.dataset.fireGoatPrice || '') + amount / 100;
+  if (valueAnchor) {
+    const monthlyCeiling = Math.floor(amount / 1200) + 1;
+    valueAnchor.querySelector('[data-fire-goat-monthly-ceiling]').textContent = 'S$' + monthlyCeiling;
+    valueAnchor.hidden = false;
+  }
 }
 updatePrice(fireGoatAmount());
 
