@@ -219,7 +219,7 @@ function syncGengZiPilotHandoffs() {
 function syncGengZiEmail(sheet, columns, row, rowNumber, step) {
   const get = function (key) { return String(row[columns.indexOf(key)] || '').trim(); };
   const statusColumn = columns.indexOf(step + 'Status') + 1;
-  if (get(step + 'Status') === 'Accepted') return;
+  if (['Accepted', 'Sending', 'Duplicate email'].includes(get(step + 'Status'))) return;
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty('GENG_ZI_EMAIL_ENABLED') !== 'enabled') return;
   if (step === 't2' && !get('portalVerifiedAt')) return;
@@ -227,6 +227,21 @@ function syncGengZiEmail(sheet, columns, row, rowNumber, step) {
   const email = get(step === 't1' ? 'email' : 'portalEmail').toLowerCase();
   const allowed = (props.getProperty('GENG_ZI_PILOT_EMAILS') || '').toLowerCase().split(/[\s,]+/);
   if (!email || !allowed.includes(email)) return;
+  if (props.getProperty('GENG_ZI_EMAIL_CHANNEL') === 'transactional') {
+    if (step === 't1') {
+      const emailColumn = columns.indexOf('email'), stateColumn = columns.indexOf('status');
+      const priorSend = sheet.getDataRange().getValues().some(function (other, index) {
+        return index > 0 && index + 1 !== rowNumber && String(other[emailColumn]).trim().toLowerCase() === email &&
+          other[stateColumn] !== 'QA complete' && ['Accepted', 'Sending'].includes(other[statusColumn - 1]);
+      });
+      if (priorSend) {
+        sheet.getRange(rowNumber, statusColumn).setValue('Duplicate email');
+        return;
+      }
+    }
+    sendGengZiTransactional(sheet, rowNumber, statusColumn, step, email);
+    return;
+  }
   const firstName = get('name').split(/\s+/)[0];
   const tags = { t1: 'geng-zi-intake-received', t2: 'geng-zi-portal-ready', t6: 'geng-zi-continuation-confirmed' };
   try {
@@ -236,6 +251,26 @@ function syncGengZiEmail(sheet, columns, row, rowNumber, step) {
     sheet.getRange(rowNumber, statusColumn).setValue('Needs retry');
     console.error('Geng Zi notification needs retry', get('requestId'), step);
   }
+}
+
+function sendGengZiTransactional(sheet, rowNumber, statusColumn, step, email) {
+  const messages = {
+    t1: ['I’ve received your Power Calendar request', 'I have your birth details. I’ll prepare your personal Power Calendar for Geng Zi, which runs from 7 December to 5 January. I’ll email you when it’s ready to open.\n\nThere’s no card to put on file and nothing to cancel at the end.'],
+    t2: ['Your Geng Zi Power Calendar is ready', 'Your Geng Zi calendar is ready. Choose a date you already have plans for, start with your personal score, then check for a Qimen timing note.\n\nOpen your Power Calendar\nhttps://reports.jeffseah.rocks/members/portal/tongshu/\n\nYour free Geng Zi access ends at 10:05 pm Singapore time on 5 January 2027.'],
+    t6: ['I’ll prepare your next Power Calendar', 'Your continuation is confirmed. I can now start preparing your next personal calendar. The first SGD17 charge is scheduled for 5 January 2027 at 10:05 pm Singapore time. I’ll email you when the next calendar is ready to open.'],
+  };
+  const cell = sheet.getRange(rowNumber, statusColumn);
+  cell.setValue('Sending');
+  SpreadsheetApp.flush();
+  try {
+    const [subject, message] = messages[step];
+    MailApp.sendEmail({to: email, replyTo: 'coaching@jeffseah.rocks', name: 'Jeffery Seah', subject: subject, body: 'Hi,\n\n' + message + '\n\nJeff'});
+  } catch {
+    cell.setValue('Needs retry');
+    console.error('Geng Zi transactional notification needs retry', step, rowNumber);
+    return;
+  }
+  cell.setValue('Accepted');
 }
 
 // New monthly subscription, posted by /api/stripe-webhook (lib/signup-alert.mjs) once Stripe
