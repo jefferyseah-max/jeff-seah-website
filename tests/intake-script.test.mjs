@@ -277,10 +277,13 @@ test('Fire Goat sends each paid order email once and requires verified intake be
   assert.equal(post({...paid,secret:'wrong'}).saved, false);
   assert.equal(post(ready).saved, false);
   assert.equal(post(paid).emailStatus, 'Accepted');
-  assert.equal(post(paid).emailStatus, 'Accepted');
+  assert.equal(post(paid).operatorEmailStatus, 'Accepted');
   assert.equal(post(ready).saved, false);
-  assert.equal(mails.length, 1);
+  assert.equal(mails.length, 2);
   assert.match(mails[0].body, /fire-goat-next\?session_id=cs_live_synthetic12345/);
+  assert.equal(mails[1].subject, 'New paid Fire Goat order');
+  assert.equal(mails[1].to, 'jefferyseah@gmail.com');
+  assert.doesNotMatch(mails[1].body, /session_id=|cs_live_/);
   assert.equal(post({...localClockIntake,orderOffer:'fire-goat-simplified',orderVerificationSecret:'wk',paid:true,stripeSessionId:sessionId}).saved, true);
   assert.equal(post({...ready,email:'wrong@example.invalid'}).saved, false);
   assert.equal(post(ready).emailStatus, 'Accepted');

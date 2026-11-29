@@ -40,6 +40,8 @@ Use `syncGengZiPilotHandoffs` from the Apps Script editor to retry eligible pend
 
 ### Fire Goat transactional emails
 
+New confirmed payments also send Jeff a separate `New paid Fire Goat order` email. This payment alert does not wait for the intake form. The annual intake email follows when the buyer's form is saved. The required `employmentStatus` and `careerFocus` fields are stored with the verified intake and used by the annual workflow. The Olares watcher files a Fire Goat-specific handoff from that intake row and keeps profile creation and draft preparation behind Jeff's approval.
+
 After a signed, live Stripe event confirms the exact SGD38 paid Fire Goat Checkout session, Apps Script saves the buyer and checkout ID to `fire-goat-fulfilment`. It sends a one-time intake email with the verified checkout's return link. If verified intake is already saved when the webhook arrives, the ledger shows `Already submitted`. Stripe retries transient handoff failures. The shared Apps Script sender uses `coaching@jeffseah.rocks` for replies.
 
 When the Simplified reader is approved and published in the buyer's Reports collection, open [Fire Goat delivery](https://reports.jeffseah.rocks/members/fire-goat-delivery/). Enter the checkout ID, the buyer's portal email and the exact report URL. Open the buyer's preview and confirm approval and access. The portal rechecks membership, live access and the report checksum before sending. Apps Script also checks the paid record and saved intake. This handoff does not grant portal access. If the buyer needs an account, enroll the buyer and publish their approved report before using the delivery screen. Keep the intake link private.

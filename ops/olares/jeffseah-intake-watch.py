@@ -96,7 +96,10 @@ def write_job(row, key, now, due):
     slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-') or 'client'
     fname = f"{now:%Y-%m-%d}-annual-outlook-{slug}-{key[:6]}.md"
     nxt = (now.replace(day=1) + dt.timedelta(days=32)).replace(day=1)
-    body = f"""**from:** jeffseah-intake-watch (Olares)
+    if row.get('orderOffer') == 'fire-goat-simplified':
+        body = fire_goat_job(row, now, due)
+    else:
+        body = f"""**from:** jeffseah-intake-watch (Olares)
 **to:** claude
 **created:** {now:%Y-%m-%d %H:%M} SGT
 **priority:** high
@@ -134,6 +137,25 @@ Deadline: {due:%Y-%m-%d %H:%M} SGT (7 days from intake; promised to the client).
     os.chmod(tmp, 0o664)
     os.replace(tmp, os.path.join(INBOX, fname))
     return fname
+
+
+def fire_goat_job(row, now, due):
+    intake_id = str(row.get('intakeId') or '')
+    if not re.fullmatch(r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}', intake_id):
+        raise ValueError('Fire Goat intake is missing its stable intake ID')
+    return f"""**from:** jeffseah-intake-watch (Olares)
+**to:** claude
+**created:** {now:%Y-%m-%d %H:%M} SGT
+**priority:** high
+
+# Fire Goat Simplified Outlook: due {due:%A %d %B %Y}
+
+Open the private `annual-2027` Sheet row with intake ID `{intake_id}`. Check the matching paid checkout in `fire-goat-fulfilment` or Stripe before preparing the order. Use `employmentStatus` and `careerFocus` from the saved row. Keep birth details and checkout links out of handoff files.
+
+Ask Jeff before creating or changing the buyer's Wealth Codex profile. Use the current annual workflow to prepare and audit the Simplified 2027 Outlook after approval to start. Keep the draft for Jeff's review.
+
+After Jeff approves release, verify the buyer's membership and publish in their private Reports collection. Use the Fire Goat delivery screen to confirm approval and verified portal access. A successful ready email marks the intake Delivered. Treat missing portal membership as an attention item.
+"""
 
 
 def main():
