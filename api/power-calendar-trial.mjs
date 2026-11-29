@@ -21,7 +21,7 @@ export function trialDetails(input) {
     parsedDate.toISOString().startsWith(birthDate) && parsedDate <= new Date();
 
   if (input.website || input.consent !== true || !name || name.length > 100 ||
-      email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      email.length > 254 || !/^[a-z0-9][^\s@,;<>"()\\:]*@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,63}$/i.test(email) ||
       !birthCity || birthCity.length > 180 || !validDate ||
       (input.birthTimeUnknown !== true && !/^(0\d|1\d|2[0-3]):[0-5]\d$/.test(birthTime)) ||
       !['female', 'male'].includes(input.gender) || !/^[a-f0-9-]{36}$/i.test(requestId)) {

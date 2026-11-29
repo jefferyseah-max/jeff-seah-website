@@ -39,8 +39,8 @@ function sandbox({ key = 'wk', enchargeCode = 200, rows = {}, properties = {} } 
     console: {log() {},error() {}},
     SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => tabs[n] || null, insertSheet: makeSheet }), flush() {} },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
-    MailApp: { sendEmail: m => mails.push(m) },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: name => properties[name] ?? key }) },
+    MailApp: { sendEmail: m => mails.push(m), getRemainingDailyQuota: () => 100 },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: name => properties[name] ?? key, setProperty: (name, value) => { properties[name] = value; } }) },
     UrlFetchApp: { fetch: (url, opt) => { fetched.push({ url, token: opt.headers['X-Encharge-Token'], body: JSON.parse(opt.payload) }); return { getResponseCode: () => enchargeCode, getContentText: () => '' }; } },
     Utilities: { formatDate: (d, tz, fmt) => (fmt==='yyyy-MM-dd'?d.toISOString().slice(0,10):fmt.startsWith('yyyy') ? d.toISOString().slice(0, 16).replace('T', ' ') : `due:${d.toISOString().slice(0, 10)}`) },
     ContentService: { createTextOutput: s => ({ setMimeType: () => JSON.parse(s) }), MimeType: { JSON: 'json' } },
@@ -236,4 +236,35 @@ test('Geng Zi transactional receipts send to the approved address once across re
   assert.deepEqual(fetched, []);
   const [header, ...rows] = tabs['power-calendar-trial-leads'].data;
   assert.deepEqual(rows.map(row => row[header.indexOf('t1Status')]), ['Accepted', 'Duplicate email', 'Pending']);
+});
+
+test('open Geng Zi receipts are bounded and later sends require their milestones', () => {
+  const day = new Date().toISOString().slice(0, 10);
+  const properties = {
+    GENG_ZI_EMAIL_ENABLED: 'enabled', GENG_ZI_EMAIL_CHANNEL: 'transactional', GENG_ZI_PUBLIC_EMAILS: 'enabled',
+    GENG_ZI_DAILY_RECEIPTS: day + ':39',
+  };
+  const { post, tabs, mails, fetched, ctx } = sandbox({ properties });
+  const intake = { type: 'power-calendar-trial', secret: 'wk', requestId: 'aabbccdd-1234-4abc-8123-123456789abc',
+    name: 'Fictional Lead', email: 'fictional.lead+one@gmail.com' };
+  assert.equal(post(intake).saved, true);
+  assert.equal(post({ ...intake, requestId: 'aabbccdd-1234-4abc-8123-123456789abd', email: 'fictionallead+two@googlemail.com' }).saved, true);
+  assert.equal(post({ ...intake, requestId: 'aabbccdd-1234-4abc-8123-123456789abe', email: 'another@example.invalid' }).saved, true);
+  assert.equal(mails.length, 1);
+  assert.equal(properties.GENG_ZI_DAILY_RECEIPTS, day + ':40');
+  const [header, ...rows] = tabs['power-calendar-trial-leads'].data;
+  assert.deepEqual(rows.map(row => row[header.indexOf('t1Status')]), ['Accepted', 'Duplicate email', 'Deferred (daily limit)']);
+  ctx.syncGengZiPilotHandoffs();
+  assert.equal(mails.length, 1);
+  const ready = { type: 'geng-zi-portal-ready', secret: 'wk', requestId: intake.requestId, email: intake.email,
+    contentHash: 'a'.repeat(64), verifiedAt: '2026-12-07T10:00:00+08:00' };
+  assert.equal(post({ ...ready, email: 'wrong@example.invalid' }).saved, false);
+  assert.equal(post(ready).emailStatus, 'Accepted');
+  rows[0][header.indexOf('stripeCustomerId')] = 'cus_example';
+  const continuation = { type: 'geng-zi-continuation', secret: 'wk', requestId: intake.requestId,
+    customerId: 'cus_example', sessionId: 'cs_live_example', subscriptionId: 'sub_example' };
+  assert.equal(post(continuation).saved, true);
+  assert.equal(post(continuation).saved, true);
+  assert.equal(mails.length, 3);
+  assert.deepEqual(fetched, []);
 });
