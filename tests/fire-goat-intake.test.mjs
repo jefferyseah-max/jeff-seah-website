@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {POST} from '../api/fire-goat-intake.mjs';
+import {GET, POST} from '../api/fire-goat-intake.mjs';
+import {FIRE_GOAT_REGULAR_CHECKOUT_URL, fireGoatLinks} from '../lib/fire-goat-order.mjs';
+import {FIRE_GOAT_CUTOFF} from '../js/fire-goat-pricing.mjs';
 import {localClockIntake} from './fixtures/annual-intake.mjs';
 
 test('Simplified intake checks Stripe payment and email before routing, and blocks sandbox side effects', async () => {
@@ -39,6 +41,13 @@ test('Simplified intake checks Stripe payment and email before routing, and bloc
     assert.equal((await call('verify')).status, 404);
     payment.currency = 'sgd';
     assert.deepEqual(await (await call('verify')).json(), {verified: true, amount: 3800, currency: 'SGD', live: true});
+    payment.payment_link = fireGoatLinks().regularLinkId;
+    assert.equal((await call('verify')).status, 404);
+    payment.amount_total = 5800;
+    assert.deepEqual(await (await call('verify')).json(), {verified: true, amount: 5800, currency: 'SGD', live: true});
+    payment.payment_link = 'plink_synthetic';
+    assert.equal((await call('verify')).status, 404);
+    payment.amount_total = 3800;
     assert.equal((await call('submit', {...localClockIntake, email: 'incorrect@example.invalid'})).status, 400);
     payment.livemode = false;
     assert.equal((await call('submit', localClockIntake)).status, 403);
@@ -61,4 +70,35 @@ test('Simplified intake checks Stripe payment and email before routing, and bloc
     if (savedRelay === undefined) delete process.env.POWER_CALENDAR_TRIAL_INTAKE_SECRET;
     else process.env.POWER_CALENDAR_TRIAL_INTAKE_SECRET = savedRelay;
   }
+});
+
+test('Fire Goat switches new checkout visits at Singapore midnight and carries attribution', async t => {
+  const promo = 'https://buy.stripe.com/TestPromo';
+  const vars = {
+    FIRE_GOAT_CHECKOUT_URL: promo,
+    STRIPE_FIRE_GOAT_PAYMENT_LINK_ID: 'plink_synthetic',
+    STRIPE_FIRE_GOAT_READ_KEY: 'test-only',
+    POWER_CALENDAR_TRIAL_INTAKE_SECRET: 'relay-test-only',
+  };
+  const saved = Object.fromEntries(Object.keys(vars).map(key => [key, process.env[key]]));
+  Object.assign(process.env, vars);
+  t.after(() => {
+    for (const [key, value] of Object.entries(saved)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+  t.mock.method(globalThis, 'fetch', async () => Response.json({authorized: true}));
+  const now = t.mock.method(Date, 'now', () => FIRE_GOAT_CUTOFF - 1);
+  const get = (query = '') => GET(new Request('https://www.jeffseah.rocks/api/fire-goat-intake' + query));
+  const redirect = '?checkout=1&client_reference_id=chatgpt_fire_goat';
+  assert.deepEqual(await (await get()).json(), {checkout: promo, amount: 3800, now: FIRE_GOAT_CUTOFF - 1});
+  assert.equal((await get(redirect)).headers.get('location'), promo + '?client_reference_id=chatgpt_fire_goat');
+  now.mock.mockImplementation(() => FIRE_GOAT_CUTOFF);
+  assert.deepEqual(await (await get()).json(), {checkout: FIRE_GOAT_REGULAR_CHECKOUT_URL, amount: 5800, now: FIRE_GOAT_CUTOFF});
+  const standard = await get(redirect);
+  assert.equal(standard.status, 303);
+  assert.equal(standard.headers.get('cache-control'), 'no-store');
+  assert.equal(standard.headers.get('location'), FIRE_GOAT_REGULAR_CHECKOUT_URL + '?client_reference_id=chatgpt_fire_goat');
+  assert.equal((await get('?checkout=1&client_reference_id=%3Cbad%3E')).headers.get('location'), FIRE_GOAT_REGULAR_CHECKOUT_URL);
 });

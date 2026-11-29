@@ -52,3 +52,19 @@ test('the legacy purchase query only applies on the legacy confirmation route', 
   }
   assert.equal(startMeasurement('/2027-next', query).calls.some(args => args[1] === 'order_created'), true);
 });
+
+test('the Fire Goat regular-price redirect reports the SGD 58 checkout and preserves attribution', () => {
+  const measurement = startMeasurement('/fire-goat', '?oppref=click&utm_source=chatgpt&utm_campaign=fire_goat');
+  const anchor = {
+    href: 'https://www.jeffseah.rocks/api/fire-goat-intake?checkout=1',
+    getAttribute: name => name === 'data-outlook-tier' ? 'simplified' : null,
+    querySelector: () => ({textContent: 'S$58'}),
+  };
+  measurement.click(anchor);
+  const checkout = measurement.calls.find(args => args[1] === 'checkout_started');
+  assert.equal(checkout[2].amount, 5800);
+  assert.equal(checkout[2].currency, 'SGD');
+  const destination = new URL(anchor.href);
+  assert.equal(destination.searchParams.get('checkout'), '1');
+  assert.equal(destination.searchParams.get('client_reference_id'), 'chatgpt_fire_goat');
+});

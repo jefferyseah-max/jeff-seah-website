@@ -14,7 +14,7 @@ import { verifyStripeSignature, handleStripeEvent } from '../lib/billing-anchor.
 import { checkoutSource, sendSignupAlert } from '../lib/signup-alert.mjs';
 import { checkoutEvents, subscriptionEvents, sendToEncharge } from '../lib/encharge.mjs';
 import {relayTrialSignup} from '../lib/trial-order.mjs';
-import {isFireGoatLink, isPaidFireGoatOrder} from '../lib/fire-goat-order.mjs';
+import {fireGoatLinks, isFireGoatLink, isPaidFireGoatOrder} from '../lib/fire-goat-order.mjs';
 import { GENG_ZI_CONTINUATION_OFFER } from '../lib/geng-zi-continuation.mjs';
 import { relayGengZiConfirmation } from '../lib/geng-zi-handoff.mjs';
 import { INTAKE_ENDPOINT } from '../lib/signup-alert.mjs';
@@ -48,10 +48,10 @@ export async function POST(request) {
     let result;
     if (['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(event.type)) {
       const checkout = event.data.object;
-      const fireGoatLink = process.env.STRIPE_FIRE_GOAT_PAYMENT_LINK_ID;
-      if (isFireGoatLink(checkout, fireGoatLink)) {
+      const fireGoatLinkIds = fireGoatLinks();
+      if (isFireGoatLink(checkout, fireGoatLinkIds)) {
         // Keep the Simplified offer out of the full-edition Encharge flows.
-        if (event.livemode !== true || !isPaidFireGoatOrder(checkout, fireGoatLink)) return Response.json({action: 'ignored'});
+        if (event.livemode !== true || !isPaidFireGoatOrder(checkout, fireGoatLinkIds)) return Response.json({action: 'ignored'});
         const relaySecret = process.env.POWER_CALENDAR_TRIAL_INTAKE_SECRET;
         const email = (checkout.customer_details?.email || checkout.customer_email || '').trim().toLowerCase();
         if (!relaySecret || !/^cs_live_[A-Za-z0-9]{12,200}$/.test(checkout.id || '') || !email) throw Error('Fire Goat payment handoff is incomplete');

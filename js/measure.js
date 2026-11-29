@@ -74,7 +74,7 @@
   // ad source joins it after a double underscore: exit_2027__chatgpt_launch. Without a tag: chatgpt_launch.
   var TRIAL_LINK = '8x2cN72QvegSf6y1LPbwk05'; // Power Calendar 97, 30-day trial
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="https://buy.stripe.com/"]');
+    var a = e.target.closest && e.target.closest('a[href^="https://buy.stripe.com/"], a[data-outlook-tier="simplified"]');
     if (!a) return;
     var url = new URL(a.href);
     var own = (url.searchParams.get('client_reference_id') || '').split('__')[0];
@@ -90,7 +90,8 @@
       return;
     }
     var isSimplified = isFireGoat && a.getAttribute('data-outlook-tier') === 'simplified';
-    var checkoutPrice = isSimplified ? 38 : price();
+    var renderedPrice = Number((a.querySelector ? a.querySelector('[data-fire-goat-price]')?.textContent : '')?.replace(/^S\$/, ''));
+    var checkoutPrice = isSimplified ? (renderedPrice || 38) : price();
     var product = isSimplified ? SIMPLIFIED_OUTLOOK : OUTLOOK;
     var eventData = isSimplified ? { price: checkoutPrice, product: product.id } : { price: checkoutPrice };
     window.va('event', { name: 'Checkout', data: withTags(eventData) });

@@ -1,15 +1,24 @@
+import {fireGoatAmount, FIRE_GOAT_CUTOFF, FIRE_GOAT_PROMO_CENTS, FIRE_GOAT_REGULAR_CENTS} from './fire-goat-pricing.mjs';
+
+const prices = document.querySelectorAll('[data-fire-goat-price]');
+function updatePrice(amount) {
+  for (const price of prices) price.textContent = (price.dataset.fireGoatPrice || '') + amount / 100;
+}
+updatePrice(fireGoatAmount());
+
+let clockOffset = 0;
 const offers = Array.from(document.querySelectorAll('[data-black-friday-offer]'), element => ({
   element,
   digits: Array.from(element.querySelectorAll('[data-countdown-value]')),
 }));
 
 if (offers.length) {
-  const deadline = Date.parse('2026-12-07T00:00:00+08:00');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const updateCountdown = () => {
-    const seconds = Math.ceil((deadline - Date.now()) / 1000);
+    const seconds = Math.ceil((FIRE_GOAT_CUTOFF - (Date.now() + clockOffset)) / 1000);
     if (seconds <= 0) {
       offers.forEach(({element}) => { element.hidden = true; });
+      updatePrice(FIRE_GOAT_REGULAR_CENTS);
       return false;
     }
 
@@ -47,13 +56,15 @@ const button = document.querySelector('button[data-outlook-tier="simplified"]');
 if (button && location.hostname === 'www.jeffseah.rocks') {
   try {
     const response = await fetch('/api/fire-goat-intake', { signal: AbortSignal.timeout(9000) });
-    const { checkout } = await response.json();
+    const {checkout, amount, now} = await response.json();
+    if (Number.isFinite(now)) clockOffset = now - Date.now();
+    if ([FIRE_GOAT_PROMO_CENTS, FIRE_GOAT_REGULAR_CENTS].includes(amount)) updatePrice(amount);
     if (response.ok && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(checkout || '')) {
       const link = document.createElement('a');
-      link.href = checkout;
+      link.href = '/api/fire-goat-intake?checkout=1';
       link.className = button.className;
       link.dataset.outlookTier = 'simplified';
-      link.textContent = button.textContent.trim();
+      link.append(...button.childNodes);
       button.replaceWith(link);
     }
   } catch {
