@@ -16,6 +16,7 @@ import { checkoutEvents, subscriptionEvents, sendToEncharge } from '../lib/encha
 import {relayTrialSignup} from '../lib/trial-order.mjs';
 import {isFireGoatLink, isPaidFireGoatOrder} from '../lib/fire-goat-order.mjs';
 import { GENG_ZI_CONTINUATION_OFFER } from '../lib/geng-zi-continuation.mjs';
+import { relayGengZiConfirmation } from '../lib/geng-zi-handoff.mjs';
 
 export async function POST(request) {
   const apiKey = process.env.STRIPE_API_KEY;
@@ -32,8 +33,11 @@ export async function POST(request) {
 
   try {
     const event = JSON.parse(raw);
-    // Reconcile this one cohort in Stripe. Its continuation is separate from the legacy trial and CRM flows.
+    // This cohort remains separate from legacy billing, trial provisioning and CRM flows.
     if (event.data?.object?.metadata?.offer === GENG_ZI_CONTINUATION_OFFER) {
+      if (process.env.GENG_ZI_HANDOFF_ENABLED === 'enabled' && await relayGengZiConfirmation(event, {
+        apiKey, priceId: process.env.GENG_ZI_MONTHLY_PRICE_ID, secret: process.env.POWER_CALENDAR_TRIAL_INTAKE_SECRET,
+      })) return Response.json({ action: 'geng-zi-confirmed' });
       return Response.json({ action: 'ignored', reason: 'Geng Zi continuation' });
     }
     // Registration is idempotent and happens before existing CRM side effects.

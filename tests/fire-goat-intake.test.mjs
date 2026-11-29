@@ -7,9 +7,11 @@ test('Simplified intake checks Stripe payment and email before routing, and bloc
   const savedFetch = globalThis.fetch;
   const savedKey = process.env.STRIPE_FIRE_GOAT_READ_KEY;
   const savedLink = process.env.STRIPE_FIRE_GOAT_PAYMENT_LINK_ID;
+  const savedRelay = process.env.POWER_CALENDAR_TRIAL_INTAKE_SECRET;
   const id = 'cs_live_synthetic123456789';
   process.env.STRIPE_FIRE_GOAT_READ_KEY = 'test-only';
   process.env.STRIPE_FIRE_GOAT_PAYMENT_LINK_ID = 'plink_synthetic';
+  process.env.POWER_CALENDAR_TRIAL_INTAKE_SECRET = 'relay-test-only';
   const payment = {id, mode: 'payment', status: 'complete', payment_status: 'paid', payment_link: 'plink_synthetic',
     amount_total: 3800, currency: 'sgd', livemode: true, customer_details: {email: localClockIntake.email}};
   const submissions = [];
@@ -48,6 +50,7 @@ test('Simplified intake checks Stripe payment and email before routing, and bloc
     assert.equal(submissions[0].orderOffer, 'fire-goat-simplified');
     assert.equal(submissions[0].stripeSessionId, id);
     assert.equal(submissions[0].paid, true);
+    assert.equal(submissions[0].orderVerificationSecret, 'relay-test-only');
     assert.equal('type' in submissions[0], false);
   } finally {
     globalThis.fetch = savedFetch;
@@ -55,5 +58,7 @@ test('Simplified intake checks Stripe payment and email before routing, and bloc
     else process.env.STRIPE_FIRE_GOAT_READ_KEY = savedKey;
     if (savedLink === undefined) delete process.env.STRIPE_FIRE_GOAT_PAYMENT_LINK_ID;
     else process.env.STRIPE_FIRE_GOAT_PAYMENT_LINK_ID = savedLink;
+    if (savedRelay === undefined) delete process.env.POWER_CALENDAR_TRIAL_INTAKE_SECRET;
+    else process.env.POWER_CALENDAR_TRIAL_INTAKE_SECRET = savedRelay;
   }
 });

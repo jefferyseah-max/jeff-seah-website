@@ -11,7 +11,7 @@ import {ANNUAL_COLUMNS} from '../js/annual-intake.mjs';
 const source = fs.readFileSync(new URL('../docs/intake/Code.gs', import.meta.url), 'utf8');
 const ANNUAL = ['receivedAt', 'submittedAt', 'name', 'email', 'calendarEmail', 'birthDate', 'birthTime', 'birthTimeUnknown', 'birthCity', 'gender', 'workType', 'decisions', 'edition', 'paid', 'stripeSessionId', 'status'];
 
-function sandbox({ key = 'wk', enchargeCode = 200, rows = {} } = {}) {
+function sandbox({ key = 'wk', enchargeCode = 200, rows = {}, properties = {} } = {}) {
   const tabs = {};
   const fetched = [];
   const mails = [];
@@ -40,7 +40,7 @@ function sandbox({ key = 'wk', enchargeCode = 200, rows = {} } = {}) {
     SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => tabs[n] || null, insertSheet: makeSheet }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     MailApp: { sendEmail: m => mails.push(m) },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: () => key }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: name => properties[name] ?? key }) },
     UrlFetchApp: { fetch: (url, opt) => { fetched.push({ url, token: opt.headers['X-Encharge-Token'], body: JSON.parse(opt.payload) }); return { getResponseCode: () => enchargeCode, getContentText: () => '' }; } },
     Utilities: { formatDate: (d, tz, fmt) => (fmt==='yyyy-MM-dd'?d.toISOString().slice(0,10):fmt.startsWith('yyyy') ? d.toISOString().slice(0, 16).replace('T', ' ') : `due:${d.toISOString().slice(0, 10)}`) },
     ContentService: { createTextOutput: s => ({ setMimeType: () => JSON.parse(s) }), MimeType: { JSON: 'json' } },
@@ -82,7 +82,8 @@ test('a monthly intake is tagged as monthly', () => {
 
 test('Simplified purchase intake retains its offer and notifies only the intake operator', () => {
   const s = sandbox();
-  const submission = {...localClockIntake, orderOffer: 'fire-goat-simplified', paid: true, stripeSessionId: 'cs_live_synthetic'};
+  const submission = {...localClockIntake, orderOffer: 'fire-goat-simplified', paid: true, stripeSessionId: 'cs_live_synthetic', orderVerificationSecret: 'wk'};
+  assert.equal(s.post({...submission, orderVerificationSecret: 'wrong'}).saved, undefined);
   assert.equal(s.post(submission).saved, true);
   const [header, row] = s.tabs['annual-2027'].data;
   assert.equal(row[header.indexOf('orderOffer')], 'fire-goat-simplified');
@@ -184,4 +185,36 @@ test('no-card calendar trial saves one private lead and avoids report CRM', () =
   assert.equal(row[headers.indexOf('status')], 'New');
   assert.deepEqual(fetched, []);
   assert.deepEqual(mails, []);
+});
+
+test('Geng Zi queues one continuation, gates T2 on owner verification, and sends pilot tags once', () => {
+  const { post, tabs, fetched, ctx } = sandbox({ properties: {
+    GENG_ZI_EMAIL_ENABLED: 'enabled', GENG_ZI_PILOT_EMAILS: 'lead@example.invalid owner@example.invalid',
+  } });
+  const requestId = 'aabbccdd-1234-4abc-8123-123456789abc';
+  const intake = { type: 'power-calendar-trial', secret: 'wk', requestId, name: 'Synthetic Lead',
+    email: 'lead@example.invalid', birthDate: '1990-05-13', birthCity: 'Singapore', marketingConsent: false };
+  const confirmation = { type: 'geng-zi-continuation', secret: 'wk', requestId, customerId: 'cus_example',
+    sessionId: 'cs_live_example', subscriptionId: 'sub_example' };
+  assert.equal(post(intake).saved, true);
+  assert.equal(post(intake).saved, true);
+  ctx.syncGengZiPilotHandoffs();
+  assert.equal(post(confirmation).saved, false);
+  assert.equal(fetched.length, 1);
+  const [header, row] = tabs['power-calendar-trial-leads'].data;
+  row[header.indexOf('portalEmail')] = 'owner@example.invalid';
+  row[header.indexOf('portalVerifiedAt')] = '2026-12-07T10:00:00+08:00';
+  row[header.indexOf('stripeCustomerId')] = 'cus_example';
+  ctx.syncGengZiPilotHandoffs();
+  assert.equal(post({ ...confirmation, customerId: 'cus_other' }).saved, false);
+  assert.equal(post(confirmation).saved, true);
+  assert.equal(post(confirmation).saved, true);
+  assert.equal(post({ ...confirmation, subscriptionId: 'sub_other' }).saved, false);
+  assert.equal(tabs['power-calendar-trial-leads'].data[1][header.indexOf('nextCalendarStatus')], 'Queued');
+  assert.deepEqual(fetched.map(entry => [entry.body.user.email, entry.body.user.tags]), [
+    ['lead@example.invalid', 'geng-zi-intake-received'],
+    ['owner@example.invalid', 'geng-zi-portal-ready'],
+    ['owner@example.invalid', 'geng-zi-continuation-confirmed'],
+  ]);
+  assert.doesNotMatch(JSON.stringify(fetched), /1990-05-13|Singapore|cus_example|sub_example/);
 });
