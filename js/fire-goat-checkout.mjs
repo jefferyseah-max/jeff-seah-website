@@ -1,16 +1,38 @@
-const offer = document.querySelector('[data-black-friday-offer]');
-const countdown = offer?.querySelector('[data-black-friday-countdown]');
-if (countdown) {
+const offers = Array.from(document.querySelectorAll('[data-black-friday-offer]'), element => ({
+  element,
+  digits: Array.from(element.querySelectorAll('[data-countdown-value]')),
+}));
+
+if (offers.length) {
   const deadline = Date.parse('2026-12-07T00:00:00+08:00');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const updateCountdown = () => {
     const seconds = Math.ceil((deadline - Date.now()) / 1000);
-    offer.hidden = seconds <= 0;
-    if (offer.hidden) return false;
+    if (seconds <= 0) {
+      offers.forEach(({element}) => { element.hidden = true; });
+      return false;
+    }
 
-    const days = Math.floor(seconds / 86400);
-    const hours = Math.floor(seconds / 3600) % 24;
-    const minutes = Math.floor(seconds / 60) % 60;
-    countdown.textContent = `${days}d ${hours}h ${minutes}m ${seconds % 60}s left`;
+    const values = [
+      Math.floor(seconds / 86400),
+      Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60,
+      seconds % 60,
+    ].map(value => String(value).padStart(2, '0'));
+
+    for (const {element, digits} of offers) {
+      digits.forEach((digit, index) => {
+        if (digit.textContent === values[index]) return;
+        digit.textContent = values[index];
+        if (!element.hidden && !reducedMotion.matches && digit.getClientRects().length) {
+          digit.animate(
+            [{ transform: 'translateY(55%)', opacity: 0.25 }, { transform: 'translateY(0)', opacity: 1 }],
+            { duration: 280, easing: 'cubic-bezier(.2,.75,.3,1)' },
+          );
+        }
+      });
+      element.hidden = false;
+    }
     return true;
   };
 
