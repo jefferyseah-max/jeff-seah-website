@@ -17,6 +17,7 @@ import {relayTrialSignup} from '../lib/trial-order.mjs';
 import {isFireGoatLink, isPaidFireGoatOrder} from '../lib/fire-goat-order.mjs';
 import { GENG_ZI_CONTINUATION_OFFER } from '../lib/geng-zi-continuation.mjs';
 import { relayGengZiConfirmation } from '../lib/geng-zi-handoff.mjs';
+import { INTAKE_ENDPOINT } from '../lib/signup-alert.mjs';
 
 export async function POST(request) {
   const apiKey = process.env.STRIPE_API_KEY;
@@ -45,14 +46,25 @@ export async function POST(request) {
     const trialPreparation=process.env.TRIAL_ORDER_AUTOSTART_ENABLED==='enabled'
       ?await relayTrialSignup(event,{secret:process.env.PORTAL_TRIAL_SIGNUP_SECRET}):null;
     let result;
-    if (event.type === 'checkout.session.completed') {
+    if (['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(event.type)) {
       const checkout = event.data.object;
       const fireGoatLink = process.env.STRIPE_FIRE_GOAT_PAYMENT_LINK_ID;
       if (isFireGoatLink(checkout, fireGoatLink)) {
         // Keep the Simplified offer out of the full-edition Encharge flows.
-        const paid = event.livemode === true && isPaidFireGoatOrder(checkout, fireGoatLink);
-        return Response.json({action: paid ? 'fire-goat-payment-confirmed' : 'ignored'});
+        if (event.livemode !== true || !isPaidFireGoatOrder(checkout, fireGoatLink)) return Response.json({action: 'ignored'});
+        const relaySecret = process.env.POWER_CALENDAR_TRIAL_INTAKE_SECRET;
+        const email = (checkout.customer_details?.email || checkout.customer_email || '').trim().toLowerCase();
+        if (!relaySecret || !/^cs_live_[A-Za-z0-9]{12,200}$/.test(checkout.id || '') || !email) throw Error('Fire Goat payment handoff is incomplete');
+        const receipt = await fetch(INTAKE_ENDPOINT, {
+          method: 'POST', headers: {'Content-Type': 'text/plain;charset=UTF-8'}, signal: AbortSignal.timeout(25000),
+          body: JSON.stringify({type: 'fire-goat-paid', secret: relaySecret, sessionId: checkout.id, email}),
+        });
+        if (!receipt.ok) throw Error('Fire Goat payment handoff unavailable');
+        const saved = await receipt.json();
+        if (saved.saved !== true || !['Accepted', 'Already submitted'].includes(saved.emailStatus)) throw Error('Fire Goat intake email needs attention');
+        return Response.json({action: 'fire-goat-payment-confirmed'});
       }
+      if (event.type !== 'checkout.session.completed') return Response.json({action: 'ignored'});
       const events = checkoutEvents(checkout);
       if (!events.length) {
         result = { action: 'ignored', reason: 'not a known product' };

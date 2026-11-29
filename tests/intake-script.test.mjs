@@ -268,3 +268,26 @@ test('open Geng Zi receipts are bounded and later sends require their milestones
   assert.equal(mails.length, 3);
   assert.deepEqual(fetched, []);
 });
+
+test('Fire Goat sends each paid order email once and requires verified intake before ready', () => {
+  const {post, tabs, mails, fetched} = sandbox();
+  const sessionId = 'cs_live_synthetic12345', email = localClockIntake.email;
+  const paid = {type:'fire-goat-paid',secret:'wk',sessionId,email};
+  const ready = {...paid,type:'fire-goat-ready',reportUrl:'https://reports.jeffseah.rocks/members/portal/reports/fire-goat-2027/',reportSha256:'a'.repeat(64)};
+  assert.equal(post({...paid,secret:'wrong'}).saved, false);
+  assert.equal(post(ready).saved, false);
+  assert.equal(post(paid).emailStatus, 'Accepted');
+  assert.equal(post(paid).emailStatus, 'Accepted');
+  assert.equal(post(ready).saved, false);
+  assert.equal(mails.length, 1);
+  assert.match(mails[0].body, /fire-goat-next\?session_id=cs_live_synthetic12345/);
+  assert.equal(post({...localClockIntake,orderOffer:'fire-goat-simplified',orderVerificationSecret:'wk',paid:true,stripeSessionId:sessionId}).saved, true);
+  assert.equal(post({...ready,email:'wrong@example.invalid'}).saved, false);
+  assert.equal(post(ready).emailStatus, 'Accepted');
+  assert.equal(post(ready).emailStatus, 'Accepted');
+  assert.equal(post({...ready,reportSha256:'b'.repeat(64)}).saved, false);
+  const [header,row] = tabs['annual-2027'].data;
+  assert.match(row[header.indexOf('status')], /^Delivered /);
+  assert.equal(mails.filter(message => message.subject === 'Your Simplified 2027 Outlook is here').length, 1);
+  assert.equal(fetched.length, 0);
+});

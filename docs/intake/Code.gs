@@ -29,7 +29,7 @@ const TAIL = ['paid', 'stripeSessionId', 'status'];
 const ANNUAL_COLUMNS = ['intakeId','subjectName','residenceCity','residenceRegion','residenceCountry','reportTimeZone','reportTimeZoneConfirmed','reportTimeZoneSource','reportTimeZoneConfirmedAt','employmentStatus','careerFocus','contextObservedAt','circumstances','focalQuestions','exclusions','birthTimeZone','birthTimeConvention','orderOffer'];
 
 function doGet() {
-  return json({ result: 'ok', annualIntakeSchemaVersion: 2, gengZiWorkflowVersion: 1, feedbackNotificationVersion: 'annual-feedback-alert-v1', feedbackFormVersions: ['annual-feedback-form-v3'] });
+  return json({ result: 'ok', annualIntakeSchemaVersion: 2, gengZiWorkflowVersion: 1, fireGoatMailVersion: 1, feedbackNotificationVersion: 'annual-feedback-alert-v1', feedbackFormVersions: ['annual-feedback-form-v3'] });
 }
 
 function doPost(e) {
@@ -44,6 +44,7 @@ function doPost(e) {
     if (data.type === 'power-calendar-trial') return savePowerCalendarTrial(data);
     if (data.type === 'geng-zi-continuation') return recordGengZiContinuation(data);
     if (data.type === 'geng-zi-portal-ready') return recordGengZiReady(data);
+    if (['fire-goat-paid', 'fire-goat-ready'].includes(data.type)) return fireGoatHandoff(data);
     if (data.type === 'annual-feedback') return annualFeedbackAlert(data);
     if (data.type === 'stripe-subscription') return stripeAlert(data);
     if (data.type === 'report-delivered') return reportDelivered(data);
@@ -306,6 +307,76 @@ function sendGengZiTransactional(sheet, rowNumber, statusColumn, step, email) {
   cell.setValue('Accepted');
 }
 
+const FIRE_GOAT_MAIL_COLUMNS = ['sessionId', 'buyerEmail', 'paymentRecordedAt', 'intakeEmailStatus', 'readyEmailStatus', 'reportUrl', 'reportSha256', 'approvalRecordedAt'];
+
+function fireGoatHandoff(data) {
+  const secret = PropertiesService.getScriptProperties().getProperty('POWER_CALENDAR_TRIAL_INTAKE_SECRET');
+  const email = String(data.email || '').trim().toLowerCase();
+  if (!secret || data.secret !== secret || !/^cs_live_[A-Za-z0-9]{12,200}$/.test(data.sessionId || '') || email.length > 254 || !GENG_ZI_EMAIL.test(email)) return json({ saved: false });
+  const ready = data.type === 'fire-goat-ready';
+  if (ready && (!/^https:\/\/reports\.jeffseah\.rocks\/members\/portal\/reports\/[a-z0-9-]+\/$/.test(data.reportUrl || '') ||
+      !/^[a-f0-9]{64}$/.test(data.reportSha256 || ''))) return json({ saved: false });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sheet = sheetFor('fire-goat-fulfilment', FIRE_GOAT_MAIL_COLUMNS.slice());
+    const [columns, ...rows] = sheet.getDataRange().getValues();
+    if (FIRE_GOAT_MAIL_COLUMNS.some(function (key, i) { return columns[i] !== key; })) throw Error('Unexpected Fire Goat fulfilment headers');
+    const index = rows.findIndex(function (row) { return row[0] === data.sessionId; });
+    if ((ready && index < 0) || (index >= 0 && rows[index][1] !== email)) return json({ saved: false });
+    const rowNumber = index < 0 ? sheet.getLastRow() + 1 : index + 2;
+    const row = rows[index] || [data.sessionId, email, new Date().toISOString(), 'Pending', '', '', '', ''];
+    if (index < 0) sheet.getRange(rowNumber, 1, 1, columns.length).setValues([row]);
+    const intake = findVerifiedFireGoatIntake(data.sessionId, email);
+    if (ready && !intake) return json({ saved: false });
+    if (ready && row[5] && (row[5] !== data.reportUrl || row[6] !== data.reportSha256)) return json({ saved: false });
+    if (ready && !row[5]) sheet.getRange(rowNumber, 6, 1, 3).setValues([[data.reportUrl, data.reportSha256, new Date().toISOString()]]);
+    const statusIndex = ready ? 4 : 3;
+    const cell = sheet.getRange(rowNumber, statusIndex + 1);
+    let status = row[statusIndex];
+    if (!ready && intake && !['Accepted', 'Sending'].includes(status)) {
+      status = 'Already submitted';
+      cell.setValue(status);
+    }
+    if (!['Accepted', 'Already submitted', 'Sending'].includes(status)) {
+      const url = ready ? data.reportUrl : 'https://www.jeffseah.rocks/fire-goat-next?session_id=' + encodeURIComponent(data.sessionId);
+      status = sendFireGoatMessage(cell, email, url, ready);
+    }
+    if (ready && status === 'Accepted') intake.setValue('Delivered ' + Utilities.formatDate(new Date(), 'Asia/Singapore', 'yyyy-MM-dd HH:mm'));
+    return json({ saved: true, emailStatus: status });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function findVerifiedFireGoatIntake(sessionId, email) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('annual-2027');
+  if (!sheet) return null;
+  const [header, ...rows] = sheet.getDataRange().getValues();
+  const index = rows.findIndex(function (row) {
+    return row[header.indexOf('stripeSessionId')] === sessionId && row[header.indexOf('orderOffer')] === 'fire-goat-simplified' &&
+      String(row[header.indexOf('email')]).trim().toLowerCase() === email;
+  });
+  return index < 0 ? null : sheet.getRange(index + 2, header.indexOf('status') + 1);
+}
+
+function sendFireGoatMessage(cell, email, url, ready) {
+  const subject = ready ? 'Your Simplified 2027 Outlook is here' : 'Your 2027 Outlook: one step left';
+  const message = ready ? 'Your personal Outlook is ready in your private portal. Sign in using the email you used to buy it.' :
+    'Thanks for ordering your 2027 Outlook. Send me your birth details and one question or decision you’d like the report to focus on. If you don’t know your birth time, the form has an option for that.';
+  const label = ready ? 'Open my 2027 Outlook' : 'Send my report details';
+  cell.setValue('Sending');
+  SpreadsheetApp.flush();
+  try {
+    MailApp.sendEmail({to: email, name: 'Jeffery Seah', replyTo: 'coaching@jeffseah.rocks', subject, body: 'Hi,\n\n' + message + '\n\n' + label + '\n' + url + '\n\nJeff'});
+  } catch {
+    cell.setValue('Needs retry');
+    return 'Needs retry';
+  }
+  cell.setValue('Accepted');
+  return 'Accepted';
+}
+
 // New monthly subscription, posted by /api/stripe-webhook (lib/signup-alert.mjs) once Stripe
 // confirms it. Logged to its own tab and emailed, so a subscriber who never submits /welcome is
 // still noticed. The endpoint is public, so only well-formed Stripe ids are accepted.
@@ -373,9 +444,10 @@ function reportDelivered(data) {
   const header = values[0];
   const emailCol = header.indexOf('email');
   const statusCol = header.indexOf('status');
+  const offerCol = header.indexOf('orderOffer');
   let rowIndex = -1;
   for (let i = values.length - 1; i >= 1; i--) {
-    if (String(values[i][emailCol]).trim().toLowerCase() === email) { rowIndex = i; break; }
+    if (values[i][offerCol] !== 'fire-goat-simplified' && String(values[i][emailCol]).trim().toLowerCase() === email) { rowIndex = i; break; }
   }
   if (rowIndex < 0) return json({ result: 'error', error: 'unknown client' });
   const stamp = Utilities.formatDate(new Date(), 'Asia/Singapore', 'yyyy-MM-dd HH:mm');
