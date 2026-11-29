@@ -1,13 +1,14 @@
 import {submitAnnualIntake} from './annual-intake.mjs';
 import {validateAnnualIntake} from '../js/annual-intake.mjs';
 import {FIRE_GOAT_OFFER, readFireGoatOrder} from '../lib/fire-goat-order.mjs';
+import {liveIntakeReady} from '../lib/launch-intake.mjs';
 
 const reply = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store'}});
 
-export function GET() {
+export async function GET() {
   const { FIRE_GOAT_CHECKOUT_URL: checkout, STRIPE_FIRE_GOAT_PAYMENT_LINK_ID: linkId, STRIPE_FIRE_GOAT_READ_KEY, STRIPE_API_KEY, POWER_CALENDAR_TRIAL_INTAKE_SECRET } = process.env;
   if (!/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(checkout || '') ||
-      !/^plink_[A-Za-z0-9]+$/.test(linkId || '') || !(STRIPE_FIRE_GOAT_READ_KEY || STRIPE_API_KEY) || !POWER_CALENDAR_TRIAL_INTAKE_SECRET) return reply({ checkout: null });
+      !/^plink_[A-Za-z0-9]+$/.test(linkId || '') || !(STRIPE_FIRE_GOAT_READ_KEY || STRIPE_API_KEY) || !await liveIntakeReady(POWER_CALENDAR_TRIAL_INTAKE_SECRET)) return reply({ checkout: null });
   return reply({ checkout });
 }
 

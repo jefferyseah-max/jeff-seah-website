@@ -1,7 +1,13 @@
 import { INTAKE_ENDPOINT } from '../lib/signup-alert.mjs';
+import { liveIntakeReady } from '../lib/launch-intake.mjs';
 
 const reply = (data, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 const text = (value, limit) => typeof value === 'string' ? value.trim().slice(0, limit + 1) : '';
+
+export async function GET() {
+  const ready = await liveIntakeReady(process.env.POWER_CALENDAR_TRIAL_INTAKE_SECRET);
+  return reply({ ready }, ready ? 200 : 503);
+}
 
 export function trialDetails(input) {
   const name = text(input.name, 100);
