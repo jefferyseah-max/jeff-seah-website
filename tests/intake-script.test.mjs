@@ -37,7 +37,7 @@ function sandbox({ key = 'wk', enchargeCode = 200, rows = {}, properties = {} } 
   Object.keys(rows).forEach(makeSheet);
   const ctx = {
     console: {log() {},error() {}},
-    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => tabs[n] || null, insertSheet: makeSheet }) },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => tabs[n] || null, insertSheet: makeSheet }), flush() {} },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     MailApp: { sendEmail: m => mails.push(m) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: name => properties[name] ?? key }) },
@@ -217,4 +217,23 @@ test('Geng Zi queues one continuation, gates T2 on owner verification, and sends
     ['owner@example.invalid', 'geng-zi-continuation-confirmed'],
   ]);
   assert.doesNotMatch(JSON.stringify(fetched), /1990-05-13|Singapore|cus_example|sub_example/);
+});
+
+test('Geng Zi transactional receipts send to the approved address once across request IDs', () => {
+  const { post, tabs, fetched, mails } = sandbox({ properties: {
+    GENG_ZI_EMAIL_ENABLED: 'enabled', GENG_ZI_EMAIL_CHANNEL: 'transactional', GENG_ZI_PILOT_EMAILS: 'owner@example.invalid',
+  } });
+  const intake = { type: 'power-calendar-trial', secret: 'wk', requestId: 'aabbccdd-1234-4abc-8123-123456789abc',
+    name: 'Synthetic Lead', email: 'owner@example.invalid', birthDate: '1990-05-13', birthCity: 'Singapore', marketingConsent: false };
+  assert.equal(post(intake).saved, true);
+  assert.equal(post(intake).saved, true);
+  assert.equal(post({ ...intake, requestId: 'aabbccdd-1234-4abc-8123-123456789abd' }).saved, true);
+  assert.equal(post({ ...intake, requestId: 'aabbccdd-1234-4abc-8123-123456789abe', email: 'outside@example.invalid' }).saved, true);
+  assert.equal(mails.length, 1);
+  assert.equal(mails[0].to, 'owner@example.invalid');
+  assert.equal(mails[0].replyTo, 'coaching@jeffseah.rocks');
+  assert.doesNotMatch(mails[0].body, /1990-05-13|Synthetic Lead/);
+  assert.deepEqual(fetched, []);
+  const [header, ...rows] = tabs['power-calendar-trial-leads'].data;
+  assert.deepEqual(rows.map(row => row[header.indexOf('t1Status')]), ['Accepted', 'Duplicate email', 'Pending']);
 });
