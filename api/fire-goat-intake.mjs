@@ -42,6 +42,7 @@ export async function POST(request) {
   };
   try {
     validateAnnualIntake(intake);
+    if (intake.focalQuestions.length !== 1) throw Error('Expected one focus question');
   } catch {
     return reply({error: 'Please check your form details.'}, 400);
   }

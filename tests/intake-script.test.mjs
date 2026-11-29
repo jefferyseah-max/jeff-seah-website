@@ -167,3 +167,21 @@ test('local-clock orders save blank location fields and retry without duplicate 
   assert.equal(saved.reportTimeZoneSource,'local-clock-policy');assert.equal(saved.reportTimeZoneConfirmed,false);assert.equal(saved.residenceCity,'');assert.equal(saved.edition,'simplified');assert.equal(s.mails.length,1);
   const operator=sandbox();operator.ctx.Utilities.getUuid=()=>crypto.randomUUID();operator.ctx.annualLocalClockSelfTest();assert.equal(operator.tabs['annual-2027-qa'].data.length,2);assert.equal(operator.mails.length,0);assert.equal(operator.fetched.length,0);
 });
+
+test('no-card calendar trial saves one private lead and avoids report CRM', () => {
+  const {post,tabs,fetched,mails} = sandbox();
+  const detail = { type:'power-calendar-trial', secret:'wk', requestId:'aabbccdd-1234-4abc-8123-123456789abc',
+    name:'Synthetic Lead', email:'calendar@example.invalid', birthDate:'1990-05-13', birthTime:'',
+    birthTimeUnknown:true, birthCity:'Singapore', gender:'female', source:'fire_goat_footer', marketingConsent:false };
+  assert.equal(post({...detail,secret:'invalid'}).saved, false);
+  assert.equal(Object.keys(tabs).length, 0);
+  assert.equal(post(detail).saved, true);
+  assert.equal(post(detail).saved, true);
+  assert.equal(post({...detail,marketingConsent:true}).saved, false);
+  assert.equal(tabs['power-calendar-trial-leads'].data.length, 2);
+  const [headers,row] = tabs['power-calendar-trial-leads'].data;
+  assert.equal(row[headers.indexOf('marketingConsent')], false);
+  assert.equal(row[headers.indexOf('status')], 'New');
+  assert.deepEqual(fetched, []);
+  assert.deepEqual(mails, []);
+});

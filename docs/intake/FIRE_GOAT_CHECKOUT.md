@@ -13,3 +13,9 @@ The confirmation page checks the Checkout Session with Stripe before opening int
 The intake Apps Script change appends `orderOffer` by header, preserves existing rows and skips the full-edition CRM intake flow for the Simplified offer. Without the latest Apps Script deployed, classify orders against the Stripe Payment Link ID using `stripeSessionId` in the existing intake row before publishing the Simplified edition. The previous Apps Script still sends its generic intake CRM event. Confirm whether the payer already has a full-edition buyer tag before relying on that older deployment. Operator notes from the optional Olares watcher report the new marker after the watcher is updated. Only deliver the Simplified edition for this order.
 
 2026-11-29: Added the verified success route, server checks and regression coverage for the SGD 38 offer.
+
+### Separate no-card Power Calendar trial
+
+Both Fire Goat acquisition buttons open /power-calendar-trial. Local and Vercel previews do not submit data. Before enabling the production funnel, deploy the updated Apps Script and set the same POWER_CALENDAR_TRIAL_INTAKE_SECRET in the Apps Script properties and Vercel. Verify one operator-approved synthetic submission end to end. Check the private power-calendar-trial-leads intake tab. No lead goes to the annual buyer CRM flow.
+
+Grant the requested 30 days of calendar access manually, beginning when access is ready. Use only leads who opted in to future offers for marketing. Keep birth details in the private intake tab. Any SGD17 monthly subscription requires a separate live Stripe link and an explicit checkout by the customer.

@@ -35,6 +35,7 @@ function doGet() {
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
+    if (data.type === 'power-calendar-trial') return savePowerCalendarTrial(data);
     if (data.type === 'annual-feedback') return annualFeedbackAlert(data);
     if (data.type === 'stripe-subscription') return stripeAlert(data);
     if (data.type === 'report-delivered') return reportDelivered(data);
@@ -80,6 +81,38 @@ function doPost(e) {
       MailApp.sendEmail(NOTIFY_EMAIL, 'jeffseah.rocks intake ERROR', String(err && err.stack || err));
     } catch (alertError) { console.error('Intake error notification failed', String(alertError)); }
     return json({ result: 'error', error: String(err) });
+  }
+}
+
+// Lead requests are separate from paid report buyers and existing card-based trials.
+function savePowerCalendarTrial(data) {
+  const secret = PropertiesService.getScriptProperties().getProperty('POWER_CALENDAR_TRIAL_INTAKE_SECRET');
+  if (!secret || data.secret !== secret || !/^[a-f0-9-]{36}$/i.test(data.requestId || '')) return json({ saved: false });
+
+  const fields = ['requestId', 'name', 'email', 'birthDate', 'birthTime', 'birthTimeUnknown', 'birthCity', 'gender', 'source', 'marketingConsent'];
+  const columns = ['receivedAt'].concat(fields, ['status']);
+  const details = fields.map(function (field) { return clean(data[field]); });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sheet = sheetFor('power-calendar-trial-leads', columns);
+    const rows = sheet.getDataRange().getValues();
+    if (columns.some(function (field, index) { return rows[0][index] !== field; })) throw Error('Unexpected Power Calendar trial headers');
+    const duplicate = rows.slice(1).find(function (row) { return row[1] === data.requestId; });
+    if (duplicate) {
+      const matches = details.every(function (value, index) { return String(duplicate[index + 1]) === String(value); });
+      return json({ saved: matches, requestId: data.requestId });
+    }
+    const rowNumber = sheet.getLastRow() + 1;
+    const target = sheet.getRange(rowNumber, 1, 1, columns.length);
+    const row = [new Date().toISOString()].concat(details, ['New']);
+    target.setNumberFormat('@');
+    target.setValues([row]);
+    const stored = target.getValues()[0];
+    if (row.some(function (value, index) { return String(stored[index]) !== String(value); })) throw Error('Power Calendar trial could not be verified');
+    return json({ saved: true, requestId: data.requestId });
+  } finally {
+    lock.releaseLock();
   }
 }
 
