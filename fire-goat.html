@@ -288,6 +288,19 @@
     @media (max-width: 420px) { .xo-card { padding: 32px 20px 18px; } .xo-title { font-size: 2rem; } }
     @media (max-width: 350px) { .xo-card { padding: 30px 14px 20px; } }
     @media (prefers-reduced-motion: reduce) { .xo-backdrop, .xo-card { transition: none; } }
+    .black-friday-offer {
+      margin-top: 1.5rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 1rem;
+      background: rgba(212, 175, 55, 0.07);
+    }
+    .black-friday-countdown {
+      margin-top: 0.45rem;
+      color: #f8dda0;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
   </style>
 
   <!-- Self-hosted, so no third-party host sits on the paint path. Deferred scripts run in order once the page
@@ -756,9 +769,14 @@
               <p class="mt-2 text-base text-ash">One payment. No subscription.</p>
               <p class="mt-1 text-base text-ash">Refundable, less the payment processing fee, until you send your birth details. After that, the work has begun. <a href="/terms#refunds" class="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">Refund terms</a></p>
 
+              <div class="black-friday-offer" data-black-friday-offer hidden>
+                <p class="font-bold text-gold">Black Friday pricing ends <time datetime="2026-12-06">6 Dec 2026</time></p>
+                <p class="text-sm text-ivory/85">Save S$20 now. Price rises to S$58 on 7 Dec.</p>
+                <p class="black-friday-countdown" role="timer" aria-live="off" data-black-friday-countdown></p>
+              </div>
               <button type="button" disabled data-outlook-tier="simplified"
-                      class="btn-ember mt-8 flex w-full items-center justify-center rounded-full px-4 py-5 text-base font-extrabold tracking-wide">
-                Checkout opens soon
+                      class="btn-ember mt-3 flex w-full items-center justify-center rounded-full px-4 py-5 text-base font-extrabold tracking-wide">
+                Checkout opens soon · S$38
               </button>
               <p class="mt-3 text-center text-base text-ivory/85">Your private Simplified report arrives within 7 days of receiving your birth details.</p>
 
