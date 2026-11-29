@@ -36,8 +36,10 @@ function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
     if (data.type === 'geng-zi-probe') {
-      const secret = PropertiesService.getScriptProperties().getProperty('POWER_CALENDAR_TRIAL_INTAKE_SECRET');
-      return json({ authorized: Boolean(secret && secret === data.secret) });
+      const props = PropertiesService.getScriptProperties();
+      const secret = props.getProperty('POWER_CALENDAR_TRIAL_INTAKE_SECRET');
+      if (!secret || secret !== data.secret) return json({ authorized: false });
+      return json({ authorized: true, publicTransactionalEmail: gengZiPublicTransactional(props) });
     }
     if (data.type === 'power-calendar-trial') return savePowerCalendarTrial(data);
     if (data.type === 'geng-zi-continuation') return recordGengZiContinuation(data);
@@ -102,6 +104,8 @@ const GENG_ZI_TAB = 'power-calendar-trial-leads';
 const GENG_ZI_INTAKE = ['receivedAt', 'requestId', 'name', 'email', 'birthDate', 'birthTime', 'birthTimeUnknown', 'birthCity', 'gender', 'source', 'marketingConsent', 'status'];
 const GENG_ZI_HANDOFF = ['portalEmail', 'portalVerifiedAt', 'stripeCustomerId', 'continuationSessionId', 'stripeSubscriptionId', 'nextCalendarStatus', 't1Status', 't2Status', 't6Status'];
 const GENG_ZI_ID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+const GENG_ZI_EMAIL = /^[a-z0-9][^\s@,;<>"()\\:]*@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,63}$/i;
+const GENG_ZI_DAILY_RECEIPT_LIMIT = 40;
 
 function gengZiSheet() {
   return sheetFor(GENG_ZI_TAB, GENG_ZI_INTAKE.slice(), GENG_ZI_HANDOFF);
@@ -219,23 +223,29 @@ function syncGengZiPilotHandoffs() {
 function syncGengZiEmail(sheet, columns, row, rowNumber, step) {
   const get = function (key) { return String(row[columns.indexOf(key)] || '').trim(); };
   const statusColumn = columns.indexOf(step + 'Status') + 1;
-  if (['Accepted', 'Sending', 'Duplicate email'].includes(get(step + 'Status'))) return;
+  if (get('status') === 'QA complete' || ['Accepted', 'Sending', 'Duplicate email'].includes(get(step + 'Status'))) return;
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty('GENG_ZI_EMAIL_ENABLED') !== 'enabled') return;
   if (step === 't2' && !get('portalVerifiedAt')) return;
   if (step === 't6' && !get('continuationSessionId')) return;
   const email = get(step === 't1' ? 'email' : 'portalEmail').toLowerCase();
+  if (email.length > 254 || !GENG_ZI_EMAIL.test(email)) return;
   const allowed = (props.getProperty('GENG_ZI_PILOT_EMAILS') || '').toLowerCase().split(/[\s,]+/);
-  if (!email || !allowed.includes(email)) return;
+  const publicTransactional = gengZiPublicTransactional(props);
+  if (!publicTransactional && !allowed.includes(email)) return;
   if (props.getProperty('GENG_ZI_EMAIL_CHANNEL') === 'transactional') {
     if (step === 't1') {
       const emailColumn = columns.indexOf('email'), stateColumn = columns.indexOf('status');
       const priorSend = sheet.getDataRange().getValues().some(function (other, index) {
-        return index > 0 && index + 1 !== rowNumber && String(other[emailColumn]).trim().toLowerCase() === email &&
+        return index > 0 && index + 1 !== rowNumber && gengZiEmailKey(other[emailColumn]) === gengZiEmailKey(email) &&
           other[stateColumn] !== 'QA complete' && ['Accepted', 'Sending'].includes(other[statusColumn - 1]);
       });
       if (priorSend) {
         sheet.getRange(rowNumber, statusColumn).setValue('Duplicate email');
+        return;
+      }
+      if (publicTransactional && !reserveGengZiPublicReceipt(props)) {
+        sheet.getRange(rowNumber, statusColumn).setValue('Deferred (daily limit)');
         return;
       }
     }
@@ -251,6 +261,29 @@ function syncGengZiEmail(sheet, columns, row, rowNumber, step) {
     sheet.getRange(rowNumber, statusColumn).setValue('Needs retry');
     console.error('Geng Zi notification needs retry', get('requestId'), step);
   }
+}
+
+function gengZiPublicTransactional(props) {
+  return props.getProperty('GENG_ZI_EMAIL_ENABLED') === 'enabled' &&
+    props.getProperty('GENG_ZI_EMAIL_CHANNEL') === 'transactional' && props.getProperty('GENG_ZI_PUBLIC_EMAILS') === 'enabled';
+}
+
+function gengZiEmailKey(value) {
+  const email = String(value || '').trim().toLowerCase();
+  const [local, domain] = email.split('@');
+  if (domain !== 'gmail.com' && domain !== 'googlemail.com') return email;
+  return local.split('+')[0].replace(/\./g, '') + '@gmail.com';
+}
+
+// Called under the intake lock. Reserve attempts before invoking the mail service.
+function reserveGengZiPublicReceipt(props) {
+  const key = 'GENG_ZI_DAILY_RECEIPTS';
+  const today = Utilities.formatDate(new Date(), 'Asia/Singapore', 'yyyy-MM-dd');
+  const [date, savedCount] = (props.getProperty(key) || '').split(':');
+  const count = date === today ? Number(savedCount) : 0;
+  if (!Number.isSafeInteger(count) || count >= GENG_ZI_DAILY_RECEIPT_LIMIT || MailApp.getRemainingDailyQuota() <= 10) return false;
+  props.setProperty(key, today + ':' + (count + 1));
+  return true;
 }
 
 function sendGengZiTransactional(sheet, rowNumber, statusColumn, step, email) {

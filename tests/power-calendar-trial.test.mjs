@@ -13,4 +13,6 @@ test('trial intake validates birth details and keeps marketing consent optional'
   assert.equal(trialDetails({ ...request, marketingConsent: true }).marketingConsent, false);
   assert.throws(() => trialDetails({ ...request, consent: false }));
   assert.throws(() => trialDetails({ ...request, birthDate: '1990-02-30' }));
+  assert.throws(() => trialDetails({ ...request, email: 'first@example.com,second@example.com' }));
+  assert.throws(() => trialDetails({ ...request, email: 'first,second@example.com' }));
 });
