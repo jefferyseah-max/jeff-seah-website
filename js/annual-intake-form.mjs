@@ -25,7 +25,7 @@ form.addEventListener('submit',async event=>{
     previousSignature=signature;pendingPayload=payload;
     button.disabled=true;button.textContent='Saving...';
     const path = fireGoat ? '/api/fire-goat-intake' : '/api/annual-intake';
-    const request = fireGoat ? {action: 'submit', sessionId: payload.stripeSessionId, intake: payload} : payload;
+    const request = fireGoat ? {action: 'submit', sessionId: form.dataset.sessionId, intake: payload} : payload;
     const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:AbortSignal.timeout(40000)});
     const receipt=await response.json();
     if(!response.ok||receipt.result!=='success'||receipt.saved!==true||receipt.intakeId!==payload.intakeId||receipt.intakeSchemaVersion!==2)throw Error((fireGoat && receipt.error) || 'We could not confirm that your details were saved. Please retry.');

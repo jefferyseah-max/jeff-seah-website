@@ -1,6 +1,18 @@
-const sessionId = new URLSearchParams(location.search).get('session_id') || '';
+const url = new URL(location.href);
+const sessionId = url.searchParams.get('session_id') || history.state?.fireGoatSessionId || '';
 const status = document.getElementById('paymentStatus');
 const form = document.getElementById('intakeForm');
+if (url.searchParams.has('session_id')) {
+  url.searchParams.delete('session_id');
+  history.replaceState({fireGoatSessionId: sessionId}, '', url);
+}
+
+function recordAfterMeasurementLoads(receipt) {
+  const script = document.createElement('script');
+  script.src = '/js/measure.js';
+  script.onload = () => recordPurchase(receipt);
+  document.head.append(script);
+}
 
 function recordPurchase(receipt) {
   if (!receipt.live) return;
@@ -28,8 +40,11 @@ try {
   const receipt = await response.json();
   if (!response.ok || receipt.verified !== true) throw Error(receipt.error || 'We could not verify payment.');
   status.textContent = receipt.live ? 'Payment confirmed. Please enter your report details below.' : 'Test payment verified. Intake is disabled for test payments.';
-  if (receipt.live) form.removeAttribute('hidden');
-  recordPurchase(receipt);
+  if (receipt.live) {
+    form.dataset.sessionId = sessionId;
+    form.removeAttribute('hidden');
+    recordAfterMeasurementLoads(receipt);
+  }
 } catch (error) {
   status.textContent = error.message || 'Payment verification is temporarily unavailable. Please retry.';
 }
