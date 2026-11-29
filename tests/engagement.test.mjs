@@ -12,10 +12,10 @@ test('ingestion accepts only known events and drops private or arbitrary propert
  assert.equal(cleanEvent({...event,source:'email@example.invalid'}).source,'direct');
  assert.deepEqual(cleanEvent({...event,data:{percent:101,active_seconds:-1,seconds:Infinity}}).data,{});
 });
-function browser(search=''){
+function browser(search='', pathname='/2027', hostname='www.jeffseah.rocks'){
  let now=0;const listeners={},documentListeners={},intervals=[],requests=[];
  const document={hidden:false,documentElement:{scrollHeight:2000},addEventListener:(name,fn)=>documentListeners[name]=fn,querySelectorAll:()=>[]};
- const context={location:{pathname:'/2027',search},navigator:{webdriver:false},crypto:{randomUUID:()=>visit},URLSearchParams,URL,
+ const context={location:{pathname,hostname,search},navigator:{webdriver:false},crypto:{randomUUID:()=>visit},URLSearchParams,URL,
   localStorage:{getItem:()=>null},matchMedia:()=>({matches:false}),performance:{now:()=>now},document,
   scrollY:0,innerHeight:1000,Date,Number,Math,JSON,console,fetch:async(url,options)=>{requests.push(JSON.parse(options.body));return {ok:true};},
   addEventListener:(name,fn)=>listeners[name]=fn,setInterval:(fn,ms)=>intervals.push({fn,ms})};context.window=context;
@@ -52,4 +52,27 @@ test('guide analytics keep pages separate and accept fixed feature and link labe
  assert.equal(cleanEvent({...event,page:'not-allowed'}),null);
  assert.deepEqual(cleanEvent({...event,page:'tongshu-guide',name:'Feature viewed',data:{feature:'saved-dates',trigger:'next'}}).data,{trigger:'next',feature:'saved-dates'});
  assert.equal(cleanEvent(event).page,undefined);
+});
+
+test('Fire Goat sends separately reportable time, scroll, and the live checkout redirect click',()=>{
+ assert.equal(browser('', '/fire-goat', 'preview.vercel.app').requests.length,0);
+ assert.equal(browser('?noanalytics=1', '/fire-goat').requests.length,0);
+ assert.equal(browser('', '/fire-goat-next').requests.length,0);
+ const b=browser('', '/fire-goat');
+ b.advance(32);
+ b.context.scrollY=800;
+ b.listeners.scroll();
+ const click=href=>b.documentListeners.click({target:{closest:()=>({
+   getAttribute:key=>({href,'data-outlook-tier':'simplified'})[key]||null,
+ })}});
+ click('');
+ click('#order');
+ click('/api/fire-goat-intake?checkout=1');
+ b.listeners.pagehide();
+ const events=b.events().map(cleanEvent);
+ assert.ok(events.every(event=>event?.page==='fire-goat'));
+ assert.equal(events.filter(event=>event.name==='Page visit').length,1);
+ assert.deepEqual(events.find(event=>event.name==='Engagement').data,{max_scroll:80,active_seconds:32});
+ assert.deepEqual(events.filter(event=>event.name==='Checkout').map(event=>event.data),[{placement:'simplified'}]);
+ assert.doesNotMatch(JSON.stringify(events),/fire-goat-intake/);
 });

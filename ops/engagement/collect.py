@@ -72,12 +72,12 @@ def report(days, page='2027'):
         'visits_30_seconds':sum(value>=30 for value in times),
         'visits_50_percent_scroll':sum(value['max_scroll']>=50 for value in visits.values()),
         'limits':['Browser observations, not unique people or verified purchases. Ad blockers, offline exits and the 60-second inactivity cutoff can undercount.',
-                  'Trial checkout means a button click. Confirm completed signups separately against signed Stripe records and existing signup-source tags.']},indent=2))
+                  'Checkout events count clicks. Confirm completed orders and trial signups separately against signed Stripe records.']},indent=2))
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--report',action='store_true')
     parser.add_argument('--days',type=int,default=7,choices=range(1,91))
-    parser.add_argument('--page',choices=['2027','portal-guide','tongshu-guide'],default='2027')
+    parser.add_argument('--page',choices=['2027','fire-goat','portal-guide','tongshu-guide'],default='2027')
     args=parser.parse_args()
     report(args.days,args.page) if args.report else collect()

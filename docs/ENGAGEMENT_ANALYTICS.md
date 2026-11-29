@@ -20,13 +20,17 @@ python3 /home/olares/jeffseah-engagement/collect.py --report --days 7
 
 The collector runs every minute through `jeffseah-engagement.timer`, with `OnFailure` and heartbeat registration. Its private settings and SQLite database are under `/home/olares/jeffseah-engagement/`, mode 600 inside a mode-700 directory. The report is retrieved over SSH, not published on the website. `received_at` is server receipt time; buffered events can arrive later than the actual interaction.
 
+## Fire Goat landing page
+
+The shared tracker sends page visits, active-time and scroll milestones, and clicks on the Simplified Edition checkout link. Events use the `fire-goat` page key, so the `/2027` report stays separate. Preview hosts are excluded. To read the private report, run `python3 /home/olares/jeffseah-engagement/collect.py --report --days 7 --page fire-goat` on Olares.
+
 ## Portal and Tongshu guides
 
 The `/portal-guide` and `/tongshu-guide` pages use `js/portal-guide-analytics.js`. They record anonymous visits, cumulative active time, scroll milestones, fixed-label link clicks, opened help, selected feature explanations and native-player video starts/playback-position milestones. The video remains hosted on Publit.io; native HTML video controls allow measurement without guessing cross-origin iframe messages. English captions use the approved V4 narration timing.
 
 Guide tracking runs only on the two production hostnames, never localhost, Vercel previews, `?noanalytics=1` or automated browser visits. Source/campaign values are bounded labels. Fixed targets and placements identify portal buttons, feature links and screenshot links without collecting destination URLs, emails or codes. Counts are page visits and clicks, not unique people, successful sign-ins or proof that someone watched continuously.
 
-The sanitizer accepts only the `2027`, `portal-guide` and `tongshu-guide` page keys. Missing keys remain legacy `2027`. The collector adds a `page` column to the existing SQLite database with the same default, preserving historical records. Reports filter by page; the default 2027 report never mixes in guide traffic. No new timer, service, secret or public analytics dashboard is introduced.
+The sanitizer accepts only the `2027`, `fire-goat`, `portal-guide` and `tongshu-guide` page keys. Missing keys remain legacy `2027`. The collector adds a `page` column to the existing SQLite database with the same default, preserving historical records. Reports filter by page; the default 2027 report never mixes in guide traffic. No new timer, service, secret or public analytics dashboard is introduced.
 
 Retrieve guide reports privately on Olares with `python3 /home/olares/jeffseah-engagement/collect.py --report --days 7 --page portal-guide`, or use `--page tongshu-guide`. Jeff can request these reports in chat. Actual collection begins only after release; local previews have no production counts.
 
