@@ -119,6 +119,25 @@ test('route sends no alert for events it ignores', async () => {
   } finally { globalThis.fetch = realFetch; }
 });
 
+test('Geng Zi continuation stays outside legacy billing and email workflows', async () => {
+  const realFetch = globalThis.fetch;
+  try {
+    await withEnv({ STRIPE_API_KEY: 'rk_test', STRIPE_WEBHOOK_SECRET: secret, TRIAL_ORDER_AUTOSTART_ENABLED: 'enabled' }, async () => {
+      const urls = fakeBackends();
+      for (const type of ['checkout.session.completed', 'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted']) {
+        const body = JSON.stringify({
+          ...event, type, livemode: true,
+          data: { object: { ...event.data.object, livemode: true, metadata: { offer: 'geng-zi-calendar-sgd17' } } },
+        });
+        const result = await POST(request(body, sign(body)));
+        assert.equal(result.status, 200);
+        assert.deepEqual(await result.json(), { action: 'ignored', reason: 'Geng Zi continuation' });
+      }
+      assert.equal(urls.length, 0);
+    });
+  } finally { globalThis.fetch = realFetch; }
+});
+
 test('calendar route preserves billing, emails original trial end, and retries failed alerts', async () => {
   const realFetch = globalThis.fetch;
   try {

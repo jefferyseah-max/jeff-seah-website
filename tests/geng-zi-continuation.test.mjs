@@ -29,12 +29,15 @@ test('Checkout requests a fixed first bill and declines an unverified charge or 
     assert.equal(request.body.get('subscription_data[billing_cycle_anchor]'), String(FIRST_BILL));
     assert.equal(request.body.get('subscription_data[proration_behavior]'), 'none');
     assert.equal(request.body.get('payment_method_collection'), 'always');
+    assert.equal(request.body.get('allowed_payment_method_types[0]'), 'card');
+    assert.equal(request.headers['Stripe-Version'], '2026-09-30.endive');
     assert.equal(request.body.get('line_items[0][price]'), priceId);
     assert.equal(request.body.get('customer'), customerId);
     assert.ok(Number(request.body.get('expires_at')) <= FIRST_BILL);
     return Response.json({
       status: 'open', client_reference_id: trialId, metadata: { offer: 'geng-zi-calendar-sgd17' },
-      expires_at: Number(request.body.get('expires_at')), amount_total: sessionTotal, url,
+      expires_at: Number(request.body.get('expires_at')), amount_total: sessionTotal,
+      currency: 'sgd', payment_method_types: ['card'], url,
     });
   };
   assert.deepEqual(await openContinuation({ ...context, fetchImpl }), { status: 'checkout', url });
