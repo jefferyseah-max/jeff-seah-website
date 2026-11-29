@@ -53,10 +53,11 @@ if (button && location.hostname === 'www.jeffseah.rocks') {
       link.href = checkout;
       link.className = button.className;
       link.dataset.outlookTier = 'simplified';
-      link.textContent = 'Get my 2027 Outlook · S$38';
+      link.textContent = button.textContent.trim();
       button.replaceWith(link);
     }
   } catch {
     // Keep the fallback button disabled while checkout configuration is unavailable.
   }
+  if (button.isConnected) document.querySelector('[data-checkout-status]').hidden = false;
 }

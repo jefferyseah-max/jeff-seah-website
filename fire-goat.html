@@ -442,7 +442,7 @@
 
           <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center" data-anim="hero">
             <a href="#order-price" class="btn-ember inline-flex shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full px-6 py-4 text-base font-extrabold tracking-wide sm:px-8" x-data>
-              <span>Get my 2027 Outlook</span>
+              <span>Get my 2027 roadmap</span>
               <span class="opacity-40">·</span>
               <span>S$38</span>
             </a>
@@ -453,7 +453,7 @@
           </div>
 
           <p class="mt-7 max-w-xl text-lg leading-relaxed text-ivory/85 sm:text-xl" data-anim="hero">
-            A private written web report on your 2027, the Ding Wei Fire Goat year, calculated from your birth date, time and place. Month by month, it shows when to act, when to prepare and when to pause.
+            Bring the decision you keep coming back to, whether it’s a career move, a launch, or a major commitment. Your personal Fire Goat Outlook shows which months support a move, where to prepare first, and when it may pay to wait.
           </p>
 
           <!-- One reader line by the first button. Exact sentence from data/annual-2027-testimonials.json (Don); remove it here if that entry is ever withdrawn. -->
@@ -488,7 +488,7 @@
           <p class="font-mono text-[13px] uppercase tracking-[0.24em] text-gold" style="margin:0 0 14px;text-align:center">Sample report · 28 seconds</p>
           <div class="sample-frame">
             <video data-sample-video muted loop playsinline preload="none"
-                   data-src="/media/2027/juniper-2027-sample-teaser-v2.mp4" data-poster="/media/2027/juniper-2027-sample-teaser-v2-poster.jpg"
+                   data-src="/media/2027/fire-goat-sample-teaser.mp4" data-poster="/media/2027/juniper-2027-sample-teaser-v2-poster.jpg"
                    aria-label="28-second animated sample of a 2027 Annual Outlook for a fictional client"></video>
           </div>
             <button type="button" class="sample-sound focus-ring" data-sample-sound aria-pressed="false">
@@ -664,13 +664,13 @@
                   <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.3"/></svg>
                 </span>
                 <div>
-                  <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-gold">The missing core · Day Pillar</p>
-                  <p class="text-base text-ash">Two of your eight characters read. Six to go.</p>
+                  <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-gold">Your personal timing</p>
                 </div>
               </div>
               <p class="mt-4 font-display text-[1.45rem] leading-snug text-ivory sm:text-2xl">
-                <em>Your Day Pillar holds your personal core and relationship timing. See your exact 12-month map in the 2027 Outlook.</em>
+                <em>Spotting a clash is the first step.</em>
               </p>
+              <p class="mt-2 text-base leading-relaxed text-ivory/85">Your Outlook shows which months deserve a closer look, what to watch for when friction builds, and how to adjust your plans.</p>
 
               <!-- Locked map: shimmer only, no invented scores. -->
               <div class="mt-5 grid grid-cols-6 gap-1.5 sm:grid-cols-12" aria-hidden="true">
@@ -681,7 +681,7 @@
                   </div>
                 </template>
               </div>
-              <p class="mt-2 text-[13px] text-ash">Feb 2027 to Jan 2028, month by month, calculated from your full chart.</p>
+              <p class="mt-2 text-[13px] text-ash">Feb 2027 to Jan 2028, mapped month by month against your birth chart.</p>
 
               <a href="#order" class="btn-ember mt-5 flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-4 text-base font-extrabold tracking-wide sm:gap-3 sm:px-6">
                 <span class="sm:hidden">Unlock my map</span><span class="hidden sm:inline">Unlock my 12-month map</span>
@@ -691,7 +691,7 @@
             </article>
 
             <p class="text-center text-[15px] leading-relaxed text-ash" x-cloak x-show="animal !== null || season !== null">
-              Animal and season are two of the eight characters in a birth chart. The other six, including your Day Pillar, decide how these contacts actually land for you. Season dates follow the solar terms and shift by a day from year to year.
+              This free check uses your birth animal and season. Your personal roadmap reads these patterns against your birth chart. Season dates follow the solar terms and shift by a day from year to year.
             </p>
           </div>
         </div>
@@ -804,7 +804,7 @@
         <h2 class="mt-3 font-display text-[2.7rem] font-light leading-[1.02] text-ivory sm:text-6xl">
           Your 2027, <em class="text-gold">mapped before it opens.</em>
         </h2>
-        <p class="mt-5 text-lg text-ivory/85">One report, calculated from your full birth chart, written for you alone. You read it once in twenty minutes and use the tables all year.</p>
+        <p class="mt-5 text-lg text-ivory/85">Make a plan for the decision that matters most to you. Then use your roadmap throughout the year to decide what to act on, what to prepare, and what can wait.</p>
       </div>
 
       <div class="relative mt-12 rounded-[32px] bg-gradient-to-br from-gold/60 via-gold/10 to-ember/50 p-px shadow-[0_50px_140px_-50px_rgba(212,175,55,0.45)]" data-reveal>
@@ -817,10 +817,11 @@
 
             <ul class="mt-8 space-y-5" data-reveal="stagger" data-reveal-delay="0.2">
               <template x-for="item in [
-                ['Your focus question, answered', 'Bring one focus question or decision for 2027. Your Outlook addresses it.'],
-                ['A private report in plain English', 'Understand how the Fire Goat year interacts with your own chart. No prior BaZi knowledge needed.'],
-                ['Twelve-month tactical roadmap', 'Every month paced Push, Build, Steady or Soft, each with Do, Avoid and Watch.'],
-                ['Three dated check-ins', 'Three questions in your report, each with a date to come back to, so it keeps working after you read it.'],
+                ['Get a direct read on your biggest decision', 'Bring one question about a career move, launch, or commitment. See how 2027 supports it and when the timing looks strongest.'],
+                ['Know when to act and when to wait', 'Use your 12-month roadmap to see what to do, avoid, and watch as the year unfolds.'],
+                ['Make five strategic moves', 'Get five practical steps tied to your reading, with guidance on when to use them.'],
+                ['Avoid five traps', 'Spot the situations most likely to throw your plans off course and know what to do about them.'],
+                ['Know where to look for support', 'Your Nobleman guide suggests what kind of help to ask for. Your Auxiliary Stars guide highlights opportunities and pressures to watch for.'],
               ]" :key="item[0]">
                 <li class="flex gap-4">
                   <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-gold/50 bg-gold/10 text-gold" aria-hidden="true">
@@ -857,9 +858,11 @@
               </div>
               <button type="button" disabled data-outlook-tier="simplified"
                       class="btn-ember mt-3 flex w-full items-center justify-center rounded-full px-4 py-5 text-base font-extrabold tracking-wide">
-                Checkout opens soon · S$38
+                Get my 2027 roadmap · S$38
               </button>
+              <p class="mt-2 text-center text-base text-ash" data-checkout-status hidden>Checkout is temporarily unavailable. Please try again shortly.</p>
               <p class="mt-3 text-center text-base text-ivory/85">Your private Simplified report arrives within 7 days of receiving your birth details.</p>
+              <p class="mt-2 text-base text-ash"><strong class="text-ivory">Don’t know your birth time?</strong> You can still get a roadmap using your date and place of birth. Jeff will explain where the missing hour limits the reading.</p>
               <p class="mt-2 text-base text-ash">Refundable, less the payment processing fee, until you send your birth details. After that, the work has begun. <a href="/terms#refunds" class="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">Refund terms</a></p>
 
               <ul class="mt-7 space-y-2.5 border-t hairline pt-6 text-base text-ash">
@@ -899,7 +902,7 @@
 
       <div class="mt-10 divide-y divide-white/[0.08] border-y hairline" data-reveal="stagger">
         <template x-for="(f, i) in [
-          ['What if I don’t know my exact birth time?', 'If your birth time is unknown or uncertain, Jeff will explain where that limits the reading.'],
+          ['What if I don’t know my exact birth time?', 'You can still order. Select “The birth time is unknown” after checkout. Jeff will use your date and place of birth and explain where the missing hour limits the reading.'],
           ['How is this different from my zodiac horoscope?', 'A zodiac forecast starts with your birth-year animal. Your Outlook uses your birth chart and current ten-year luck cycle to examine how 2027 unfolds for you, month by month.'],
           ['How is my outlook prepared?', 'I calculate your birth chart using my own engine, then review how the 2027 year and months interact with your chart and current luck cycle. I decide what matters and write the reading for you. I may use AI to refine the wording and presentation; the interpretation is mine.'],
           ['What happens to my birth details?', 'They are used only to prepare your readings. They are never shared with advertisers, and you can ask me to delete them at any time.', ['/privacy', 'Read the privacy policy']],
@@ -932,7 +935,7 @@
         <p class="font-display text-2xl italic text-ivory/90 sm:text-3xl">See 2027 through your chart before the year begins.</p>
         <a href="#order-price"
            class="btn-ember mt-7 inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full px-6 py-4 text-base font-extrabold tracking-wide sm:px-8">
-          <span>Get my 2027 Outlook</span> <span class="opacity-40">·</span> <span>SGD 38</span>
+          <span>Get my 2027 roadmap</span> <span class="opacity-40">·</span> <span>S$38</span>
         </a>
       </div>
 
