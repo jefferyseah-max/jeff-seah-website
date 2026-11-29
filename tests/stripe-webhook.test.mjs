@@ -27,7 +27,7 @@ test('signed Simplified payment reaches only the transactional intake bridge', a
   globalThis.fetch = async (url, request) => {
     assert.match(url, /^https:\/\/script\.google\.com\//);
     calls.push(JSON.parse(request.body));
-    return Response.json({saved:true,emailStatus:'Accepted'});
+    return Response.json({saved:true,emailStatus:'Accepted',operatorEmailStatus:'Accepted'});
   };
   try {
     await withEnv({STRIPE_API_KEY: 'rk_test', STRIPE_WEBHOOK_SECRET: secret, STRIPE_FIRE_GOAT_PAYMENT_LINK_ID: 'plink_synthetic', POWER_CALENDAR_TRIAL_INTAKE_SECRET:'relay-test'}, async () => {

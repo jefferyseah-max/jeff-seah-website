@@ -62,6 +62,7 @@ export async function POST(request) {
         if (!receipt.ok) throw Error('Fire Goat payment handoff unavailable');
         const saved = await receipt.json();
         if (saved.saved !== true || !['Accepted', 'Already submitted'].includes(saved.emailStatus)) throw Error('Fire Goat intake email needs attention');
+        if (!['Accepted', 'Existing order'].includes(saved.operatorEmailStatus)) throw Error('Fire Goat operator email needs attention');
         return Response.json({action: 'fire-goat-payment-confirmed'});
       }
       if (event.type !== 'checkout.session.completed') return Response.json({action: 'ignored'});

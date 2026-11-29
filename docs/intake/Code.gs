@@ -308,6 +308,7 @@ function sendGengZiTransactional(sheet, rowNumber, statusColumn, step, email) {
 }
 
 const FIRE_GOAT_MAIL_COLUMNS = ['sessionId', 'buyerEmail', 'paymentRecordedAt', 'intakeEmailStatus', 'readyEmailStatus', 'reportUrl', 'reportSha256', 'approvalRecordedAt'];
+const FIRE_GOAT_OPERATOR_STATUS = 'operatorPaymentEmailStatus';
 
 function fireGoatHandoff(data) {
   const secret = PropertiesService.getScriptProperties().getProperty('POWER_CALENDAR_TRIAL_INTAKE_SECRET');
@@ -319,13 +320,16 @@ function fireGoatHandoff(data) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const sheet = sheetFor('fire-goat-fulfilment', FIRE_GOAT_MAIL_COLUMNS.slice());
+    const sheet = sheetFor('fire-goat-fulfilment', FIRE_GOAT_MAIL_COLUMNS.slice(), [FIRE_GOAT_OPERATOR_STATUS]);
     const [columns, ...rows] = sheet.getDataRange().getValues();
     if (FIRE_GOAT_MAIL_COLUMNS.some(function (key, i) { return columns[i] !== key; })) throw Error('Unexpected Fire Goat fulfilment headers');
     const index = rows.findIndex(function (row) { return row[0] === data.sessionId; });
     if ((ready && index < 0) || (index >= 0 && rows[index][1] !== email)) return json({ saved: false });
     const rowNumber = index < 0 ? sheet.getLastRow() + 1 : index + 2;
-    const row = rows[index] || [data.sessionId, email, new Date().toISOString(), 'Pending', '', '', '', ''];
+    const operatorColumn = columns.indexOf(FIRE_GOAT_OPERATOR_STATUS);
+    const row = rows[index] || columns.map(function (key, i) {
+      return [data.sessionId, email, new Date().toISOString(), 'Pending'][i] || (key === FIRE_GOAT_OPERATOR_STATUS ? 'Pending' : '');
+    });
     if (index < 0) sheet.getRange(rowNumber, 1, 1, columns.length).setValues([row]);
     const intake = findVerifiedFireGoatIntake(data.sessionId, email);
     if (ready && !intake) return json({ saved: false });
@@ -343,7 +347,13 @@ function fireGoatHandoff(data) {
       status = sendFireGoatMessage(cell, email, url, ready);
     }
     if (ready && status === 'Accepted') intake.setValue('Delivered ' + Utilities.formatDate(new Date(), 'Asia/Singapore', 'yyyy-MM-dd HH:mm'));
-    return json({ saved: true, emailStatus: status });
+    let operatorEmailStatus = row[operatorColumn] || 'Existing order';
+    if (!ready && ['Pending', 'Needs retry'].includes(operatorEmailStatus)) {
+      const body = 'Stripe confirmed a Fire Goat Simplified Outlook payment.\n\nBuyer email: ' + email +
+        '\nCheckout ID ends in: ' + data.sessionId.slice(-8) + '\n\nThe order is in the Fire Goat fulfilment sheet. The annual report can be prepared after the buyer submits their details.';
+      operatorEmailStatus = sendFireGoatTransactional(sheet.getRange(rowNumber, operatorColumn + 1), NOTIFY_EMAIL, 'New paid Fire Goat order', body);
+    }
+    return json({ saved: true, emailStatus: status, operatorEmailStatus });
   } finally {
     lock.releaseLock();
   }
@@ -365,10 +375,14 @@ function sendFireGoatMessage(cell, email, url, ready) {
   const message = ready ? 'Your personal Outlook is ready in your private portal. Sign in using the email you used to buy it.' :
     'Thanks for ordering your 2027 Outlook. Send me your birth details and one question or decision you’d like the report to focus on. If you don’t know your birth time, the form has an option for that.';
   const label = ready ? 'Open my 2027 Outlook' : 'Send my report details';
+  return sendFireGoatTransactional(cell, email, subject, 'Hi,\n\n' + message + '\n\n' + label + '\n' + url + '\n\nJeff');
+}
+
+function sendFireGoatTransactional(cell, email, subject, body) {
   cell.setValue('Sending');
   SpreadsheetApp.flush();
   try {
-    MailApp.sendEmail({to: email, name: 'Jeffery Seah', replyTo: 'coaching@jeffseah.rocks', subject, body: 'Hi,\n\n' + message + '\n\n' + label + '\n' + url + '\n\nJeff'});
+    MailApp.sendEmail({to: email, name: 'Jeffery Seah', replyTo: 'coaching@jeffseah.rocks', subject, body});
   } catch {
     cell.setValue('Needs retry');
     return 'Needs retry';
