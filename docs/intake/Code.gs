@@ -250,7 +250,7 @@ function syncGengZiEmail(sheet, columns, row, rowNumber, step) {
         return;
       }
     }
-    sendGengZiTransactional(sheet, rowNumber, statusColumn, step, email);
+    sendGengZiTransactional(sheet, rowNumber, statusColumn, step, email, get('requestId'));
     return;
   }
   const firstName = get('name').split(/\s+/)[0];
@@ -287,9 +287,9 @@ function reserveGengZiPublicReceipt(props) {
   return true;
 }
 
-function sendGengZiTransactional(sheet, rowNumber, statusColumn, step, email) {
+function sendGengZiTransactional(sheet, rowNumber, statusColumn, step, email, requestId) {
   const messages = {
-    t1: ['I’ve received your Power Calendar request', 'I have your birth details. I’ll prepare your personal Power Calendar for Geng Zi, which runs from 7 December to 5 January. I’ll email you when it’s ready to open.\n\nThere’s no card to put on file and nothing to cancel at the end.'],
+    t1: ['I’ve received your Power Calendar request', 'Confirm your email in a few minutes to start preparing your personal Power Calendar for Geng Zi, which runs from 7 December to 5 January.\n\nhttps://reports.jeffseah.rocks/members/trial-auth?geng_zi=' + encodeURIComponent(requestId) + '\n\nI’ll email you when it’s ready to open. There’s no card to put on file and nothing to cancel at the end.'],
     t2: ['Your Geng Zi Power Calendar is ready', 'Your Geng Zi calendar is ready. Choose a date you already have plans for, start with your personal score, then check for a Qimen timing note.\n\nOpen your Power Calendar\nhttps://reports.jeffseah.rocks/members/portal/tongshu/\n\nYour free Geng Zi access ends at 10:05 pm Singapore time on 5 January 2027.'],
     t6: ['I’ll prepare your next Power Calendar', 'Your continuation is confirmed. I can now start preparing your next personal calendar. The first SGD17 charge is scheduled for 5 January 2027 at 10:05 pm Singapore time. I’ll email you when the next calendar is ready to open.'],
   };
