@@ -1,0 +1,9 @@
+# Geng Zi Power Calendar continuation
+
+Subscribers can confirm from 29 December 2026, Singapore time. Stripe collects the payment method and shows SGD0 due at confirmation. The first SGD17 recurring invoice is scheduled for 5 January 2027 at 10:05 pm Singapore time. Subsequent invoices recur monthly on Stripe's billing cycle.
+
+For each Geng Zi trial, create or identify the matching customer in Stripe and record one Stripe customer ID against the existing intake request UUID. Reuse the same IDs in each reminder. The launch workstation and Windows account that configured the Vercel invite secret can issue the signed URL with `scripts/geng-zi-continuation-invite.ps1 -TrialId <request-uuid> -CustomerId <stripe-customer-id>`. The script reads the current user's protected local copy of the Vercel secret. Keep the resulting URL private and use it directly in the customer's email. URL wrappers must preserve the fragment. The route opens after midnight on 29 December. Stripe requires a minimum lifetime for new Checkout sessions, so a new session must be opened at least 31 minutes before the first invoice.
+
+Review the Power Calendar Monthly (Singapore) subscription in Stripe as each participant confirms. Match its `trial_id` metadata to the intake and prepare the next calendar when the subscription shows the correct price and first billing date. Use the same record to suppress remaining continuation reminders and reconcile the first paid invoice. These steps are manual until the new Encharge flow is activated.
+
+The checkout uses the `GENG_ZI_CHECKOUT_KEY`, `GENG_ZI_MONTHLY_PRICE_ID`, and `GENG_ZI_INVITE_SECRET` production variables. The restricted key reads Prices and reads/creates Checkout Sessions. Use Stripe sandbox credentials, a synthetic customer, and a sandbox price to test. Stripe requires a future anchor within one billing interval, so exercise equivalent fields with a near-term sandbox anchor when testing before December.

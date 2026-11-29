@@ -14,6 +14,7 @@ import { verifyStripeSignature, handleStripeEvent } from '../lib/billing-anchor.
 import { checkoutSource, sendSignupAlert } from '../lib/signup-alert.mjs';
 import { checkoutEvents, subscriptionEvents, sendToEncharge } from '../lib/encharge.mjs';
 import {relayTrialSignup} from '../lib/trial-order.mjs';
+import { GENG_ZI_CONTINUATION_OFFER } from '../lib/geng-zi-continuation.mjs';
 
 export async function POST(request) {
   const apiKey = process.env.STRIPE_API_KEY;
@@ -30,6 +31,10 @@ export async function POST(request) {
 
   try {
     const event = JSON.parse(raw);
+    // Reconcile this one cohort in Stripe. Its continuation is separate from the legacy trial and CRM flows.
+    if (event.data?.object?.metadata?.offer === GENG_ZI_CONTINUATION_OFFER) {
+      return Response.json({ action: 'ignored', reason: 'Geng Zi continuation' });
+    }
     // Registration is idempotent and happens before existing CRM side effects.
     // A receipt failure returns 500, allowing Stripe to retry the same signed fact.
     const trialPreparation=process.env.TRIAL_ORDER_AUTOSTART_ENABLED==='enabled'
