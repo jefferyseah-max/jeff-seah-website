@@ -1,4 +1,4 @@
-// js/measure.js : funnel measurement for /2027 and /2027-next (plan step 1, 2026-10-06).
+// js/measure.js : funnel measurement for the annual Outlook sales and confirmation pages (plan step 1, 2026-10-06).
 // 1. Vercel Web Analytics: page views with UTM breakdown (cookieless). Switch it on in the
 //    Vercel dashboard (project > Analytics > Enable) or /_vercel/insights/script.js 404s.
 // 2. Remembers the first-party UTM tags of the latest tagged visit (localStorage, 30 days).
@@ -66,6 +66,8 @@
     window.oaiq('measure', 'page_viewed', { type: 'contents' });
   }
   var OUTLOOK = { id: 'outlook-2027', name: '2027 Annual Outlook', content_type: 'product', quantity: 1 };
+  var SIMPLIFIED_OUTLOOK = { id: 'outlook-2027-simplified', name: '2027 Fire Goat Outlook, Simplified Edition', content_type: 'product', quantity: 1 };
+  var isFireGoat = /^\/fire-goat(?:\.html)?\/?$/.test(location.pathname);
 
   // -- 3. Order clicks (any Stripe Payment Link on the page) --
   // A link may already carry its own placement tag (exit_2027 on the exit offer). That tag is kept and the
@@ -87,13 +89,17 @@
       window.va('event', { name: 'Trial checkout', data: withTags({ placement: own || 'none' }) });
       return;
     }
-    window.va('event', { name: 'Checkout', data: withTags({ price: price() }) });
-    if (pixel) window.oaiq('measure', 'checkout_started', { type: 'contents', amount: price() * 100, currency: 'USD', contents: [OUTLOOK] });
+    var isSimplified = isFireGoat && a.getAttribute('data-outlook-tier') === 'simplified';
+    var checkoutPrice = isSimplified ? 38 : price();
+    var product = isSimplified ? SIMPLIFIED_OUTLOOK : OUTLOOK;
+    var eventData = isSimplified ? { price: checkoutPrice, product: product.id } : { price: checkoutPrice };
+    window.va('event', { name: 'Checkout', data: withTags(eventData) });
+    if (pixel) window.oaiq('measure', 'checkout_started', { type: 'contents', amount: checkoutPrice * 100, currency: 'USD', contents: [product] });
   }, true);
 
   // -- 4. Purchase, on the Stripe success page --
   var sid = params.get('session_id') || '';
-  if (params.get('paid') === '1' && sid.indexOf('cs_') === 0) {
+  if (/^\/2027-next(?:\.html)?\/?$/.test(location.pathname) && params.get('paid') === '1' && sid.indexOf('cs_') === 0) {
     var seenKey = 'js_paid_' + sid;
     if (!store(true, seenKey)) {
       store(false, seenKey, '1');
