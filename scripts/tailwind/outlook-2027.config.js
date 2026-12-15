@@ -1,7 +1,7 @@
-// Tailwind build for /2027 (2027.html). Rebuild after changing classes in 2027.html:
+// Tailwind build for /fire-goat (fire-goat.html). Rebuild after changing classes in fire-goat.html:
 //   npx tailwindcss@3 -c scripts/tailwind/outlook-2027.config.js -i scripts/tailwind/outlook-2027.input.css -o css/outlook-2027.css --minify
 module.exports = {
-  content: ['./2027.html'],
+  content: ['./fire-goat.html'],
   theme: {
     extend: {
       colors: {

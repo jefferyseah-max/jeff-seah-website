@@ -1,23 +1,4 @@
-// 2027.js : shared behaviour for /welcome and /2027-next (the intake pages).
-// Nav scroll state, mobile menu, seal sheen, the contact link, FAQ accordion,
-// scroll reveal, the price step and the Stripe link injection. Every other page
-// keeps its own inline script.
-
-// Price step (Jeff, 2026-09-25): USD 88 until 31 Dec 2026, USD 138 from 1 Jan 2027 SGT.
-// The HTML is written for the 88 window; this flips the copy and the Stripe link once the date passes.
-// The homepage (index.html) flips its own two price lines at the same moment.
-const PRICE_STEP_AT = Date.UTC(2026, 11, 31, 16, 0, 0); // 2027-01-01 00:00 Asia/Singapore
-const PRICE_NOW = 88;
-const PRICE_LATER = 138;
-const AFTER_STEP = Date.now() >= PRICE_STEP_AT;
-
-// Stripe Payment Links for the 2027 Annual Outlook. Both have the success URL
-// /2027-next?paid=1&session_id={CHECKOUT_SESSION_ID}. If emptied, order buttons scroll to #order.
-// USD 88: plink_1UJTagRmcvZfydHfw0B40mtH (2026-09-25). USD 138: plink_1UJz1aRmcvZfydHf7Tyqf5c0 (2026-09-27).
-// The 88 link stays live in Stripe until Jeff deactivates it on 1 January 2027.
-const STRIPE_PAYMENT_LINK = AFTER_STEP
-  ? 'https://buy.stripe.com/00w6oJ2Qv8Wy6A2eyBbwk09'
-  : 'https://buy.stripe.com/3cI6oJ8aPegSgaC769bwk04';
+// Shared navigation, contact links, and animations for intake and legal pages.
 
 document.documentElement.classList.add('js');
 
@@ -109,23 +90,3 @@ if (hero2027 && 'IntersectionObserver' in window) {
     entries.forEach(e => hero2027.classList.toggle('is-paused', !e.isIntersecting));
   }, { threshold: 0 }).observe(hero2027);
 }
-
-// -- Price step --
-if (AFTER_STEP) {
-  document.querySelectorAll('[data-price]').forEach(el => { el.textContent = String(PRICE_LATER); });
-  document.querySelectorAll('[data-price-copy]').forEach(el => {
-    el.textContent = `USD ${PRICE_LATER} from 1 January 2027. The USD ${PRICE_NOW} launch price closed on 31 December 2026.`;
-  });
-  document.querySelectorAll('.price-step div').forEach(d => d.classList.toggle('is-now'));
-}
-
-// -- Stripe link --
-document.querySelectorAll('[data-stripe]').forEach(a => {
-  if (STRIPE_PAYMENT_LINK) {
-    a.href = STRIPE_PAYMENT_LINK;
-    a.removeAttribute('data-stripe-placeholder');
-  } else {
-    a.dataset.stripePlaceholder = 'true';
-    if (a.getAttribute('href') === '#') a.href = '#order';
-  }
-});

@@ -81,7 +81,7 @@ their birth details are; Jeff (and his agent pipeline, outside this repo) produc
 | `2027.css` | Shared stylesheet for `2027-next.html`, `welcome.html`, `privacy.html` and `terms.html`, in the obsidian and gold house style. Hand-written CSS, no build step. The `.legal-*` rules at the end belong to the two legal pages. |
 | `privacy.html`, `terms.html` | Privacy policy (written to the Singapore PDPA) and terms, added 2026-11-17 before the ChatGPT ads. Same shell as the intake pages: `2027.css`, `2027.js` (the `[data-mail]` contact links), `js/measure.js`. Indexed and in `sitemap.xml`. The refund rules live in `terms.html#refunds` (no refund once the work has begun; before that, the amount paid less the payment processing fee) and `/2027` quotes them in one line under the price, so change both together. Every page footer links to both. When an offer, price, refund rule, form field or data processor changes, update these pages and their "Last updated" date. |
 | `js/vendor/` | Self-hosted `gsap-3.12.5.min.js` and `alpine-3.14.9.min.js` (2026-11-17), loaded with `defer` in that order by `index.html`, `2027.html`, `book.html` and `power-calendar.html`. No page loads a script from a third-party CDN any more. To upgrade, download the new file here under its versioned name and change the four script tags. |
-| `2027.js` | Shared JS for those two pages: seal sheen, `[data-mail]` contact link, nav scroll state, mobile menu, FAQ accordion, scroll reveal, the 1 Jan 2027 price step, and Stripe link injection into `[data-stripe]` buttons. |
+| `2027.js` | Shared JS for those two pages: seal sheen, `[data-mail]` contact link, nav scroll state, mobile menu, FAQ accordion, and scroll reveal. |
 | `api/stripe-webhook.mjs` | Vercel function: Stripe webhook entry point. |
 | `lib/billing-anchor.mjs` | Signature check + "move to the 15th" logic. |
 | `lib/signup-alert.mjs` | Posts the new-subscriber alert to the Apps Script. |
@@ -114,23 +114,12 @@ All four links redirect after payment to
 | | Value |
 |---|---|
 | Product | `prod_VK7plsNL2g2ln3` "2027 Annual Outlook" (tax code Digital Books, txcd_10302000) |
-| USD 88 (until 31 Dec 2026) | Price `price_1UJTZrRmcvZfydHfO2MZOBoR`, link `plink_1UJTagRmcvZfydHfw0B40mtH` = https://buy.stripe.com/3cI6oJ8aPegSgaC769bwk04 |
-| USD 138 (from 1 Jan 2027) | Link `plink_1UJz1aRmcvZfydHf7Tyqf5c0` = https://buy.stripe.com/00w6oJ2Qv8Wy6A2eyBbwk09 (created 2026-09-27) |
+| USD 88 legacy link | Price `price_1UJTZrRmcvZfydHfO2MZOBoR`, link `plink_1UJTagRmcvZfydHfw0B40mtH` = https://buy.stripe.com/3cI6oJ8aPegSgaC769bwk04 |
+| USD 138 legacy link | Link `plink_1UJz1aRmcvZfydHf7Tyqf5c0` = https://buy.stripe.com/00w6oJ2Qv8Wy6A2eyBbwk09 (created 2026-09-27) |
 | Both links | Redirect to `https://www.jeffseah.rocks/2027-next?paid=1&session_id={CHECKOUT_SESSION_ID}`. No name/address/phone collection, no promo codes, automatic tax off. |
 | Bonus | Buyers get one free Power Calendar month (the next full month, no card). This is a promise in copy, fulfilled manually; there is no Stripe object for it. |
 
-**The 1 Jan 2027 price step** (constant `PRICE_STEP_AT` = 2027-01-01 00:00 SGT, in two places):
-- `2027.html` has its own copy in its inline script: `Alpine.store('offer')` returns the price, the
-  Stripe link and the days left, and every order button, badge and price reads from it.
-- `2027.js` (other pages) swaps the `[data-price]` number, the `[data-price-copy]` sentences, the price-step highlight,
-  and chooses the 138 link instead of the 88 link for every `[data-stripe]` button.
-- `index.html` has its own `Alpine.store('offer')` (`PRICE_STEP_AT`, same moment) for the hero banner and
-  the Outlook card price; it links to `/2027`, not to Stripe. A second constant, `LEAD_FLIP_AT`
-  (2027-02-01 00:00 SGT), switches the page's lead offer from the Outlook to the Power Calendar trial.
-- **Not automatic (reminder set for 1 Jan 09:00 SGT, Calendar + Telegram):** Jeff deactivates the 88
-  link in Stripe; an agent updates `2027.html` JSON-LD `price` 88 to 138 and drops/moves
-  `priceValidUntil` (2026-12-31), and removes "USD 88 until 31 December 2026" from the `description`,
-  `og:description` and `twitter:description` meta tags.
+The old USD links above are recorded for historical purchases. The January price switch was cancelled on 15 December 2026. The public Personal Roadmap Edition at /fire-goat costs S$58 once. /2027 redirects there, and /2027-next remains the legacy buyer intake.
 
 ### Other Stripe products (legacy, deactivated links)
 
@@ -353,16 +342,14 @@ Integration points a CRM can hook without redesign:
   and `css/home.css` (homepage), each from its
   own config in `scripts/tailwind/`. A token change must be made in each config and page `:root`.
 - **Hooks that JavaScript depends on; do not rename or remove without updating the JS:**
-  `[data-stripe]` (order buttons; `2027.js` injects the Stripe URL), `[data-price]`,
-  `[data-price-copy]`, `.price-step div` / `.is-now`, `[data-sheen]`, `[data-mail]` (pages on `2027.js`),
+  `[data-sheen]` and `[data-mail]` (pages on `2027.js`),
   on `/power-calendar` `#teaser`, `#month` (Alpine `calView`), `#order-price` (mobile order bar); on the homepage the ported
   set pieces (`.compass-*`, `#baguaPrism`, `#baguaPanel`, `#typewriterText`, `#hourglassWrap`,
   `#hourglassCanvas`) and `#outlook-price` / `#pricing-lead` (mobile order bar); and on the intake pages the form ids (`fullName`, `email`, `birthDate`, `birthTime`, `unknownTime`,
   `birthCity`, `calendarEmail`, `consent`, `submitBtn`, `company_website` honeypot) and the success /
   error state elements.
 - **Hard-coded Stripe links** live in `index.html` (4 plan buttons) and `power-calendar.html` (4 trial
-  buttons); the Outlook links live in `2027.js` and, separately, in the inline script of `2027.html`
-  (`LINK_88`, `LINK_138`). A redesign must keep both pointing at the same URLs.
+  buttons); the Fire Goat checkout is served by `/api/fire-goat-intake?checkout=1`.
 - **Accessibility work already done**: muted text colours were raised to WCAG AA; FAQ has disclosure
   semantics; reduced-motion users get content without animation. Keep these.
 - **Copy rules**: no em dashes anywhere (Jeff's global rule). The `/2027` tile caption intentionally
@@ -377,9 +364,8 @@ Integration points a CRM can hook without redesign:
 ## 11. How to verify everything still works (about 10 minutes)
 
 1. `node --test tests/*.test.mjs`: 14 pass.
-2. `curl -s https://www.jeffseah.rocks/2027.js | grep 00w6oJ2Qv8Wy6A2eyBbwk09` and the same against
-   `https://www.jeffseah.rocks/2027`: the 138 link is present in both.
-3. Open `/2027` and confirm the order buttons (and the mobile order bar) point at the correct link for today's date.
+2. Confirm /2027, /2027/, and /2027.html redirect to /fire-goat and keep tracking parameters.
+3. Confirm /fire-goat shows S$58 and its button opens the SGD Stripe checkout. Leave payment details blank.
 4. Apps Script health: open the web app URL in a browser; it returns `{"result":"ok"}`.
 5. Full path (costs nothing on the 97 trial): subscribe on the 97 link, land on `/welcome?plan=97`,
    submit test details, expect two emails ("New subscriber" and "New intake"), rows in

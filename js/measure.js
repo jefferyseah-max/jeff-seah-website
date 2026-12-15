@@ -11,8 +11,6 @@
 //    __oppref cookie the pixel set on landing), so organic visitors get no ad cookie.
 (function () {
   var OPENAI_PIXEL_ID = 'WszgasoEPAiE21zUpcFH6N'; // ChatGPT Ads Manager pixel, 2026-10-06
-  var PRICE_STEP_AT = Date.UTC(2026, 11, 31, 16, 0, 0); // same as 2027.js and 2027.html
-  var price = function () { return Date.now() >= PRICE_STEP_AT ? 138 : 88; };
   var ATTR_KEY = 'js_attr';
   var ATTR_DAYS = 30;
   var params = new URLSearchParams(location.search);
@@ -91,11 +89,13 @@
     }
     var isSimplified = isFireGoat && a.getAttribute('data-outlook-tier') === 'simplified';
     var renderedPrice = Number((a.querySelector ? a.querySelector('[data-fire-goat-price]')?.textContent : '')?.replace(/^S\$/, ''));
-    var checkoutPrice = isSimplified ? (renderedPrice || 38) : price();
+    var checkoutPrice = renderedPrice || 58;
     var product = isSimplified ? SIMPLIFIED_OUTLOOK : OUTLOOK;
-    var eventData = isSimplified ? { price: checkoutPrice, product: product.id } : { price: checkoutPrice };
+    var eventData = isSimplified ? { price: checkoutPrice, product: product.id } : {};
     window.va('event', { name: 'Checkout', data: withTags(eventData) });
-    if (pixel) window.oaiq('measure', 'checkout_started', { type: 'contents', amount: checkoutPrice * 100, currency: isSimplified ? 'SGD' : 'USD', contents: [product] });
+    var conversionData = { type: 'contents', currency: isSimplified ? 'SGD' : 'USD', contents: [product] };
+    if (isSimplified) conversionData.amount = checkoutPrice * 100;
+    if (pixel) window.oaiq('measure', 'checkout_started', conversionData);
   }, true);
 
   // -- 4. Purchase, on the Stripe success page --
@@ -104,8 +104,8 @@
     var seenKey = 'js_paid_' + sid;
     if (!store(true, seenKey)) {
       store(false, seenKey, '1');
-      window.va('event', { name: 'Purchase', data: withTags({ price: price() }) });
-      if (pixel) window.oaiq('measure', 'order_created', { type: 'contents', amount: price() * 100, currency: 'USD', contents: [OUTLOOK] }, { event_id: sid });
+      window.va('event', { name: 'Purchase', data: withTags({}) });
+      if (pixel) window.oaiq('measure', 'order_created', { type: 'contents', currency: 'USD', contents: [OUTLOOK] }, { event_id: sid });
     }
   }
 })();
