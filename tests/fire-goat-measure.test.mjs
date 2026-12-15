@@ -35,6 +35,7 @@ test('Fire Goat checkout reports the Simplified product and SGD 38', () => {
     'utm_source=chatgpt&utm_campaign=fire_goat');
   const anchor = {
     href: 'https://buy.stripe.com/example',
+    querySelector: () => ({textContent: 'S$38'}),
     getAttribute: name => name === 'data-outlook-tier' ? 'simplified' : null,
   };
   measurement.click(anchor);
@@ -50,7 +51,9 @@ test('the legacy purchase query only applies on the legacy confirmation route', 
   for (const route of ['/fire-goat', '/fire-goat-next']) {
     assert.equal(startMeasurement(route, query).calls.some(args => args[1] === 'order_created'), false);
   }
-  assert.equal(startMeasurement('/2027-next', query).calls.some(args => args[1] === 'order_created'), true);
+  const purchase = startMeasurement('/2027-next', query).calls.find(args => args[1] === 'order_created');
+  assert.equal(purchase[2].currency, 'USD');
+  assert.equal(Object.hasOwn(purchase[2], 'amount'), false);
 });
 
 test('the Fire Goat regular-price redirect reports the SGD 58 checkout and preserves attribution', () => {

@@ -52,15 +52,7 @@ Do not ask Jeff to do anything Claude can do itself. Work down this ladder and s
   trial clicks as "Trial checkout", not Outlook "Checkout". The webhook puts it in the "New subscriber" email subject
   and Sheet plan cell ("Power Calendar (97) via exit_2027"; "via unknown" means the Checkout Session lookup failed,
   e.g. the restricted key lacks Checkout Sessions read) and in Encharge as a `src-<placement>` tag.
-- 2027 Annual Outlook: USD 88 until 31 Dec 2026, USD 138 from 1 Jan 2027. `/2027` holds both links in
-  its own inline Alpine store (`Alpine.store('offer')` in `2027.html`), which switches link and copy at
-  00:00 SGT 1 Jan; `2027.js` keeps the same constants for the other pages (the homepage has its own
-  `Alpine.store('offer')` and flips at the same moment). The 88 link stays live in Stripe until Jeff deactivates it on 1 Jan (reminder set). Buyers get a sample Power Calendar month (next full month, no card) as a private HTML page beside the report,
-  NOT a shared Google Calendar; Google Calendar delivery is for monthly subscribers only (Jeff, 2026-09-27).
-  `/2027-next` no longer asks for a calendar Google account; it posts `calendarEmail: ''` so the Sheet columns stay put.
-  `/2027` shows no report screenshots since the 2026-09-30 rebuild; Jeff decided 2026-09-27 not to publish a
-  full sample report, so do not link one. The page makes no email promises (no check-in emails, no
-  follow-up question; rulings D9 and D10) until Part 4 ships.
+- The public 2027 offer is the Personal Roadmap Edition at /fire-goat, for a one-time S$58. The old /2027 sales page permanently redirects there. The January USD price switch has been cancelled. Keep /2027-next available for previous Annual Outlook buyers and preserve their original fulfillment terms.
 - Homepage leads with the Outlook plus the sample month (`#outlook`) until 00:00 SGT 1 Feb 2027, then
   switches itself to lead with the Power Calendar trial (`LEAD_FLIP_AT`, `Alpine.store('season')`). The old no-card free-month
   lead form is retired; its Apps Script and "Power Calendar Leads" Sheet are no longer used by the site.
@@ -140,13 +132,6 @@ integration points): `docs/SITE_ARCHITECTURE.md`. Read it before CRM or design w
 - Lead capture after the Contact & Clash result (plan step 2): needs consent wording and the Encharge list (Claude builds).
 - After a week of ads, if Ads Manager shows fewer sales than Stripe: server-side `order_created` from the webhook
   (needs an OpenAI Ads API key in Vercel).
-- Encharge launch and the 1 Jan 2027 price step, below.
-
-- 1 Jan 2027 (reminder set): Jeff deactivates the USD 88 Outlook link in Stripe (plink_1UJTagRmcvZfydHfw0B40mtH).
-  "Price-step metadata" = in `2027.html`, JSON-LD `price` 88 to 138 and drop or move `priceValidUntil`
-  (2026-12-31); `description`, `og:description`, `twitter:description` drop "USD 88 until 31 December 2026".
-  `img/2027/og-2027.jpg` has "USD 88 until 31 December 2026" painted in and needs a 138 version
-  (or a price-free re-export).
 - **Encharge flows A, B and C are ACTIVE since 2026-11-17** (Jeff: "get the emails activated"; he
   accepted his $1 live test as proof of payment). Before activation C1 lost the follow-up question
   line (D10), C2 lost "Reply if you have a question", and C1/B2 now point to the report's Start Here
