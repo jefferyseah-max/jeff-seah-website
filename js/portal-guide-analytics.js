@@ -27,9 +27,9 @@
   document.addEventListener('tongshu-feature-view',function(event){var detail=event.detail||{};track('Feature viewed',{feature:label(detail.feature),trigger:label(detail.trigger)});flush();});
   document.querySelectorAll('details[data-track-help]').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){track('Help opened',{target:label(d.dataset.trackHelp)});flush();}});});
   document.querySelectorAll('video[data-guide-video]').forEach(function(video){
-    video.addEventListener('playing',function(){once('video-start','Video started',{video:'portal-v4'});flush();});
-    video.addEventListener('timeupdate',function(){if(document.hidden||!Number.isFinite(video.duration)||video.duration<=0)return;[25,50,75,95].forEach(function(p){if(video.currentTime/video.duration*100>=p)once('video:'+p,'Video progress',{video:'portal-v4',percent:p});});});
-    video.addEventListener('ended',function(){once('video:100','Video progress',{video:'portal-v4',percent:100});flush();});
+    video.addEventListener('playing',function(){once('video-start','Video started',{video:'portal-apps'});flush();});
+    video.addEventListener('timeupdate',function(){if(document.hidden||!Number.isFinite(video.duration)||video.duration<=0)return;[25,50,75,95].forEach(function(p){if(video.currentTime/video.duration*100>=p)once('video:'+p,'Video progress',{video:'portal-apps',percent:p});});});
+    video.addEventListener('ended',function(){once('video:100','Video progress',{video:'portal-apps',percent:100});flush();});
   });
   track('Page visit');flush();
 })();
