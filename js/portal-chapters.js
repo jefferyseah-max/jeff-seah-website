@@ -8,7 +8,8 @@
   let attempt = 0;
   function unavailable() {
     pending = null;
-    notice.textContent = 'If this video won’t play, use the Publitio link above.';
+    notice.textContent = 'If this video won’t play, choose Open in Publitio to watch in another player.';
+    if (document.activeElement === video) outside.focus();
   }
   function seek() {
     if (pending === null || video.readyState < 1) return;
@@ -22,6 +23,7 @@
     }
   }
   video.addEventListener('loadedmetadata', seek);
+  video.addEventListener('playing', () => { notice.textContent = ''; });
   video.addEventListener('error', unavailable);
   if (video.error) unavailable();
 
