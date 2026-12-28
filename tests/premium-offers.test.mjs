@@ -66,3 +66,30 @@ test('Only an invite-shaped fragment shows terms, with no requests on load', () 
   assert.equal(elements.terms.hidden,true);
   assert.equal(elements.continue.disabled,true);
 });
+
+test('Private checkout hides completed or refused invitations and allows temporary retries', async () => {
+  const code=read('js/power-calendar-continue.mjs');
+  for (const status of ['invalid','closed','confirmed','last-minute','not-open','unavailable','checkout']) {
+    const events={}, terms={hidden:true}, message={}, button={addEventListener:(n,h)=>{events[n]=h}};
+    const timers=new Map();
+    const location={hash:'#invite=sample.'+'x'.repeat(43),search:'',assign:url=>{assert.equal(url,'https://checkout.stripe.com/example')}};
+    vm.runInNewContext(code,{
+      location, URLSearchParams, URL, AbortController,
+      Date:{now:()=>Date.parse('2026-12-31T00:00:00+08:00'),parse:Date.parse},
+      document:{getElementById:id=>({terms,status:message,continue:button})[id]},
+      window:{addEventListener:(n,h)=>{events[n]=h}},
+      setTimeout:(fn,ms)=>{timers.set(ms,fn);return ms}, clearTimeout:ms=>timers.delete(ms),
+      fetch:async()=>({ok:true,json:async()=>({status,url:'https://checkout.stripe.com/example'})})
+    });
+    await events.click();
+    assert.equal(timers.has(30000),false);
+    if (status==='checkout') {
+      assert.equal(button.disabled,true);
+      timers.get(12000)();
+    }
+    const terminal=['invalid','closed','confirmed','last-minute'].includes(status);
+    assert.equal(terms.hidden,terminal);
+    assert.equal(button.disabled,terminal);
+    assert.ok(message.textContent);
+  }
+});

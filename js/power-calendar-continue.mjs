@@ -40,23 +40,41 @@ button.addEventListener('click', async () => {
   const started = generation;
   button.disabled = true;
   status.textContent = 'Opening Stripe…';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
   try {
     const response = await fetch('/api/power-calendar-continue', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ invite }),
-      signal: AbortSignal.timeout(30000),
+      signal: controller.signal,
     });
     const result = await response.json();
     if (started !== generation || invite !== currentInvite()) return;
     if (response.ok && result.status === 'checkout' && new URL(result.url).origin === 'https://checkout.stripe.com') {
+      if (Date.now() >= firstBill) return refresh();
       location.assign(result.url);
+      setTimeout(() => {
+        if (started !== generation || invite !== currentInvite()) return;
+        if (Date.now() >= firstBill) return refresh();
+        status.textContent = 'If Stripe did not open, try again.';
+        button.disabled = false;
+      }, 12000);
       return;
     }
-    status.textContent = messages[result.status] || messages.unavailable;
+    if (['confirmed', 'closed', 'invalid', 'last-minute'].includes(result.status)) {
+      activeInvite = null;
+      terms.hidden = true;
+      status.textContent = messages[result.status];
+      return;
+    }
+    status.textContent = result.status === 'not-open' ? messages['not-open'] : messages.unavailable;
   } catch {
     if (started !== generation || invite !== currentInvite()) return;
     status.textContent = messages.unavailable;
+  } finally {
+    clearTimeout(timer);
   }
+  if (Date.now() >= firstBill) return refresh();
   button.disabled = false;
 });
