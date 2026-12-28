@@ -4,24 +4,26 @@ const button = document.getElementById('continue');
 const status = document.getElementById('status');
 const messages = {
   'not-open': 'Continuation opens on 29 December, Singapore time.',
-  closed: 'The advance subscription window has ended. Contact Jeff if you’d like to subscribe.',
-  'last-minute': 'There’s too little time to open a new advance checkout before the month ends. Contact Jeff if you’d like to subscribe.',
-  confirmed: 'You’ve already confirmed your continuation.',
+  closed: 'The advance subscription window has ended.',
+  'last-minute': 'Thereâ€™s too little time to open a new advance checkout before the month ends.',
+  confirmed: 'Youâ€™ve already confirmed your continuation.',
   unavailable: 'Checkout is temporarily unavailable. Please try again or contact Jeff.',
-  invalid: 'Please use the personal continuation link in your trial email.',
+  invalid: 'This page is reserved for existing members.',
 };
 
-if (invite) {
-  button.hidden = false;
+const showTerms = !returned && invite && invite.length <= 400 && /^[\w-]+\.[\w-]{43}$/.test(invite);
+if (showTerms) {
+  document.getElementById('terms').hidden = false;
 } else {
   status.textContent = returned
     ? 'Thanks for returning from Stripe. Jeff will confirm your continuation once Stripe verifies your signup.'
-    : 'Please use the personal continuation link in your trial email.';
+    : 'This page is reserved for existing members.';
 }
 
 button.addEventListener('click', async () => {
+  if (!showTerms || button.disabled) return;
   button.disabled = true;
-  status.textContent = 'Opening Stripe…';
+  status.textContent = 'Opening Stripeâ€¦';
   try {
     const response = await fetch('/api/power-calendar-continue', {
       method: 'POST',
