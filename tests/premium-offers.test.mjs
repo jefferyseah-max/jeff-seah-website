@@ -33,6 +33,7 @@ test('Both legacy landing pages lead to a working pricing anchor', () => {
   const {redirects}=JSON.parse(read('vercel.json'));
   for (const page of ['power-calendar','power-calendar-trial']) {
     assert.equal(redirects.find(r=>r.source==='/'+page)?.destination,'/#pricing');
+    assert.equal(redirects.find(r=>r.source==='/'+page+'/')?.destination,'/#pricing');
     assert.match(read(page+'.html'), /href="\/#pricing"/);
   }
   assert.match(home, /id="pricing"/);
@@ -42,10 +43,26 @@ test('Only an invite-shaped fragment shows terms, with no requests on load', () 
   assert.match(read('power-calendar-continue.html'), /<div id="terms" hidden>[^]*?<button[^>]*id="continue"[^]*?<\/button>\s*<\/div>/);
   const code = read('js/power-calendar-continue.mjs');
   const fragment = '#invite=sample.' + 'x'.repeat(43);
-  for (const [hash,search,hidden] of [['','',true],['#invite=bad','',true],[fragment,'',false],[fragment,'?returned=1',true]]) {
-    const elements = {terms:{hidden:true},status:{},continue:{addEventListener(){}}};
-    vm.runInNewContext(code,{location:{hash,search},URLSearchParams,document:{getElementById:id=>elements[id]}});
+  assert.doesNotMatch(code, /[\u00e2\ufffd]/);
+  let now=Date.parse('2026-12-30T00:00:00+08:00');
+  const handlers={};
+  const elements = {terms:{hidden:true},status:{},continue:{addEventListener(name,handler){handlers[name]=handler}}};
+  const location={hash:'',search:''};
+  const context={location,URLSearchParams,Date:{now:()=>now,parse:Date.parse},document:{getElementById:id=>elements[id]},window:{addEventListener:(name,handler)=>{handlers[name]=handler}}};
+  vm.runInNewContext(code,context);
+  assert.equal(elements.terms.hidden,true);
+  for (const [hash,search,hidden] of [['','',true],['#invite=bad','',true],[fragment,'',false],['','?returned=1',true],[fragment,'?returned=1',false]]) {
+    Object.assign(location,{hash,search});
+    handlers.hashchange();
     assert.equal(elements.terms.hidden,hidden);
-    if (search) assert.match(elements.status.textContent,/Stripe/);
+    assert.equal(elements.continue.disabled,hidden);
+    if (search && !hash) assert.match(elements.status.textContent,/Stripe/);
   }
+  elements.continue.disabled=true;
+  handlers.pageshow({persisted:true});
+  assert.equal(elements.continue.disabled,false);
+  now=Date.parse('2027-01-05T22:05:00+08:00');
+  handlers.pageshow({persisted:true});
+  assert.equal(elements.terms.hidden,true);
+  assert.equal(elements.continue.disabled,true);
 });

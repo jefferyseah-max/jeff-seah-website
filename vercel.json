@@ -1,1 +1,40 @@
-{"cleanUrls":true,"redirects":[{"source":"/2027","destination":"/fire-goat","permanent":true},{"source":"/2027/","destination":"/fire-goat","permanent":true},{"source":"/refund","destination":"/terms#refunds","permanent":false},{"source":"/power-calendar","destination":"/#pricing","permanent":false},{"source":"/power-calendar-trial","destination":"/#pricing","permanent":false}]}
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/2027",
+      "destination": "/fire-goat",
+      "permanent": true
+    },
+    {
+      "source": "/2027/",
+      "destination": "/fire-goat",
+      "permanent": true
+    },
+    {
+      "source": "/refund",
+      "destination": "/terms#refunds",
+      "permanent": false
+    },
+    {
+      "source": "/power-calendar",
+      "destination": "/#pricing",
+      "permanent": false
+    },
+    {
+      "source": "/power-calendar-trial",
+      "destination": "/#pricing",
+      "permanent": false
+    },
+    {
+      "source": "/power-calendar/",
+      "destination": "/#pricing",
+      "permanent": false
+    },
+    {
+      "source": "/power-calendar-trial/",
+      "destination": "/#pricing",
+      "permanent": false
+    }
+  ]
+}
