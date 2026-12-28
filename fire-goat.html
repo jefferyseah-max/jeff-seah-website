@@ -230,64 +230,6 @@
     @media (prefers-reduced-motion: reduce) { .pc-day { transition: none; } }
     @media (prefers-reduced-motion: reduce) { .eb-sweep::after { animation: none; } }
 
-    /* Power Calendar trial band after the FAQ: secondary to the Outlook, so outlined gold, not ember. */
-    .pc-band { margin-top: 56px; display: grid; gap: 20px; align-items: center; border: 1px solid rgba(212, 175, 55, 0.22); border-radius: 24px; padding: 24px; background: rgba(255, 255, 255, 0.02); text-align: left; }
-    @media (min-width: 640px) { .pc-band { grid-template-columns: 1fr auto; gap: 28px; padding: 28px 32px; } }
-    .pc-band-title { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; line-height: 1.15; color: var(--ivory); }
-    .pc-band-body { margin-top: 8px; font-size: 17px; line-height: 1.6; color: rgba(237, 230, 214, 0.85); }
-    .pc-band-fine { margin-top: 6px; font-size: 15px; color: var(--ash); }
-    .pc-band-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .pc-band-btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; white-space: nowrap; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.6); padding: 0 22px; font-size: 16px; font-weight: 800; color: var(--gold); transition: background-color 0.2s, border-color 0.2s; }
-    .pc-band-btn:hover { background: rgba(212, 175, 55, 0.1); border-color: var(--gold); }
-    .pc-band-link { font-size: 15px; color: var(--ash); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(168, 173, 182, 0.4); }
-    .pc-band-link:hover { color: var(--ivory); }
-    .pc-band-btn:focus-visible, .pc-band-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    @media (max-width: 639px) { .pc-band-btn { width: 100%; } }
-    /* Exit offer: Power Calendar trial for visitors leaving without the Outlook (script at the end of body). */
-    .xo { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; }
-    .xo[hidden] { display: none; }
-    .xo-backdrop { position: absolute; inset: 0; background: rgba(5, 6, 9, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.35s ease; }
-    .xo-card {
-      position: relative; width: 100%; max-width: 34rem; max-height: calc(100vh - 32px); overflow-y: auto;
-      border-radius: 28px; border: 1px solid rgba(212, 175, 55, 0.28); padding: 36px 32px 28px;
-      background: radial-gradient(28rem 18rem at 100% 0%, rgba(224, 109, 83, 0.12), transparent 65%),
-                  radial-gradient(24rem 16rem at 0% 0%, rgba(212, 175, 55, 0.10), transparent 60%), var(--coal);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-      opacity: 0; transform: translateY(18px) scale(0.98); transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
-    }
-    .xo.is-open .xo-backdrop { opacity: 1; }
-    .xo.is-open .xo-card { opacity: 1; transform: none; }
-    .xo-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; color: var(--ash); transition: color 0.2s, background-color 0.2s; }
-    .xo-close:hover { color: var(--ivory); background: rgba(237, 230, 214, 0.08); }
-    .xo-close:focus-visible, .xo-link:focus-visible, .xo-skip:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    .xo-eyebrow { font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
-    .xo-title { margin-top: 12px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 2.35rem; line-height: 1.02; color: var(--ivory); }
-    .xo-title em { display: block; color: var(--gold); }
-    .xo-body { margin-top: 14px; font-size: 17px; line-height: 1.6; color: rgba(237, 230, 214, 0.85); }
-    .xo-shot { margin: 22px 0 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.22); background: #10262a; }
-    .xo-shot { position: relative; }
-    .xo-shot video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #0b1416; cursor: pointer; }
-    .xo-sound { position: absolute; top: 10px; right: 10px; display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.5); background: rgba(11, 12, 16, 0.78); color: var(--ivory); font-size: 13px; font-weight: 700; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: border-color 0.2s, color 0.2s; }
-    .xo-sound:hover, .xo-sound[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
-    .xo-sound:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    .xo-cta { margin-top: 24px; display: flex; width: 100%; align-items: center; justify-content: center; gap: 12px; border-radius: 999px; padding: 18px 24px; font-size: 16px; font-weight: 800; letter-spacing: 0.02em; }
-    .xo-fine { margin-top: 10px; text-align: center; font-size: 15px; color: var(--ash); }
-    .xo-links { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; font-size: 15px; }
-    .xo-link { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(212, 175, 55, 0.4); }
-    .xo-skip { color: var(--ash); }
-    .xo-skip:hover { color: var(--ivory); }
-    @media (max-height: 860px) and (min-width: 421px) {
-      .xo-card { padding: 24px 30px 10px; }
-      .xo-title { font-size: 2rem; }
-      .xo-body { margin-top: 8px; }
-      .xo-shot { margin-top: 12px; }
-      .xo-cta { margin-top: 14px; padding: 15px 24px; }
-      .xo-fine { margin-top: 8px; }
-      .xo-links { margin-top: 6px; }
-    }
-    @media (max-width: 420px) { .xo-card { padding: 32px 20px 18px; } .xo-title { font-size: 2rem; } }
-    @media (max-width: 350px) { .xo-card { padding: 30px 14px 20px; } }
-    @media (prefers-reduced-motion: reduce) { .xo-backdrop, .xo-card { transition: none; } }
     .roadmap-value-list { margin-top: 1.75rem; }
     .roadmap-value-list > li { display: flex; gap: 1rem; align-items: flex-start; padding: 1.15rem 0; }
     .roadmap-value-list > li + li { border-top: 1px solid rgba(237, 230, 214, 0.1); }
@@ -398,7 +340,7 @@
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z" fill="currentColor"/><path data-off d="M10.5 6l3.5 4m0-4l-3.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path data-on d="M10.5 5.5a3.5 3.5 0 010 5M12.3 3.8a6 6 0 010 8.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" hidden/></svg>
               <span data-label>Play sound</span>
             </button>
-          <figcaption class="mt-3 text-center text-[15px] text-ash">See how I turn one big decision into a plan for a fictional client. Your Outlook gives you a personal 12-month roadmap in plain English. You can try the Power Calendar shown here separately.</figcaption>
+          <figcaption class="mt-3 text-center text-[15px] text-ash">See how I turn one big decision into a plan for a fictional client. Your Outlook gives you a personal 12-month roadmap in plain English. The calendar in this example is part of my monthly plans.</figcaption>
         </figure>
       </div>
     </section>
@@ -813,7 +755,7 @@
         <div>
           <p class="font-mono text-[13px] uppercase tracking-[0.22em] text-gold">The Power Calendar</p>
           <p class="mt-2 font-display text-2xl leading-snug text-ivory sm:text-3xl">Months in your Outlook. <em class="text-gold">Exact days and hours in your Power Calendar.</em></p>
-          <p class="mt-2 text-[17px] leading-[1.65] text-ivory/85">Try your personal Power Calendar for Geng Zi, 7 December to 5 January. It is available separately from your Outlook, with no card needed.</p>
+          <p class="mt-2 text-[17px] leading-[1.65] text-ivory/85">I include a personal calendar with my monthly reports. The 2027 Fire Goat Outlook covers your year by month.</p>
         </div>
       </div>
     </section>
@@ -866,19 +808,6 @@
         </a>
       </div>
 
-      <!-- The quiet second door: the 97 trial for readers not ready for the year, in case the exit offer never
-           showed or was dismissed. Outlined, never ember, so the Outlook stays the main ask. Tagged 2027_footer. -->
-      <aside class="pc-band" aria-labelledby="pc-band-title" data-reveal>
-        <div>
-          <p class="pc-band-title" id="pc-band-title">Not ready for the whole year?</p>
-          <p class="pc-band-body">Start with your personal Power Calendar, built on the Chinese Tong Shu almanac and read against your birth chart. Free for Geng Zi, 7 December to 5 January.</p>
-          <p class="pc-band-fine">No card needed. Your trial ends automatically. Continue only if you choose, at SGD 17 per month.</p>
-        </div>
-        <div class="pc-band-actions">
-          <a class="pc-band-btn" href="/power-calendar-trial.html?source=fire_goat_footer">Request my free Geng Zi calendar</a>
-          <a class="pc-band-link" href="/power-calendar-trial.html#how-it-works">See how it works</a>
-        </div>
-      </aside>
     </section>
   </main>
 
@@ -1335,160 +1264,5 @@
     })();
   </script>
 
-  <!-- Exit offer: the Power Calendar trial, shown once per visitor (7 days) to people leaving without ordering.
-       Desktop: the pointer leaves through the top of the window. Phones: a fast scroll back up after reading
-       well down the page. Preview with /fire-goat?exit=1; switch off with /fire-goat?noexit=1. -->
-  <div class="xo" id="exit-offer" role="dialog" aria-modal="true" aria-labelledby="xo-title" aria-describedby="xo-body" hidden>
-    <div class="xo-backdrop" data-xo-close></div>
-    <div class="xo-card">
-      <button type="button" class="xo-close" data-xo-close aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
-      <p class="xo-eyebrow">Before you go</p>
-      <h2 class="xo-title" id="xo-title">Not ready for the whole year? <em>Try your Power Calendar.</em></h2>
-      <p class="xo-body" id="xo-body">Built on the Chinese Tong Shu almanac and read against your birth chart. Free for Geng Zi, 7 December to 5 January.</p>
-      <!-- 57 s walkthrough of the Power Calendar app (captioned; voice is Jeff's). Loads only when the offer opens,
-           plays muted, sound on request. Source and build notes: docs/design/TONGSHU_WALKTHROUGH_VIDEO.md -->
-      <figure class="xo-shot">
-        <video data-xo-video muted playsinline preload="none" width="960" height="720"
-               data-src="/media/tongshu/tongshu-walkthrough.mp4" poster="/media/tongshu/tongshu-walkthrough-poster.webp"
-               aria-label="57-second walkthrough of the personal Power Calendar app: the week view, a day entry, a caution day, a date in the month, the chart clash note and the best hours. Captioned."></video>
-        <button type="button" class="xo-sound" data-xo-sound aria-pressed="false">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z" fill="currentColor"/><path data-off d="M10.5 6l3.5 4m0-4l-3.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path data-on d="M10.5 5.5a3.5 3.5 0 010 5M12.3 3.8a6 6 0 010 8.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" hidden/></svg>
-          <span data-label>Sound on</span>
-        </button>
-      </figure>
-      <a class="btn-ember xo-cta" href="/power-calendar-trial.html?source=fire_goat_exit" data-xo-cta>
-        Request my free Geng Zi calendar
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L8 3m5 5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <p class="xo-fine">No card needed. Your trial ends automatically. Continue only if you choose, at SGD 17 per month.</p>
-      <p class="xo-links">
-        <!-- "See how it works" returns here, linking to the Power Calendar walkthrough page, once its video exists. -->
-        <button type="button" class="xo-skip" data-xo-close>No thanks, keep reading</button>
-      </p>
-    </div>
-  </div>
-  <script>
-    (function () {
-      const box = document.getElementById('exit-offer');
-      if (!box) return;
-      const KEY = 'jsr-exit-fire-goat';
-      const WEEK = 7 * 864e5;
-      const ARM_AFTER = 8000; // ms on the page before the offer can appear
-      const q = new URLSearchParams(location.search);
-      const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
-      const sess = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : sessionStorage.setItem(k, v); } catch (e) { return null; } };
-
-      let armed = false, shown = false, lastFocus = null;
-      const blocked = () => shown || q.has('noexit') || sess(KEY + '-ordering') === '1'
-        || Date.now() - Number(store(KEY) || 0) < WEEK;
-
-      // Anyone who clicks an Outlook order button is on their way to buy: never interrupt them.
-      document.addEventListener('click', e => {
-        const a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
-        if (a && !box.contains(a)) sess(KEY + '-ordering', '1');
-      }, true);
-
-      function open(trigger) {
-        if (blocked()) return;
-        shown = true;
-        store(KEY, String(Date.now()));
-        lastFocus = document.activeElement;
-        box.hidden = false;
-        document.documentElement.style.overflow = 'hidden';
-        void box.offsetWidth; // commit the hidden state so the fade-in transition runs
-        box.classList.add('is-open');
-        if (window.jsrEngagement) window.jsrEngagement('Popup shown', {trigger: typeof trigger === 'string' ? trigger : 'preview'});
-        box.querySelector('[data-xo-cta]').focus({ preventScroll: true });
-        playVideo();
-      }
-      function close(reason) {
-        if (box.hidden || !box.classList.contains('is-open')) return;
-        if (window.jsrEngagement) window.jsrEngagement('Popup dismissed', {reason: typeof reason === 'string' ? reason : 'close'});
-        if (vid) vid.pause();
-        box.classList.remove('is-open');
-        document.documentElement.style.overflow = '';
-        setTimeout(() => { box.hidden = true; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400);
-        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-      }
-      // Walkthrough video: fetched only when the offer opens, autoplays muted (captions carry the story),
-      // sound on request. Reduced motion: no autoplay, native controls instead.
-      const vid = box.querySelector('[data-xo-video]');
-      const sound = box.querySelector('[data-xo-sound]');
-      const REDUCED_XO = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function loadVideo() {
-        if (!vid || vid.src) return;
-        vid.src = vid.dataset.src;
-        vid.preload = 'auto';
-        if (REDUCED_XO) vid.controls = true;
-      }
-      function playVideo() {
-        if (!vid) return;
-        loadVideo();
-        if (!REDUCED_XO) vid.play().catch(() => {});
-      }
-      function setSound(on) {
-        vid.muted = !on;
-        sound.setAttribute('aria-pressed', String(on));
-        sound.querySelector('[data-label]').textContent = on ? 'Sound off' : 'Sound on';
-        sound.querySelector('[data-on]').toggleAttribute('hidden', !on);
-        sound.querySelector('[data-off]').toggleAttribute('hidden', on);
-      }
-      if (vid && sound) {
-        sound.addEventListener('click', () => {
-          loadVideo();
-          const on = vid.muted;
-          if (on && vid.ended) vid.currentTime = 0;
-          setSound(on);
-          if (on) vid.play().catch(() => {});
-        });
-        vid.addEventListener('click', () => {
-          if (vid.controls) return;
-          if (vid.paused || vid.ended) { if (vid.ended) vid.currentTime = 0; vid.play().catch(() => {}); } else vid.pause();
-        });
-      }
-
-      box.querySelectorAll('[data-xo-close]').forEach(el => el.addEventListener('click', () => close(el.classList.contains('xo-skip') ? 'keep-reading' : 'close')));
-      box.querySelector('[data-xo-cta]').addEventListener('click', () => setTimeout(() => close('checkout'), 300));
-      document.addEventListener('keydown', e => {
-        if (box.hidden) return;
-        if (e.key === 'Escape') return close('escape');
-        if (e.key !== 'Tab') return;
-        const f = [...box.querySelectorAll('a[href], button')];
-        const first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      });
-
-      if (q.has('exit')) { store(KEY, '0'); sess(KEY + '-ordering', ''); return setTimeout(open, 600); }
-      setTimeout(() => { armed = true; }, ARM_AFTER);
-
-      // Desktop: the pointer leaves the window through the top edge (towards the tabs, back button or address bar).
-      document.addEventListener('mouseout', e => {
-        if (armed && !e.relatedTarget && e.clientY <= 8) open('desktop-exit');
-      });
-
-      // Phones and tablets: a quick flick back up after reading at least two screens down.
-      if (matchMedia('(pointer: coarse)').matches) {
-        let deepest = 0, lastY = scrollY, lastT = performance.now(), quietUntil = 0;
-        // In-page links (to #order and so on) smooth-scroll upwards fast: not an exit, so ignore them.
-        document.addEventListener('click', e => {
-          if (e.target.closest && e.target.closest('a[href^="#"]')) quietUntil = performance.now() + 2000;
-        }, true);
-        addEventListener('scroll', () => {
-          const y = scrollY, t = performance.now();
-          if (t < quietUntil) { deepest = Math.max(deepest, y); lastY = y; lastT = t; return; }
-          deepest = Math.max(deepest, y);
-          const dt = t - lastT;
-          if (dt > 40) {
-            const speed = (lastY - y) / dt; // px per ms, positive when moving up
-            if (armed && deepest > innerHeight * 2 && speed > 2.5 && y < deepest - innerHeight) open('mobile-scroll');
-            lastY = y; lastT = t;
-          }
-        }, { passive: true });
-      }
-    })();
-  </script>
 </body>
 </html>
